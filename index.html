@@ -1,0 +1,3950 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Empreenda! — Simulador de Negócios (3º Ano)</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #4338ca;
+      --primary-hover: #3730a3;
+      --primary-soft: #eef2ff;
+      --success: #047857;
+      --success-soft: #ecfdf5;
+      --warning: #b45309;
+      --warning-soft: #fffbeb;
+      --danger: #be123c;
+      --danger-soft: #fff1f2;
+      --info: #0369a1;
+      --info-soft: #f0f9ff;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --font-size-base: 16px;
+    }
+
+    html.projector-mode {
+      --font-size-base: 20px;
+      --border: #cbd5e1;
+      --border-strong: #94a3b8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      font-size: var(--font-size-base);
+      line-height: 1.5;
+      color: var(--text);
+      background: var(--bg);
+      min-height: 100vh;
+    }
+
+    /* Top Bar */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    .brand-badge {
+      background: var(--primary);
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* Layout Container */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 1.25rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1.05rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-2);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      color: #fff;
+      border-color: var(--primary-hover);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #065f46;
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: #9f1239;
+      color: #fff;
+    }
+
+    .btn-ghost {
+      border-color: transparent;
+      background: transparent;
+    }
+
+    .btn-sm {
+      padding: 0.4rem 0.75rem;
+      font-size: 0.85rem;
+    }
+
+    .btn-lg {
+      padding: 0.85rem 1.5rem;
+      font-size: 1.05rem;
+    }
+
+    .btn-active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Grids */
+    .grid { display: grid; gap: 1rem; }
+    .grid > *, .card, .kpi-card { min-width: 0; }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr)); }
+    .grid-kpi { grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr)); }
+
+    /* Pills & Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge-success { background: var(--success-soft); color: var(--success); }
+    .badge-warning { background: var(--warning-soft); color: var(--warning); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+    .badge-info { background: var(--info-soft); color: var(--info); }
+    .badge-neutral { background: #e2e8f0; color: #334155; }
+
+    /* KPI Tiles */
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .kpi-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .kpi-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .text-success { color: var(--success); }
+    .text-danger { color: var(--danger); }
+    .text-warning { color: var(--warning); }
+    .text-primary { color: var(--primary); }
+    .text-muted { color: var(--text-muted); }
+
+    /* Selectable Option Cards */
+    .option-card {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      background: var(--surface);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+      font-size: inherit;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .option-card:hover {
+      border-color: #818cf8;
+      background: #fafaff;
+      transform: translateY(-1px);
+    }
+
+    .option-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.14);
+    }
+
+    .option-title {
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .option-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .option-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.25rem;
+    }
+
+    /* Form Controls */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-bottom: 1rem;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    input[type="text"], textarea, select {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      font-family: inherit;
+      font-size: 0.98rem;
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    input[type="text"]:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.14);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 0.4rem;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 1rem;
+      overflow-x: auto;
+      padding-bottom: 0.25rem;
+    }
+
+    .tab-btn {
+      padding: 0.6rem 1rem;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border-radius: 8px 8px 0 0;
+      white-space: nowrap;
+      font-family: inherit;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -0.35rem;
+    }
+
+    .tab-btn:hover { color: var(--primary); }
+
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* Progress Bars */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Alerts / Callouts */
+    .callout {
+      padding: 0.9rem 1rem;
+      border-radius: 12px;
+      border-left: 4px solid var(--primary);
+      background: var(--primary-soft);
+      font-size: 0.92rem;
+    }
+
+    .callout-success { border-left-color: var(--success); background: var(--success-soft); }
+    .callout-warning { border-left-color: var(--warning); background: var(--warning-soft); }
+    .callout-danger { border-left-color: var(--danger); background: var(--danger-soft); }
+    .callout-info { border-left-color: var(--info); background: var(--info-soft); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      background: var(--surface-2);
+      font-weight: 700;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+    }
+
+    tr.row-highlight td {
+      font-weight: 800;
+      background: var(--surface-2);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(3px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      overflow-y: auto;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 18px;
+      max-width: 760px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 1.5rem;
+      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.25);
+      animation: popIn 0.2s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.96); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #312e81 0%, #4338ca 55%, #0284c7 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 2rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 12px 30px rgba(67, 56, 202, 0.22);
+    }
+
+    .hero h1 {
+      margin: 0 0 0.5rem 0;
+      font-size: 2rem;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      margin: 0 0 1.25rem 0;
+      max-width: 720px;
+      opacity: 0.94;
+      font-size: 1.02rem;
+    }
+
+    /* Stepper */
+    .stepper {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .step-pill {
+      flex: 1;
+      min-width: 120px;
+      padding: 0.55rem 0.75rem;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .step-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .step-pill.done {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: #a7f3d0;
+    }
+
+    /* Company Header Banner */
+    .company-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+
+    .company-identity {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .company-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.7rem;
+      background: var(--primary-soft);
+      border: 2px solid var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Action Bar sticky bottom on mobile / easy click on projector */
+    .action-bar {
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      box-shadow: 0 8px 24px rgba(67, 56, 202, 0.12);
+    }
+
+    .chart-box {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      max-width: calc(100vw - 2rem);
+      background: #0f172a;
+      color: #fff;
+      padding: 0.8rem 1.15rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      z-index: 200;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.25);
+      animation: popIn 0.2s ease;
+    }
+
+    .hidden { display: none !important; }
+    .mt-1 { margin-top: 0.5rem; }
+    .mt-2 { margin-top: 1rem; }
+    .mb-1 { margin-bottom: 0.5rem; }
+    .mb-2 { margin-bottom: 1rem; }
+    .flex { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+    .space-between { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+
+    /* Mobile Optimization (smartphones modernos: 360px - 640px) */
+    @media (max-width: 640px) {
+      :root {
+        --font-size-base: 15px;
+      }
+
+      .topbar {
+        position: static;
+        padding: 0.65rem 0.85rem;
+        gap: 0.5rem;
+      }
+
+      .topbar-actions {
+        width: 100%;
+        gap: 0.4rem;
+      }
+
+      .topbar-actions .btn-sm {
+        padding: 0.45rem 0.65rem;
+        font-size: 0.8rem;
+        flex: 1 1 auto;
+      }
+
+      .hide-mobile {
+        display: none !important;
+      }
+
+      .container {
+        padding: 0.75rem;
+      }
+
+      .hero {
+        padding: 1.25rem;
+        border-radius: 14px;
+      }
+
+      .hero h1 {
+        font-size: 1.45rem;
+      }
+
+      .hero p {
+        font-size: 0.94rem;
+      }
+
+      .hero .btn-lg {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        font-size: 0.96rem;
+      }
+
+      .card {
+        padding: 1rem;
+      }
+
+      .company-banner {
+        padding: 0.9rem;
+      }
+
+      .company-avatar {
+        width: 44px;
+        height: 44px;
+        font-size: 1.4rem;
+      }
+
+      .grid-kpi {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.6rem;
+      }
+
+      .grid-kpi .kpi-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+      }
+
+      .kpi-card {
+        padding: 0.7rem 0.8rem;
+      }
+
+      .kpi-value {
+        font-size: 1.22rem;
+      }
+
+      .tabs {
+        gap: 0.35rem;
+        padding-bottom: 0.35rem;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .tab-btn {
+        padding: 0.55rem 0.75rem;
+        font-size: 0.84rem;
+      }
+
+      .action-bar {
+        padding: 0.9rem;
+      }
+
+      .action-bar .btn-lg {
+        width: 100%;
+        padding: 0.85rem 1rem;
+        font-size: 0.98rem;
+      }
+
+      .modal-backdrop {
+        padding: 0.5rem;
+        align-items: flex-start;
+      }
+
+      .modal {
+        padding: 1.1rem;
+        border-radius: 14px;
+        max-height: 94vh;
+        margin-top: 0.5rem;
+      }
+
+      .toast {
+        left: 0.75rem;
+        right: 0.75rem;
+        bottom: 0.75rem;
+        text-align: center;
+      }
+    }
+
+    /* Print styling for Final Report */
+    @media print {
+      .topbar, .no-print, .modal-backdrop { display: none !important; }
+      body { background: #fff; font-size: 12pt; }
+      .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="brand" onclick="App.goHome()" title="Voltar à tela inicial">
+      <div class="brand-badge">🚀</div>
+      <div>
+        <div>Empreenda!</div>
+        <div style="font-size:0.72rem;font-weight:600;color:var(--text-muted);">Simulador de Empresas • 3º Ano</div>
+      </div>
+    </div>
+    <div class="topbar-actions" id="topbar-actions"></div>
+  </header>
+
+  <main class="container" id="app"></main>
+  <div id="modal-root"></div>
+  <div id="toast-root"></div>
+
+  <script>
+    // =========================================================================
+    // DADOS DO SIMULADOR (Setores, Públicos, Estruturas, Equipe, Upgrades, Eventos)
+    // =========================================================================
+
+    const MONTHS_PT = [
+      'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+      'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
+    ];
+
+    const SECTORS = [
+      {
+        id: 'food',
+        name: 'Alimentação Artesanal',
+        icon: '🍔',
+        examples: 'Marmitas fit, doces gourmet, lanches delivery, cafeteria',
+        unitName: 'pedidos',
+        basePrice: 50,
+        baseVarCost: 18,
+        baseDemand: 28,
+        mktSensitivity: 1.15,
+        repSensitivity: 1.05,
+        loyaltyRate: 0.22,
+        idealAudiences: ['families', 'students'],
+        seasonality: [0.95, 0.95, 1.0, 1.0, 1.05, 1.08, 1.12, 1.0, 1.0, 1.05, 1.08, 1.22],
+        desc: 'Alto giro e demanda constante. Exige controle de insumos e agilidade na entrega.'
+      },
+      {
+        id: 'tech',
+        name: 'Serviços Digitais & Tech',
+        icon: '💻',
+        examples: 'Social media, manutenção de PCs/celulares, design, sites',
+        unitName: 'projetos/pacotes',
+        basePrice: 64,
+        baseVarCost: 24,
+        baseDemand: 18,
+        mktSensitivity: 0.85,
+        repSensitivity: 1.25,
+        loyaltyRate: 0.20,
+        idealAudiences: ['b2b', 'students', 'premium'],
+        seasonality: [0.92, 0.96, 1.05, 1.05, 1.05, 1.0, 0.98, 1.08, 1.08, 1.10, 1.12, 0.95],
+        desc: 'Boa margem por serviço, mas depende muito de reputação, prazo e qualificação.'
+      },
+      {
+        id: 'fashion',
+        name: 'Moda & Personalizados',
+        icon: '👕',
+        examples: 'Streetwear, estampas, canecas, acessórios autorais',
+        unitName: 'peças',
+        basePrice: 62,
+        baseVarCost: 26,
+        baseDemand: 22,
+        mktSensitivity: 1.25,
+        repSensitivity: 1.05,
+        loyaltyRate: 0.17,
+        idealAudiences: ['students', 'premium'],
+        seasonality: [0.88, 0.92, 0.98, 1.0, 1.18, 1.08, 0.96, 1.02, 1.0, 1.05, 1.18, 1.32],
+        desc: 'Responde muito bem a marketing e datas comemorativas, mas sofre se parar de divulgar.'
+      },
+      {
+        id: 'beauty',
+        name: 'Estética & Bem-Estar',
+        icon: '✨',
+        examples: 'Barbearia, manicure, skincare, personal trainer',
+        unitName: 'sessões',
+        basePrice: 56,
+        baseVarCost: 18,
+        baseDemand: 19,
+        mktSensitivity: 0.90,
+        repSensitivity: 1.20,
+        loyaltyRate: 0.27,
+        idealAudiences: ['premium', 'families'],
+        seasonality: [0.95, 1.02, 1.0, 1.02, 1.10, 1.05, 1.0, 1.0, 1.04, 1.05, 1.12, 1.25],
+        desc: 'Excelente fidelização e boa margem. Atendimento e capacidade de agenda são decisivos.'
+      },
+      {
+        id: 'pet',
+        name: 'Pet Care & Serviços',
+        icon: '🐾',
+        examples: 'Banho e tosa, petiscos naturais, passeio e hospedagem pet',
+        unitName: 'atendimentos',
+        basePrice: 55,
+        baseVarCost: 19,
+        baseDemand: 21,
+        mktSensitivity: 1.00,
+        repSensitivity: 1.25,
+        loyaltyRate: 0.26,
+        idealAudiences: ['families', 'premium'],
+        seasonality: [1.05, 1.0, 1.0, 1.0, 1.02, 1.0, 1.08, 1.02, 1.04, 1.05, 1.08, 1.18],
+        desc: 'Clientes fiéis e recorrentes, mas muito exigentes com confiança e cuidado.'
+      },
+      {
+        id: 'eco',
+        name: 'Sustentabilidade & Reparos',
+        icon: '♻️',
+        examples: 'Brechó curado, oficina de bikes, reparos criativos, eco-produtos',
+        unitName: 'serviços/itens',
+        basePrice: 52,
+        baseVarCost: 17,
+        baseDemand: 23,
+        mktSensitivity: 1.10,
+        repSensitivity: 1.15,
+        loyaltyRate: 0.22,
+        idealAudiences: ['students', 'families', 'b2b'],
+        seasonality: [0.96, 0.98, 1.02, 1.05, 1.05, 1.06, 1.02, 1.04, 1.06, 1.06, 1.08, 1.10],
+        desc: 'Forte apelo social (ESG) que fortalece a marca e mantém custos de entrada enxutos.'
+      }
+    ];
+
+    const AUDIENCES = [
+      {
+        id: 'students',
+        name: 'Estudantes & Jovens',
+        icon: '🎒',
+        desc: 'Muito conectados às redes sociais, adoram novidades, mas são bem sensíveis a preço alto.',
+        priceElasticity: { economico: 1.40, justo: 1.02, valorizado: 0.72, premium: 0.42 },
+        qualityExpectation: 50,
+        mktBonus: 1.25,
+        ticketBonus: 0.96
+      },
+      {
+        id: 'families',
+        name: 'Famílias & Bairro',
+        icon: '🏡',
+        desc: 'Valorizam bom custo-benefício, confiança e indicação boca a boca na comunidade.',
+        priceElasticity: { economico: 1.22, justo: 1.08, valorizado: 0.85, premium: 0.55 },
+        qualityExpectation: 60,
+        mktBonus: 1.0,
+        ticketBonus: 1.0
+      },
+      {
+        id: 'premium',
+        name: 'Público Premium / Exigente',
+        icon: '💎',
+        desc: 'Aceitam pagar mais caro, desde que a qualidade e a reputação sejam elevadas.',
+        priceElasticity: { economico: 0.85, justo: 1.0, valorizado: 1.12, premium: 1.04 },
+        qualityExpectation: 75,
+        mktBonus: 1.02,
+        ticketBonus: 1.12
+      },
+      {
+        id: 'b2b',
+        name: 'Empresas Locais (B2B)',
+        icon: '🏢',
+        desc: 'Pedidos maiores e recorrentes. Valorizam formalização (MEI/nota), prazo e seriedade.',
+        priceElasticity: { economico: 1.05, justo: 1.08, valorizado: 1.02, premium: 0.82 },
+        qualityExpectation: 70,
+        mktBonus: 0.92,
+        ticketBonus: 1.10
+      }
+    ];
+
+    const MODELS = [
+      {
+        id: 'home',
+        name: 'Começar em Casa / Garagem',
+        icon: '🏠',
+        startupCost: 500,
+        fixedCost: 350,
+        capacity: 35,
+        demandBonus: 0,
+        repStart: 52,
+        maxStaff: 2,
+        desc: 'Risco baixo e custo fixo enxuto. Ideal para validar a ideia sem queimar caixa, mas com capacidade menor.'
+      },
+      {
+        id: 'delivery',
+        name: 'Feiras, Eventos & Delivery',
+        icon: '🛵',
+        startupCost: 1000,
+        fixedCost: 650,
+        capacity: 55,
+        demandBonus: 7,
+        repStart: 56,
+        maxStaff: 4,
+        desc: 'Boa visibilidade inicial e capacidade intermediária. Exige um pouco mais de giro mensal para cobrir custos.'
+      },
+      {
+        id: 'shop',
+        name: 'Ponto Comercial Pequeno',
+        icon: '🏪',
+        startupCost: 1700,
+        fixedCost: 1150,
+        capacity: 85,
+        demandBonus: 13,
+        repStart: 62,
+        maxStaff: 6,
+        desc: 'Mais credibilidade e espaço desde o mês 1, mas aluguel e contas pesam se as vendas demorarem a engrenar.'
+      }
+    ];
+
+    const DIFFERENTIALS = [
+      {
+        id: 'price',
+        name: 'Preço Acessível',
+        icon: '🏷️',
+        desc: 'Processos simples para baratear custos (-10% custo variável).',
+        varCostMult: 0.90,
+        qualityBonus: 0,
+        repBonus: 0,
+        mktMult: 1.0,
+        capBonus: 0
+      },
+      {
+        id: 'quality',
+        name: 'Qualidade Superior',
+        icon: '🌟',
+        desc: 'Capricho nos detalhes (+10 qualidade inicial e +2 reputação/mês quando qualidade >= 70).',
+        varCostMult: 1.04,
+        qualityBonus: 10,
+        repBonus: 4,
+        mktMult: 1.0,
+        capBonus: 0
+      },
+      {
+        id: 'speed',
+        name: 'Agilidade na Entrega',
+        icon: '⚡',
+        desc: 'Atendimento rápido que amplia o volume (+10 capacidade inicial).',
+        varCostMult: 1.0,
+        qualityBonus: 2,
+        repBonus: 2,
+        mktMult: 1.0,
+        capBonus: 10
+      },
+      {
+        id: 'brand',
+        name: 'Marca Criativa / ESG',
+        icon: '🎨',
+        desc: 'Identidade forte que chama atenção (+20% retorno de marketing e +4 reputação inicial).',
+        varCostMult: 1.02,
+        qualityBonus: 2,
+        repBonus: 6,
+        mktMult: 1.20,
+        capBonus: 0
+      }
+    ];
+
+    const PRICE_LEVELS = [
+      { id: 'economico', label: 'Econômico (-20%)', mult: 0.80, hint: 'Atrai volume, mas reduz lucro por venda.' },
+      { id: 'justo', label: 'Preço Justo (Padrão)', mult: 1.00, hint: 'Equilíbrio entre margem e competitividade.' },
+      { id: 'valorizado', label: 'Valorizado (+20%)', mult: 1.20, hint: 'Boa margem se qualidade e marca sustentarem.' },
+      { id: 'premium', label: 'Premium (+45%)', mult: 1.45, hint: 'Alta margem, exige reputação e qualidade altas.' }
+    ];
+
+    const MARKETING_LEVELS = [
+      { id: 'none', label: 'Apenas Boca a Boca', cost: 0, boost: 0, repDelta: 0, hint: 'Custo zero; depende de clientes fiéis e indicação.' },
+      { id: 'social', label: 'Redes Sociais & Local', cost: 250, boost: 10, repDelta: 1, hint: 'Posts patrocinados no bairro e divulgação orgânica.' },
+      { id: 'ads', label: 'Campanha Impulsionada', cost: 650, boost: 24, repDelta: 2, hint: 'Tráfego pago segmentado para acelerar vendas.' },
+      { id: 'viral', label: 'Influenciadores & Evento', cost: 1300, boost: 46, repDelta: 4, hint: 'Grande alcance — garanta capacidade para atender!' }
+    ];
+
+    const QUALITY_LEVELS = [
+      { id: 'economica', label: 'Insumos Econômicos', varMult: 0.80, qualDelta: -4, repDelta: -3, hint: 'Economiza no curto prazo, mas desgasta a marca.' },
+      { id: 'padrao', label: 'Qualidade Padrão', varMult: 1.00, qualDelta: 1, repDelta: 0, hint: 'Entrega confiável dentro do esperado.' },
+      { id: 'superior', label: 'Qualidade Superior', varMult: 1.22, qualDelta: 5, repDelta: 3, hint: 'Custa mais por venda, mas fideliza e gera elogios.' }
+    ];
+
+    const STAFF_CATALOG = [
+      {
+        id: 'intern',
+        name: 'Estagiário / Ajudante',
+        icon: '🧑‍🎓',
+        salary: 750,
+        capacity: 25,
+        demandBonus: 2,
+        qualBonus: 0,
+        repMonthly: 0,
+        mktMult: 1.0,
+        desc: 'Ajuda na produção e atendimento com custo acessível.'
+      },
+      {
+        id: 'seller',
+        name: 'Atendente / Vendedor',
+        icon: '🗣️',
+        salary: 1250,
+        capacity: 22,
+        demandBonus: 12,
+        qualBonus: 2,
+        repMonthly: 2,
+        mktMult: 1.05,
+        desc: 'Melhora o atendimento, converte mais clientes e eleva a reputação.'
+      },
+      {
+        id: 'specialist',
+        name: 'Especialista Técnico',
+        icon: '🛠️',
+        salary: 1850,
+        capacity: 38,
+        demandBonus: 5,
+        qualBonus: 8,
+        repMonthly: 2,
+        mktMult: 1.0,
+        desc: 'Eleva bastante a qualidade e a capacidade produtiva.'
+      },
+      {
+        id: 'marketer',
+        name: 'Analista de Marketing',
+        icon: '📣',
+        salary: 1500,
+        capacity: 5,
+        demandBonus: 16,
+        qualBonus: 0,
+        repMonthly: 2,
+        mktMult: 1.30,
+        desc: 'Turbina campanhas (+30%) e traz fluxo constante de novos clientes.'
+      }
+    ];
+
+    const UPGRADES_CATALOG = [
+      {
+        id: 'mei',
+        name: 'Formalização MEI & Marca',
+        icon: '📜',
+        cost: 600,
+        fixedDelta: 75,
+        capDelta: 0,
+        demandDelta: 5,
+        qualDelta: 3,
+        repDelta: 8,
+        varCostMult: 1.0,
+        maxStaffDelta: 0,
+        desc: 'CNPJ MEI, logo profissional e emissão de nota. Protege contra fiscalização e atrai empresas.'
+      },
+      {
+        id: 'equipment',
+        name: 'Equipamentos Profissionais',
+        icon: '⚙️',
+        cost: 1800,
+        fixedDelta: 80,
+        capDelta: 32,
+        demandDelta: 0,
+        qualDelta: 8,
+        repDelta: 3,
+        varCostMult: 0.93,
+        maxStaffDelta: 0,
+        desc: 'Produção mais rápida, menos desperdício (-7% custo variável) e salto de capacidade.'
+      },
+      {
+        id: 'ecommerce',
+        name: 'Loja Online / App de Pedidos',
+        icon: '📱',
+        cost: 1500,
+        fixedDelta: 120,
+        capDelta: 10,
+        demandDelta: 18,
+        qualDelta: 2,
+        repDelta: 4,
+        varCostMult: 1.0,
+        maxStaffDelta: 0,
+        desc: 'Vendas 24h pela internet, facilita pedidos e potencializa o marketing digital.'
+      },
+      {
+        id: 'training',
+        name: 'Processos & Treinamento',
+        icon: '📚',
+        cost: 1200,
+        fixedDelta: 0,
+        capDelta: 18,
+        demandDelta: 4,
+        qualDelta: 10,
+        repDelta: 5,
+        varCostMult: 0.97,
+        maxStaffDelta: 1,
+        desc: 'Padroniza o atendimento, reduz erros e aumenta a produtividade da equipe.'
+      },
+      {
+        id: 'crm',
+        name: 'Clube de Fidelidade & CRM',
+        icon: '❤️',
+        cost: 2100,
+        fixedDelta: 90,
+        capDelta: 0,
+        demandDelta: 12,
+        qualDelta: 3,
+        repDelta: 6,
+        varCostMult: 1.0,
+        maxStaffDelta: 0,
+        loyaltyBonus: 0.14,
+        desc: 'Faz clientes comprarem novamente todo mês e indicarem amigos.'
+      },
+      {
+        id: 'storefront',
+        name: 'Sede / Loja Própria Estruturada',
+        icon: '🏬',
+        cost: 4800,
+        fixedDelta: 850,
+        capDelta: 70,
+        demandDelta: 28,
+        qualDelta: 6,
+        repDelta: 12,
+        varCostMult: 1.0,
+        maxStaffDelta: 4,
+        desc: 'Grande salto de estrutura: mais espaço, vitrine forte e mais vagas para equipe.'
+      },
+      {
+        id: 'automation',
+        name: 'Gestão Financeira & Automação',
+        icon: '🤖',
+        cost: 3600,
+        fixedDelta: 150,
+        capDelta: 45,
+        demandDelta: 8,
+        qualDelta: 6,
+        repDelta: 4,
+        varCostMult: 0.90,
+        maxStaffDelta: 2,
+        desc: 'Reduz custo variável em 10%, evita gargalos e aumenta previsibilidade do caixa.'
+      },
+      {
+        id: 'franchise',
+        name: 'Segunda Unidade / Expansão Regional',
+        icon: '🌎',
+        cost: 11500,
+        fixedDelta: 1900,
+        capDelta: 140,
+        demandDelta: 60,
+        qualDelta: 4,
+        repDelta: 15,
+        varCostMult: 0.95,
+        maxStaffDelta: 6,
+        desc: 'Marco máximo de crescimento! Multiplica alcance, capacidade e presença na cidade.'
+      }
+    ];
+
+    const LOAN_OPTIONS = [
+      { id: 'micro', label: 'Microcrédito Inicial', amount: 2000, months: 6, installment: 380, minStage: 1 },
+      { id: 'growth', label: 'Crédito de Expansão', amount: 5000, months: 10, installment: 585, minStage: 2 },
+      { id: 'scale', label: 'Financiamento Empresarial', amount: 10000, months: 12, installment: 970, minStage: 3 }
+    ];
+
+    const STAGES = [
+      { level: 1, name: 'Começando de Baixo', icon: '🌱', desc: 'Validando produto e conquistando os primeiros clientes.' },
+      { level: 2, name: 'Microempresa em Alta', icon: '🌿', desc: 'Caixa acima de R$ 5.500 ou 2+ melhorias e reputação >= 60.' },
+      { level: 3, name: 'Pequena Empresa Estruturada', icon: '🏢', desc: 'Faturamento sólido, equipe formada e caixa >= R$ 10.000.' },
+      { level: 4, name: 'Referência na Cidade', icon: '🏆', desc: 'Marca consolidada, alta reputação (>= 78) e caixa >= R$ 20.000.' },
+      { level: 5, name: 'Negócio em Expansão', icon: '🚀', desc: 'Escala regional (2ª unidade ou patrimônio líquido >= R$ 40.000).' }
+    ];
+
+    // 24 EVENTOS ALEATÓRIOS REALISTAS
+    const EVENTS = [
+      {
+        id: 'viral_video',
+        category: 'Oportunidade',
+        icon: '🔥',
+        title: 'Um vídeo sobre sua empresa viralizou!',
+        text: 'Um cliente gravou um vídeo curto elogiando seu trabalho e ele bateu dezenas de milhares de visualizações na cidade. A procura disparou neste mês!',
+        choices: [
+          {
+            label: 'Contratar ajuda temporária e aproveitar o pico',
+            detail: 'Custo imediato de R$ 450, mas amplia a capacidade neste mês (+35) e capitaliza o hype.',
+            effect: (c) => ({ cash: -450, tempCap: 35, demandMult: 1.48, rep: 5, loyal: 8, msg: 'Vocês se organizaram rápido! Atenderam o boom de pedidos e ganharam novos clientes fiéis.' })
+          },
+          {
+            label: 'Aceitar todos os pedidos sem gastar extra',
+            detail: 'Sem custo imediato, mas se faltar capacidade haverá atrasos e reclamações.',
+            effect: (c) => ({ demandMult: 1.48, moral: -8, rep: -3, loyal: 4, msg: 'A demanda explodiu! O caixa agradeceu, mas a correria cansou o time e gerou pequenos atrasos.' })
+          },
+          {
+            label: 'Limitar pedidos com transparência e criar lista de espera',
+            detail: 'Cresce de forma controlada (+25% demanda) e protege a qualidade e reputação.',
+            effect: (c) => ({ demandMult: 1.25, rep: 7, qual: 2, loyal: 6, msg: 'A postura transparente passou profissionalismo! Menos volume hoje, mas reputação lá em cima.' })
+          }
+        ]
+      },
+      {
+        id: 'supplier_hike',
+        category: 'Crise de Custos',
+        icon: '📈',
+        title: 'Fornecedor aumentou os preços em 25%',
+        text: 'A alta nos insumos pegou o setor de surpresa e seu principal fornecedor reajustou a tabela imediatamente.',
+        choices: [
+          {
+            label: 'Negociar compra maior com desconto à vista',
+            detail: 'Paga R$ 400 agora para segurar o custo variável normal neste mês.',
+            effect: (c) => ({ cash: -400, rep: 1, msg: 'Boa negociação! O desembolso protegeu a margem unitária e manteve a qualidade.' })
+          },
+          {
+            label: 'Trocar por fornecedor mais barato',
+            detail: 'Mantém os custos controlados, mas qualidade (-6) e reputação (-4) podem sentir.',
+            effect: (c) => ({ qual: -6, rep: -4, msg: 'Os custos não subiram, porém alguns clientes notaram queda na qualidade dos insumos.' })
+          },
+          {
+            label: 'Absorver o aumento neste mês',
+            detail: 'Custo variável sobe 22% neste mês, mas mantém clientes satisfeitos.',
+            effect: (c) => ({ varCostMult: 1.22, rep: 2, msg: 'A margem ficou mais apertada neste mês, mas vocês mantiveram a confiança dos clientes.' })
+          }
+        ]
+      },
+      {
+        id: 'equipment_break',
+        category: 'Operação',
+        icon: '🔧',
+        title: 'Equipamento principal quebrou no meio do mês!',
+        text: 'Uma peça essencial parou de funcionar bem na semana de maior movimento.',
+        choices: [
+          {
+            label: 'Chamar assistência técnica expressa',
+            detail: 'Custa R$ 650, mas resolve rápido sem prejudicar entregas.',
+            effect: (c) => ({ cash: -650, rep: 2, msg: 'O conserto pesou no caixa, mas evitou cancelamentos e manteve o ritmo normal.' })
+          },
+          {
+            label: 'Improvisar e esperar peça mais barata',
+            detail: 'Custa R$ 200, mas reduz capacidade do mês em -18 e cansa a operação.',
+            effect: (c) => ({ cash: -200, tempCap: -18, rep: -3, moral: -5, msg: 'Economizaram no conserto, mas perderam ritmo de atendimento na semana crítica.' })
+          },
+          {
+            label: 'Aproveitar para trocar por equipamento melhor',
+            detail: 'Investimento de R$ 1.250 agora, mas ganha +10 capacidade permanente e +4 qualidade!',
+            effect: (c) => ({ cash: -1250, permCap: 10, qual: 4, rep: 3, msg: 'Crise transformada em melhoria! O equipamento novo aumentou a capacidade permanentemente.' })
+          }
+        ]
+      },
+      {
+        id: 'competitor_price',
+        category: 'Concorrência',
+        icon: '⚔️',
+        title: 'Concorrente abriu perto com promoção agressiva',
+        text: 'Um novo negócio no mesmo ramo começou a anunciar preços bem abaixo do mercado para roubar clientes.',
+        choices: [
+          {
+            label: 'Responder com desconto relâmpago (-15% preço no mês)',
+            detail: 'Segura a demanda, mas reduz a margem de lucro deste mês.',
+            effect: (c) => ({ priceMult: 0.85, demandMult: 1.06, msg: 'Vocês defenderam a clientela, mas a guerra de preços reduziu a lucratividade do mês.' })
+          },
+          {
+            label: 'Apostar em diferencial e atendimento personalizado',
+            detail: 'Investe R$ 300 em mimos/pós-venda. Perde pouco volume (-8%), mas fortalece marca e fidelidade.',
+            effect: (c) => ({ cash: -300, demandMult: 0.92, rep: 6, loyal: 7, msg: 'Clientes que buscam qualidade ficaram com vocês! A reputação saiu ainda mais forte.' })
+          },
+          {
+            label: 'Não reagir e manter a estratégia atual',
+            detail: 'Sem custo extra, mas a demanda cai cerca de 18% neste mês.',
+            effect: (c) => ({ demandMult: 0.82, msg: 'Alguns clientes curiosos testaram o concorrente, reduzindo o movimento deste mês.' })
+          }
+        ]
+      },
+      {
+        id: 'bad_review',
+        category: 'Clientes',
+        icon: '⭐',
+        title: 'Avaliação negativa viralizou nas redes',
+        text: 'Um cliente insatisfeito com um erro no pedido postou uma reclamação dura marcando o perfil da empresa.',
+        choices: [
+          {
+            label: 'Pedir desculpas publicamente, refazer e compensar',
+            detail: 'Custa R$ 280, mas mostra transparência e pode até virar elogio (+5 reputação).',
+            effect: (c) => ({ cash: -280, rep: 5, loyal: 3, msg: 'Gestão de crise exemplar! Outros seguidores elogiaram a seriedade da empresa.' })
+          },
+          {
+            label: 'Resolver no privado sem expor muito',
+            detail: 'Custo baixo (R$ 100), contém parte do dano (-2 reputação).',
+            effect: (c) => ({ cash: -100, rep: -2, msg: 'O caso foi resolvido com o cliente, deixando apenas um leve desgaste momentâneo.' })
+          },
+          {
+            label: 'Apagar o comentário e ignorar',
+            detail: 'Não gasta nada, mas clientes percebem censura (-10 reputação, -12% demanda).',
+            effect: (c) => ({ rep: -10, demandMult: 0.88, msg: 'A reação piorou o problema: prints circularam e a confiança na marca caiu bastante.' })
+          }
+        ]
+      },
+      {
+        id: 'local_fair',
+        category: 'Oportunidade',
+        icon: '🎪',
+        title: 'Convite para a Feira de Empreendedorismo da Cidade',
+        text: 'A prefeitura e escolas locais estão organizando uma grande feira no fim de semana com entrada gratuita.',
+        choices: [
+          {
+            label: 'Montar estande caprichado com degustação/amostras',
+            detail: 'Custa R$ 550, gera grande visibilidade (+30% demanda, +6 reputação, +10 fiéis).',
+            effect: (c) => ({ cash: -550, demandMult: 1.30, rep: 6, loyal: 10, msg: 'O estande foi um sucesso! Muita gente conheceu a marca e seguiu nas redes.' })
+          },
+          {
+            label: 'Participar de forma simples apenas distribuindo panfletos/QR Code',
+            detail: 'Custa R$ 150, traz leve aumento de visibilidade (+12% demanda, +2 reputação).',
+            effect: (c) => ({ cash: -150, demandMult: 1.12, rep: 2, loyal: 3, msg: 'Boa divulgação com investimento baixo! Renderam contatos interessantes.' })
+          },
+          {
+            label: 'Não participar e focar nos clientes atuais',
+            detail: 'Poupa caixa e energia da equipe (+4 moral).',
+            effect: (c) => ({ moral: 4, msg: 'Vocês mantiveram o foco interno e evitaram gastos extras neste mês.' })
+          }
+        ]
+      },
+      {
+        id: 'b2b_contract',
+        category: 'Oportunidade',
+        icon: '🤝',
+        title: 'Proposta de pedido grande para uma escola/empresa local',
+        text: 'Uma instituição da região quer fechar um pacote especial para um evento neste mês, mas pediu prazo curto e preço competitivo.',
+        choices: [
+          {
+            label: 'Aceitar o contrato grande!',
+            detail: 'Receita extra garantida de R$ 1.400 (com custo operacional de R$ 700), exige fôlego da operação.',
+            effect: (c) => {
+              const hasMei = c.upgrades.includes('mei');
+              return hasMei
+                ? { cash: 700, rep: 6, loyal: 6, moral: -4, msg: 'Como vocês já têm MEI/marca formalizada, fecharam com facilidade! Lucro líquido extra de R$ 700 e ótimo networking.' }
+                : { cash: 550, rep: 4, loyal: 4, moral: -6, msg: 'Entregaram o contrato e lucraram R$ 550 extras (tiveram pequeno desconto por não emitirem nota ainda).' };
+            }
+          },
+          {
+            label: 'Negociar um lote menor com margem melhor',
+            detail: 'Lucro extra seguro de R$ 380 sem sobrecarregar a operação.',
+            effect: (c) => ({ cash: 380, rep: 3, loyal: 3, msg: 'Negociação inteligente! Garantiram lucro seguro e entrega impecável.' })
+          },
+          {
+            label: 'Recusar educadamente para não atrasar clientes atuais',
+            detail: 'Mantém clientes atuais felizes (+3 qualidade, +3 moral).',
+            effect: (c) => ({ qual: 3, moral: 3, msg: 'Decisão prudente para proteger o padrão de atendimento atual.' })
+          }
+        ]
+      },
+      {
+        id: 'heavy_rain',
+        category: 'Mercado',
+        icon: '🌧️',
+        title: 'Mês de chuvas fortes e queda no movimento da rua',
+        text: 'Temporais frequentes afastaram o público das ruas e dificultaram entregas presenciais.',
+        choices: [
+          {
+            label: 'Criar campanha "Compre sem sair de casa" com frete promocional',
+            detail: 'Investe R$ 280 para manter as vendas firmes mesmo com chuva.',
+            effect: (c) => ({ cash: -280, demandMult: 1.05, rep: 3, msg: 'Ótima adaptação! A campanha digital compensou a queda do movimento na rua.' })
+          },
+          {
+            label: 'Aproveitar a calmaria para organizar processos e treinar',
+            detail: 'Vendas caem -18%, mas qualidade (+5) e moral (+5) melhoram.',
+            effect: (c) => ({ demandMult: 0.82, qual: 5, moral: 5, msg: 'Menos movimento no caixa, porém a empresa ficou mais organizada para os próximos meses.' })
+          },
+          {
+            label: 'Cortar gastos variáveis temporariamente',
+            detail: 'Vendas caem -16%, economiza 10% no custo variável neste mês.',
+            effect: (c) => ({ demandMult: 0.84, varCostMult: 0.90, msg: 'Contenção rápida evitou prejuízo maior no mês chuvoso.' })
+          }
+        ]
+      },
+      {
+        id: 'inspection',
+        category: 'Regulatório',
+        icon: '📋',
+        title: 'Fiscalização municipal e exigência de regularidade',
+        text: 'Agentes municipais visitaram empreendedores da região verificando alvará, MEI e normas básicas.',
+        choices: [
+          {
+            label: 'Apresentar documentação e adequar pendências imediatamente',
+            detail: 'Quem já investiu em Formalização MEI não paga nada e ganha reputação! Senão, taxa de R$ 550.',
+            effect: (c) => c.upgrades.includes('mei')
+              ? { rep: 6, msg: 'Tudo em dia! Como a empresa já era formalizada, passou sem multa e ganhou selo de confiança (+6 reputação).' }
+              : { cash: -550, rep: 2, msg: 'Pagaram taxas de regularização emergencial (R$ 550). Fica a lição de formalizar o negócio!' }
+          },
+          {
+            label: 'Pedir prazo e operar em ritmo reduzido até ajustar',
+            detail: 'Multa menor (R$ 250), mas reduz demanda em -15% no mês.',
+            effect: (c) => c.upgrades.includes('mei')
+              ? { rep: 3, msg: 'Vocês já estavam regulares! Nem precisaram reduzir o ritmo.' }
+              : { cash: -250, demandMult: 0.85, rep: -2, msg: 'Evitaram multa pesada, mas perderam ritmo de vendas durante o ajuste.' }
+          },
+          {
+            label: 'Ignorar a notificação e continuar normalmente',
+            detail: 'Risco alto de multa pesada (R$ 950) e queda na reputação.',
+            effect: (c) => c.upgrades.includes('mei')
+              ? { rep: 2, msg: 'Por sorte vocês já estavam formalizados e nada foi autuado.' }
+              : { cash: -950, rep: -8, msg: 'A autuação veio pesada: multa de R$ 950 e imagem arranhada na região.' }
+          }
+        ]
+      },
+      {
+        id: 'influencer_visit',
+        category: 'Marketing',
+        icon: '📸',
+        title: 'Influenciador local quer fazer parceria',
+        text: 'Um criador de conteúdo famoso na cidade propôs divulgar sua marca nos stories e reels.',
+        choices: [
+          {
+            label: 'Fechar publi paga + envio de kit completo',
+            detail: 'Custa R$ 500; retorno forte (+32% demanda) se sua qualidade for >= 60!',
+            effect: (c) => c.quality >= 60
+              ? { cash: -500, demandMult: 1.32, rep: 6, loyal: 8, msg: 'A parceria bombou! A qualidade confirmou o elogio e trouxe muitos clientes novos.' }
+              : { cash: -500, demandMult: 1.15, rep: -4, msg: 'Muita gente veio conhecer, mas a qualidade abaixo de 60 decepcionou parte do público.' }
+          },
+          {
+            label: 'Propor permuta (oferecer serviço/produto em troca)',
+            detail: 'Custo baixo (R$ 120), alcance moderado (+16% demanda, +3 reputação).',
+            effect: (c) => ({ cash: -120, demandMult: 1.16, rep: 3, loyal: 4, msg: 'Permuta criativa! Bom retorno com investimento mínimo de caixa.' })
+          },
+          {
+            label: 'Recusar e investir no atendimento aos clientes atuais',
+            detail: 'Sem custo; clientes fiéis se sentem valorizados (+3 fiéis, +2 qualidade).',
+            effect: (c) => ({ loyal: 3, qual: 2, msg: 'Vocês priorizaram crescimento orgânico e preservaram o caixa.' })
+          }
+        ]
+      },
+      {
+        id: 'sebrae_mentoring',
+        category: 'Gestão',
+        icon: '🎓',
+        title: 'Oficina gratuita de Gestão & Finanças (SEBRAE / Escola)',
+        text: 'Surgiu uma mentoria prática de precificação, fluxo de caixa e vendas para jovens empreendedores.',
+        choices: [
+          {
+            label: 'Participar de todos os encontros e aplicar as melhorias',
+            detail: 'Dedica tempo (capacidade -6 neste mês), mas ganha +6 qualidade, +4 reputação e +R$ 250 em economia de desperdícios!',
+            effect: (c) => ({ tempCap: -6, qual: 6, rep: 4, cash: 250, moral: 5, msg: 'Excelente decisão! Vocês identificaram desperdícios e elevaram o nível de gestão.' })
+          },
+          {
+            label: 'Assistir apenas à aula de vendas digitais',
+            detail: 'Sem impacto na operação; +12% demanda neste mês e +2 reputação.',
+            effect: (c) => ({ demandMult: 1.12, rep: 2, msg: 'Dicas práticas de redes sociais já aumentaram os pedidos neste mês!' })
+          },
+          {
+            label: 'Pular a mentoria para focar 100% na produção',
+            detail: 'Ganha +8 capacidade temporária neste mês.',
+            effect: (c) => ({ tempCap: 8, msg: 'Foco total nas entregas do mês, sem tempo para capacitação agora.' })
+          }
+        ]
+      },
+      {
+        id: 'team_burnout',
+        category: 'Equipe',
+        icon: '😮‍💨',
+        title: 'Sinais de cansaço e sobrecarga na operação',
+        text: 'Os últimos meses foram intensos e o ritmo puxado está afetando a motivação e atenção aos detalhes.',
+        choices: [
+          {
+            label: 'Dar folga planejada + pequeno bônus de reconhecimento',
+            detail: 'Custa R$ 350 e reduz capacidade em -8 no mês, mas recupera +18 moral e +4 qualidade.',
+            effect: (c) => ({ cash: -350, tempCap: -8, moral: 18, qual: 4, rep: 2, msg: 'Clima renovado! A equipe voltou motivada e o atendimento melhorou visivelmente.' })
+          },
+          {
+            label: 'Reorganizar turnos e simplificar tarefas',
+            detail: 'Sem custo; melhora +8 moral sem perder vendas.',
+            effect: (c) => ({ moral: 8, qual: 1, msg: 'Boa gestão de rotina! Pequenos ajustes aliviaram a pressão sem afetar o caixa.' })
+          },
+          {
+            label: 'Manter o ritmo máximo para bater meta',
+            detail: 'Ganha +10 capacidade neste mês, mas moral (-12) e qualidade (-5) caem.',
+            effect: (c) => ({ tempCap: 10, moral: -12, qual: -5, rep: -2, msg: 'O volume se manteve alto, mas erros operacionais começaram a aparecer pelo cansaço.' })
+          }
+        ]
+      },
+      {
+        id: 'inflation_squeeze',
+        category: 'Economia',
+        icon: '💸',
+        title: 'Inflação aperta o bolso dos consumidores',
+        text: 'O custo de vida subiu na cidade e muita gente está pesquisando mais antes de gastar.',
+        choices: [
+          {
+            label: 'Lançar versão "Combo Econômico" de entrada',
+            detail: 'Atrai clientes econômicos (+15% demanda), ticket médio -10% neste mês.',
+            effect: (c) => ({ demandMult: 1.15, priceMult: 0.90, loyal: 4, msg: 'Estratégia inteligente de portfólio! Continuaram vendendo bem mesmo na crise.' })
+          },
+          {
+            label: 'Oferecer parcelamento / Pix com pequeno brinde',
+            detail: 'Custa R$ 220, mantém vendas estáveis e aumenta fidelidade.',
+            effect: (c) => ({ cash: -220, demandMult: 1.02, rep: 3, loyal: 5, msg: 'Facilitar o pagamento segurou as vendas sem precisar queimar a margem!' })
+          },
+          {
+            label: 'Manter tudo igual e esperar passar',
+            detail: 'Demanda retrai -16% neste mês.',
+            effect: (c) => ({ demandMult: 0.84, msg: 'Os clientes compraram com menos frequência neste mês.' })
+          }
+        ]
+      },
+      {
+        id: 'seasonal_boom',
+        category: 'Mercado',
+        icon: '🎉',
+        title: 'Data comemorativa aquece o comércio!',
+        text: 'O comércio local está em alta com procura forte por presentes, serviços e encontros especiais.',
+        choices: [
+          {
+            label: 'Criar edição especial temática com embalagem caprichada',
+            detail: 'Investe R$ 400; aumenta ticket (+12%), demanda (+28%) e reputação (+5)!',
+            effect: (c) => ({ cash: -400, priceMult: 1.12, demandMult: 1.28, rep: 5, loyal: 6, msg: 'Edição especial esgotada! Maior margem e clientes encantados.' })
+          },
+          {
+            label: 'Aproveitar o movimento natural sem gastos extras',
+            detail: 'Demanda sobe +16% naturalmente.',
+            effect: (c) => ({ demandMult: 1.16, rep: 1, msg: 'Bom mês de vendas aproveitando o aquecimento do mercado!' })
+          },
+          {
+            label: 'Fazer pré-venda antecipada com desconto para garantir caixa',
+            detail: 'Ganha +R$ 550 adiantados e +20% demanda, preço -8% no mês.',
+            effect: (c) => ({ cash: 550, demandMult: 1.20, priceMult: 0.92, msg: 'A pré-venda reforçou o fluxo de caixa e facilitou o planejamento de compras!' })
+          }
+        ]
+      },
+      {
+        id: 'payment_scam',
+        category: 'Risco',
+        icon: '⚠️',
+        title: 'Tentativa de golpe do comprovante falso!',
+        text: 'Um comprador apressado enviou um comprovante de Pix suspeito pedindo liberação imediata de um pedido alto.',
+        choices: [
+          {
+            label: 'Conferir o extrato bancário antes de liberar',
+            detail: 'Evita o prejuízo e implanta rotina de conferência (+3 reputação interna).',
+            effect: (c) => ({ qual: 2, rep: 2, msg: 'Atenção salvou o caixa! O Pix era falso e vocês evitaram um prejuízo de R$ 600.' })
+          },
+          {
+            label: 'Investir em maquininha/sistema com confirmação automática',
+            detail: 'Custa R$ 350 agora, mas traz profissionalismo (+4 reputação, +5% demanda).',
+            effect: (c) => ({ cash: -350, rep: 4, demandMult: 1.05, qual: 3, msg: 'Além de barrar o golpe, o pagamento ficou mais prático e seguro para todos os clientes.' })
+          },
+          {
+            label: 'Confiar na pressa do cliente para não perder a venda',
+            detail: 'Alto risco de calote!',
+            effect: (c) => ({ cash: -580, moral: -6, msg: 'Era golpe! O dinheiro não caiu na conta e gerou prejuízo direto de R$ 580.' })
+          }
+        ]
+      },
+      {
+        id: 'referral_program',
+        category: 'Clientes',
+        icon: '💬',
+        title: 'Clientes satisfeitos querem indicar amigos',
+        text: 'Vários clientes recorrentes comentaram que sempre recomendam sua empresa nos grupos de WhatsApp.',
+        choices: [
+          {
+            label: 'Lançar campanha "Indique e Ganhe" (cupom de benefício)',
+            detail: 'Custa R$ 260, gera +22% demanda e +9 novos clientes fiéis!',
+            effect: (c) => ({ cash: -260, demandMult: 1.22, loyal: 9, rep: 4, msg: 'O boca a boca estruturado funcionou muito bem e trouxe clientes qualificados!' })
+          },
+          {
+            label: 'Agradecer com mensagem personalizada e pedir avaliação',
+            detail: 'Custo zero; ganha +5 reputação e +4 clientes fiéis.',
+            effect: (c) => ({ rep: 5, loyal: 4, demandMult: 1.08, msg: 'As avaliações 5 estrelas aumentaram a confiança de novos compradores.' })
+          },
+          {
+            label: 'Apenas agradecer informalmente',
+            detail: 'Custo zero; pequeno ganho orgânico (+2 fiéis).',
+            effect: (c) => ({ loyal: 2, rep: 1, msg: 'Indicações orgânicas sempre ajudam, mesmo sem campanha dedicada.' })
+          }
+        ]
+      },
+      {
+        id: 'local_partner',
+        category: 'Parceria',
+        icon: '🤜🤛',
+        title: 'Empresa vizinha propõe parceria cruzada',
+        text: 'Um negócio complementar (que atende o mesmo público, sem ser concorrente) quer divulgar vocês em troca de divulgação mútua.',
+        choices: [
+          {
+            label: 'Criar combo conjunto entre as duas marcas',
+            detail: 'Investimento simbólico de R$ 180; +24% demanda, +4 reputação, +6 fiéis.',
+            effect: (c) => ({ cash: -180, demandMult: 1.24, rep: 4, loyal: 6, msg: 'Parceria ganha-ganha! As duas empresas compartilharam público e cresceram juntas.' })
+          },
+          {
+            label: 'Fazer apenas troca de cupons e divulgação nas redes',
+            detail: 'Custo zero; +12% demanda e +2 reputação.',
+            effect: (c) => ({ demandMult: 1.12, rep: 2, loyal: 3, msg: 'Ótimo resultado sem gastar nada de caixa!' })
+          },
+          {
+            label: 'Recusar para manter a marca independente',
+            detail: 'Sem alterações.',
+            effect: (c) => ({ msg: 'Vocês optaram por seguir de forma independente neste mês.' })
+          }
+        ]
+      },
+      {
+        id: 'eco_trend',
+        category: 'Tendência',
+        icon: '🌿',
+        title: 'Consumidores cobram embalagens e práticas sustentáveis',
+        text: 'Pesquisas e comentários nas redes mostram que o público está valorizando empresas preocupadas com o meio ambiente.',
+        choices: [
+          {
+            label: 'Adotar embalagens recicláveis e divulgar a iniciativa',
+            detail: 'Custa R$ 350 agora; +7 reputação, +14% demanda e +5 fiéis.',
+            effect: (c) => ({ cash: -350, rep: 7, demandMult: 1.14, loyal: 5, qual: 3, msg: 'A iniciativa ESG gerou elogios espontâneos e diferenciou vocês da concorrência!' })
+          },
+          {
+            label: 'Dar pequeno desconto para quem trouxer embalagem retornável',
+            detail: 'Custo zero; reduz custo variável em 6% no mês e +4 reputação.',
+            effect: (c) => ({ varCostMult: 0.94, rep: 4, loyal: 3, msg: 'Ideia criativa: reduziu lixo, economizou insumos e engajou os clientes!' })
+          },
+          {
+            label: 'Manter o modelo atual por enquanto',
+            detail: 'Sem custos, leve perda de apelo (-2 reputação).',
+            effect: (c) => ({ rep: -2, msg: 'Alguns clientes mais jovens cobraram alternativas mais sustentáveis.' })
+          }
+        ]
+      },
+      {
+        id: 'internet_outage',
+        category: 'Operação',
+        icon: '📡',
+        title: 'Queda de energia e internet na região por 2 dias',
+        text: 'Uma manutenção inesperada deixou o bairro sem conexão estável justo no pico de pedidos.',
+        choices: [
+          {
+            label: 'Ativar plano B (dados móveis / bateria / atendimento manual)',
+            detail: 'Custa R$ 180, mas salva a maior parte das vendas e mantém a reputação.',
+            effect: (c) => ({ cash: -180, demandMult: 0.96, rep: 2, msg: 'Plano de contingência funcionou! Os clientes nem sentiram o imprevisto.' })
+          },
+          {
+            label: 'Pausar atendimentos por 2 dias e reagendar todos com calma',
+            detail: 'Sem custo; capacidade cai -10 e demanda -12% no mês.',
+            effect: (c) => ({ tempCap: -10, demandMult: 0.88, msg: 'Os reagendamentos evitaram reclamações graves, mas o faturamento caiu um pouco.' })
+          },
+          {
+            label: 'Deixar sem aviso até o sistema voltar',
+            detail: 'Sem custo, mas clientes ficam sem resposta (-7 reputação, -15% demanda).',
+            effect: (c) => ({ rep: -7, demandMult: 0.85, msg: 'A falta de comunicação irritou quem tentou comprar durante a queda.' })
+          }
+        ]
+      },
+      {
+        id: 'young_award',
+        category: 'Reconhecimento',
+        icon: '🏅',
+        title: 'Destaque em matéria do jornal/portal do bairro!',
+        text: 'Um jornalista local está fazendo uma reportagem sobre jovens empreendedores que começaram do zero.',
+        choices: [
+          {
+            label: 'Dar entrevista contando a história real da empresa',
+            detail: 'Custo zero! +8 reputação, +18% demanda e +5 fiéis (se reputação >= 55).',
+            effect: (c) => c.reputation >= 55
+              ? { rep: 8, demandMult: 1.18, loyal: 5, msg: 'A reportagem inspirou a comunidade! Clientes vieram prestigiar o negócio.' }
+              : { rep: 4, demandMult: 1.08, loyal: 2, msg: 'A matéria trouxe boa visibilidade e ajudou a recuperar a imagem da marca.' }
+          },
+          {
+            label: 'Aproveitar a matéria para lançar um cupom exclusivo para leitores',
+            detail: 'Custa R$ 150, turbina ainda mais a conversão (+28% demanda, +7 fiéis).',
+            effect: (c) => ({ cash: -150, demandMult: 1.28, rep: 6, loyal: 7, msg: 'Jogada de mestre! Transformaram mídia espontânea em vendas reais.' })
+          },
+          {
+            label: 'Recusar por timidez / falta de tempo',
+            detail: 'Sem efeito.',
+            effect: (c) => ({ msg: 'Vocês preferiram manter a discrição e perderam mídia gratuita.' })
+          }
+        ]
+      },
+      {
+        id: 'supplier_discount',
+        category: 'Oportunidade',
+        icon: '📦',
+        title: 'Fornecedor oferece lote promocional com 30% de desconto',
+        text: 'Seu fornecedor quer liberar estoque rápido e ofereceu uma condição imperdível só neste mês.',
+        choices: [
+          {
+            label: 'Aproveitar e comprar o lote (investimento de R$ 550)',
+            detail: 'Reduz o custo variável deste mês em 28%! Vale muito a pena se tiver volume e caixa.',
+            effect: (c) => ({ cash: -550, varCostMult: 0.72, msg: 'Excelente gestão de compras! O custo unitário despencou neste mês.' })
+          },
+          {
+            label: 'Comprar metade do lote (R$ 280)',
+            detail: 'Reduz custo variável em 14% com menos risco ao caixa.',
+            effect: (c) => ({ cash: -280, varCostMult: 0.86, msg: 'Equilíbrio saudável entre economia e segurança de fluxo de caixa.' })
+          },
+          {
+            label: 'Manter a compra normal para preservar liquidez',
+            detail: 'Sem desembolso extra; caixa protegido.',
+            effect: (c) => ({ msg: 'Caixa preservado! Nem sempre promoção vale a pena quando o dinheiro está curto.' })
+          }
+        ]
+      },
+      {
+        id: 'customer_feedback',
+        category: 'Inovação',
+        icon: '💡',
+        title: 'Clientes pedem uma novidade no catálogo',
+        text: 'Nas últimas semanas, várias pessoas perguntaram se vocês vão lançar uma nova opção ou serviço complementar.',
+        choices: [
+          {
+            label: 'Testar um MVP (versão piloto simples) antes de investir pesado',
+            detail: 'Custa apenas R$ 220; valida a ideia com baixo risco (+14% demanda, +4 qualidade, +5 fiéis).',
+            effect: (c) => ({ cash: -220, demandMult: 1.14, qual: 4, loyal: 5, rep: 3, msg: 'Conceito de MVP aplicado na prática! Validaram a novidade gastando pouco.' })
+          },
+          {
+            label: 'Fazer lançamento grande imediatamente',
+            detail: 'Custa R$ 850; pode trazer +30% demanda e +6 reputação, mas pesa no caixa.',
+            effect: (c) => ({ cash: -850, demandMult: 1.30, rep: 6, qual: 5, loyal: 7, msg: 'Lançamento marcante! Trouxe bastante movimento e posicionou a marca como inovadora.' })
+          },
+          {
+            label: 'Manter o foco no produto principal por enquanto',
+            detail: 'Sem custo; aperfeiçoa o que já fazem (+3 qualidade).',
+            effect: (c) => ({ qual: 3, msg: 'Foco também é estratégia! Vocês aprimoraram a entrega principal.' })
+          }
+        ]
+      },
+      {
+        id: 'unexpected_tax',
+        category: 'Finanças',
+        icon: '🧾',
+        title: 'Despesa imprevista de manutenção e taxas anuais',
+        text: 'Surgiram cobranças acumuladas de manutenção, tarifas bancárias e pequenos reparos no espaço.',
+        choices: [
+          {
+            label: 'Quitar tudo à vista e revisar tarifas bancárias',
+            detail: 'Desembolso de R$ 420 agora, mas gera economia e tranquilidade (+3 moral).',
+            effect: (c) => ({ cash: -420, moral: 3, msg: 'Contas em dia! Vocês ainda eliminaram tarifas desnecessárias para o futuro.' })
+          },
+          {
+            label: 'Negociar pagamento parcial e adiar reparos menores',
+            detail: 'Desembolso menor (R$ 200), mas leve desgaste na estrutura (-3 qualidade).',
+            effect: (c) => ({ cash: -200, qual: -3, msg: 'Aliviou o caixa imediato, mas os reparos pendentes precisarão de atenção.' })
+          },
+          {
+            label: 'Cortar outros gastos e fazer mutirão interno de manutenção',
+            detail: 'Custa apenas R$ 110, porém consome tempo (-6 capacidade no mês).',
+            effect: (c) => ({ cash: -110, tempCap: -6, moral: 2, msg: 'Espírito "mão na massa"! Economizaram dinheiro trabalhando juntos.' })
+          }
+        ]
+      },
+      {
+        id: 'investor_pitch',
+        category: 'Crescimento',
+        icon: '💼',
+        title: 'Investidor anjo local observa seu negócio!',
+        text: 'Um empresário da cidade gostou da evolução de vocês e ofereceu um aporte para acelerar o crescimento em troca de metas de qualidade.',
+        choices: [
+          {
+            label: 'Aceitar mentoria + aporte de aceleração (R$ 1.500)',
+            detail: 'Recebe R$ 1.500 no caixa agora se reputação >= 60 (ou R$ 700 se menor), comprometendo-se com qualidade!',
+            effect: (c) => c.reputation >= 60
+              ? { cash: 1500, rep: 5, qual: 3, msg: 'Pitch aprovado! Sua boa reputação garantiu um aporte de R$ 1.500 para investir no negócio.' }
+              : { cash: 700, rep: 2, msg: 'O investidor gostou do potencial, mas liberou um aporte menor (R$ 700) pedindo mais foco em reputação.' }
+          },
+          {
+            label: 'Pedir apenas mentoria e conexões comerciais',
+            detail: 'Mantém 100% da autonomia e ganha +20% demanda e +5 reputação neste mês.',
+            effect: (c) => ({ demandMult: 1.20, rep: 5, loyal: 5, msg: 'As indicações do mentor abriram novas portas sem compromisso financeiro!' })
+          },
+          {
+            label: 'Agradecer e continuar crescendo com recursos próprios (Bootstrapping)',
+            detail: 'Autonomia total e +4 moral da equipe.',
+            effect: (c) => ({ moral: 4, rep: 2, msg: 'Vocês escolheram crescer com as próprias pernas (bootstrapping)!' })
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // UTILITÁRIOS & PERSISTÊNCIA
+    // =========================================================================
+
+    const STORAGE_KEY = 'empreenda_3ano_v1_saves';
+    const PROJECTOR_KEY = 'empreenda_3ano_projector';
+
+    const fmtMoney = (val) => {
+      const n = Math.round(Number(val) || 0);
+      return (n < 0 ? '-R$ ' : 'R$ ') + Math.abs(n).toLocaleString('pt-BR');
+    };
+
+    const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+    const escapeHtml = (str) => String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+
+    const byId = (arr, id) => arr.find(x => x.id === id);
+
+    function showToast(msg) {
+      const root = document.getElementById('toast-root');
+      root.innerHTML = `<div class="toast">${escapeHtml(msg)}</div>`;
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { root.innerHTML = ''; }, 3200);
+    }
+
+    function loadAllCompanies() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveAllCompanies(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function upsertCompany(company) {
+      company.updatedAt = new Date().toISOString();
+      const list = loadAllCompanies();
+      const idx = list.findIndex(c => c.id === company.id);
+      if (idx >= 0) list[idx] = company;
+      else list.unshift(company);
+      saveAllCompanies(list);
+    }
+
+    function deleteCompanyById(id) {
+      const list = loadAllCompanies().filter(c => c.id !== id);
+      saveAllCompanies(list);
+    }
+
+    // =========================================================================
+    // MOTOR DE SIMULAÇÃO EMPRESARIAL
+    // =========================================================================
+
+    const Engine = {
+      getSector(c) { return byId(SECTORS, c.sectorId); },
+      getAudience(c) { return byId(AUDIENCES, c.audienceId); },
+      getModel(c) { return byId(MODELS, c.modelId); },
+      getDiff(c) { return byId(DIFFERENTIALS, c.diffId); },
+
+      getStaffCounts(c) {
+        const map = {};
+        STAFF_CATALOG.forEach(s => map[s.id] = 0);
+        (c.staff || []).forEach(id => { if (map[id] !== undefined) map[id]++; });
+        return map;
+      },
+
+      getMaxStaff(c) {
+        let max = this.getModel(c).maxStaff;
+        (c.upgrades || []).forEach(uid => {
+          const u = byId(UPGRADES_CATALOG, uid);
+          if (u && u.maxStaffDelta) max += u.maxStaffDelta;
+        });
+        return max;
+      },
+
+      getCapacity(c, tempCap = 0) {
+        const model = this.getModel(c);
+        const diff = this.getDiff(c);
+        let cap = model.capacity + (diff.capBonus || 0) + (c.permCapBonus || 0);
+        (c.staff || []).forEach(sid => {
+          const s = byId(STAFF_CATALOG, sid);
+          if (s) cap += s.capacity;
+        });
+        (c.upgrades || []).forEach(uid => {
+          const u = byId(UPGRADES_CATALOG, uid);
+          if (u && u.capDelta) cap += u.capDelta;
+        });
+        // Moral muito baixa reduz produtividade
+        if (c.moral < 45) cap = Math.round(cap * 0.85);
+        return Math.max(10, Math.round(cap + tempCap));
+      },
+
+      getMonthlyFixedBreakdown(c) {
+        const model = this.getModel(c);
+        let structure = model.fixedCost;
+        let upgradesFixed = 0;
+        (c.upgrades || []).forEach(uid => {
+          const u = byId(UPGRADES_CATALOG, uid);
+          if (u && u.fixedDelta) upgradesFixed += u.fixedDelta;
+        });
+        let payroll = 0;
+        (c.staff || []).forEach(sid => {
+          const s = byId(STAFF_CATALOG, sid);
+          if (s) payroll += s.salary;
+        });
+        const mkt = byId(MARKETING_LEVELS, c.decisions.marketingId) || MARKETING_LEVELS[0];
+        let loans = 0;
+        (c.loans || []).forEach(l => {
+          if (l.remainingMonths > 0) loans += l.installment;
+        });
+        return {
+          structure,
+          upgradesFixed,
+          payroll,
+          marketing: mkt.cost,
+          loans,
+          total: structure + upgradesFixed + payroll + mkt.cost + loans
+        };
+      },
+
+      getUnitEconomics(c, priceMultExtra = 1, varCostMultExtra = 1) {
+        const sector = this.getSector(c);
+        const audience = this.getAudience(c);
+        const diff = this.getDiff(c);
+        const priceLvl = byId(PRICE_LEVELS, c.decisions.priceId) || PRICE_LEVELS[1];
+        const qualLvl = byId(QUALITY_LEVELS, c.decisions.qualityId) || QUALITY_LEVELS[1];
+
+        let varMult = diff.varCostMult * qualLvl.varMult * varCostMultExtra;
+        (c.upgrades || []).forEach(uid => {
+          const u = byId(UPGRADES_CATALOG, uid);
+          if (u && u.varCostMult) varMult *= u.varCostMult;
+        });
+
+        const unitPrice = Math.round(sector.basePrice * audience.ticketBonus * priceLvl.mult * priceMultExtra);
+        const unitVarCost = Math.max(4, Math.round(sector.baseVarCost * varMult));
+        const unitMargin = unitPrice - unitVarCost;
+        return { unitPrice, unitVarCost, unitMargin };
+      },
+
+      getTotalDebt(c) {
+        return (c.loans || []).reduce((acc, l) => acc + (l.remainingMonths * l.installment), 0);
+      },
+
+      getNetWorth(c) {
+        // Caixa + 50% do valor dos upgrades permanentes - dívidas restantes
+        const assetVal = (c.upgrades || []).reduce((acc, uid) => {
+          const u = byId(UPGRADES_CATALOG, uid);
+          return acc + (u ? Math.round(u.cost * 0.5) : 0);
+        }, 0);
+        return Math.round(c.cash + assetVal - this.getTotalDebt(c));
+      },
+
+      computeStage(c) {
+        const nw = this.getNetWorth(c);
+        const hasFranchise = (c.upgrades || []).includes('franchise');
+        const hasStore = (c.upgrades || []).includes('storefront');
+        const upCount = (c.upgrades || []).length;
+        const staffCount = (c.staff || []).length;
+
+        if (hasFranchise || (nw >= 40000 && c.reputation >= 80)) return 5;
+        if (nw >= 20000 && c.reputation >= 76 && (hasStore || upCount >= 4)) return 4;
+        if (nw >= 10000 && c.reputation >= 66 && (staffCount >= 1 || upCount >= 3)) return 3;
+        if ((c.cash >= 5500 || upCount >= 2) && c.reputation >= 58) return 2;
+        return 1;
+      },
+
+      evaluateFit(sectorId, audienceId, modelId, diffId) {
+        const sector = byId(SECTORS, sectorId);
+        const audience = byId(AUDIENCES, audienceId);
+        const model = byId(MODELS, modelId);
+        const diff = byId(DIFFERENTIALS, diffId);
+        if (!sector || !audience || !model || !diff) return null;
+
+        let score = 70;
+        const notes = [];
+
+        if (sector.idealAudiences.includes(audienceId)) {
+          score += 15;
+          notes.push(`Ótima afinidade entre ${sector.name} e ${audience.name}.`);
+        } else {
+          score -= 8;
+          notes.push(`${audience.name} não é o público mais óbvio para ${sector.name} — exigirá estratégia caprichada.`);
+        }
+
+        if (audienceId === 'premium' && diffId === 'quality') {
+          score += 12;
+          notes.push('Diferencial de Qualidade Superior casa perfeitamente com público Premium!');
+        }
+        if (audienceId === 'students' && (diffId === 'price' || diffId === 'brand')) {
+          score += 10;
+          notes.push('Jovens respondem super bem a preço competitivo e marca criativa.');
+        }
+        if (audienceId === 'premium' && modelId === 'home') {
+          score -= 6;
+          notes.push('Atenção: atender público Premium começando de casa exige reputação e qualidade altas.');
+        }
+        if (modelId === 'shop') {
+          notes.push('Lembrete: começar já com ponto comercial traz aluguel fixo maior — cuide do caixa nos primeiros meses.');
+        } else if (modelId === 'home') {
+          notes.push('Começar em casa protege seu caixa inicial e permite crescer com segurança.');
+        }
+
+        score = clamp(score, 40, 100);
+        return { score, notes };
+      },
+
+      pickRandomEvent(c) {
+        const recent = (c.recentEvents || []).slice(-6);
+        let pool = EVENTS.filter(e => !recent.includes(e.id));
+        if (pool.length === 0) pool = EVENTS;
+        // Evitar evento de investidor no mês 1 ou 2
+        if (c.month <= 2) {
+          const filtered = pool.filter(e => e.id !== 'investor_pitch' && e.id !== 'inspection');
+          if (filtered.length > 0) pool = filtered;
+        }
+        const idx = Math.floor(Math.random() * pool.length);
+        return pool[idx];
+      },
+
+      estimateDemandPreview(c) {
+        // Estimativa aproximada para ajudar o grupo a raciocinar antes de fechar o mês
+        const sector = this.getSector(c);
+        const audience = this.getAudience(c);
+        const model = this.getModel(c);
+        const diff = this.getDiff(c);
+        const mkt = byId(MARKETING_LEVELS, c.decisions.marketingId) || MARKETING_LEVELS[0];
+        const priceEl = audience.priceElasticity[c.decisions.priceId] || 1.0;
+
+        let staffDemand = 0;
+        let staffMktMult = 1.0;
+        (c.staff || []).forEach(sid => {
+          const s = byId(STAFF_CATALOG, sid);
+          if (s) {
+            staffDemand += s.demandBonus;
+            staffMktMult *= s.mktMult;
+          }
+        });
+
+        let upDemand = 0;
+        (c.upgrades || []).forEach(uid => {
+          const u = byId(UPGRADES_CATALOG, uid);
+          if (u && u.demandDelta) upDemand += u.demandDelta;
+        });
+
+        const fitFactor = sector.idealAudiences.includes(audience.id) ? 1.08 : 0.94;
+        const repFactor = 0.65 + (c.reputation / 100) * 0.70; // 0.65 a 1.35
+        const loyalOrders = Math.round((c.loyalCustomers || 0) * 0.42);
+        const mktBoost = mkt.boost * sector.mktSensitivity * audience.mktBonus * diff.mktMult * staffMktMult;
+        const season = sector.seasonality[(c.month - 1) % 12] || 1.0;
+
+        const base = (sector.baseDemand + model.demandBonus + staffDemand + upDemand + mktBoost) * fitFactor * repFactor * priceEl * season + loyalOrders;
+        return Math.max(4, Math.round(base));
+      },
+
+      simulateMonth(c, eventObj, choiceIndex) {
+        const sector = this.getSector(c);
+        const audience = this.getAudience(c);
+        const diff = this.getDiff(c);
+        const mkt = byId(MARKETING_LEVELS, c.decisions.marketingId) || MARKETING_LEVELS[0];
+        const qualLvl = byId(QUALITY_LEVELS, c.decisions.qualityId) || QUALITY_LEVELS[1];
+
+        const choice = eventObj.choices[choiceIndex];
+        const fx = choice.effect(c) || {};
+
+        // 1. Economia unitária e capacidade com modificadores do evento
+        const econ = this.getUnitEconomics(c, fx.priceMult || 1, fx.varCostMult || 1);
+        if (fx.permCap) c.permCapBonus = (c.permCapBonus || 0) + fx.permCap;
+        const capacity = this.getCapacity(c, fx.tempCap || 0);
+
+        // 2. Demanda real (com pequena variação orgânica +-6% para realismo)
+        const baseEst = this.estimateDemandPreview(c);
+        const variance = 0.94 + Math.random() * 0.12;
+        const demand = Math.max(3, Math.round(baseEst * (fx.demandMult || 1) * variance));
+
+        // 3. Vendas efetivas vs. Gargalo de capacidade
+        const sales = Math.min(demand, capacity);
+        const lostSales = Math.max(0, demand - capacity);
+
+        // 4. Financeiro (DRE)
+        const revenue = sales * econ.unitPrice;
+        const variableCosts = sales * econ.unitVarCost;
+        const contributionMargin = revenue - variableCosts;
+        const fixed = this.getMonthlyFixedBreakdown(c);
+        const eventCash = fx.cash || 0;
+
+        const netProfit = contributionMargin - fixed.total + eventCash;
+        const cashBefore = c.cash;
+        c.cash = Math.round(c.cash + netProfit);
+
+        // 5. Atualização de parcelas de empréstimo
+        (c.loans || []).forEach(l => {
+          if (l.remainingMonths > 0) l.remainingMonths -= 1;
+        });
+        c.loans = (c.loans || []).filter(l => l.remainingMonths > 0);
+
+        // 6. Qualidade, Reputação, Moral e Clientes Fiéis
+        let qualDelta = qualLvl.qualDelta + (fx.qual || 0);
+        // Especialista ajuda na qualidade
+        const specialistCount = (c.staff || []).filter(id => id === 'specialist').length;
+        if (specialistCount > 0) qualDelta += Math.min(4, specialistCount * 2);
+        c.quality = clamp(Math.round(c.quality + qualDelta), 15, 100);
+
+        let repDelta = qualLvl.repDelta + mkt.repDelta + (fx.rep || 0);
+        (c.staff || []).forEach(sid => {
+          const s = byId(STAFF_CATALOG, sid);
+          if (s && s.repMonthly) repDelta += s.repMonthly;
+        });
+        if (diff.id === 'quality' && c.quality >= 70) repDelta += 2;
+
+        // Penalidade ou bônus de coerência (Preço vs Qualidade vs Público)
+        if (c.quality < audience.qualityExpectation - 12) repDelta -= 4;
+        else if (c.quality >= audience.qualityExpectation + 8) repDelta += 2;
+
+        if ((c.decisions.priceId === 'premium' || c.decisions.priceId === 'valorizado') && c.quality < 62) {
+          repDelta -= 5;
+        }
+        // Perder muitas vendas por fila/atraso afeta um pouco a reputação
+        if (lostSales > Math.max(8, capacity * 0.25)) {
+          repDelta -= 4;
+        }
+        c.reputation = clamp(Math.round(c.reputation + repDelta), 5, 100);
+
+        // Moral
+        let moralDelta = (fx.moral || 0);
+        if (lostSales > capacity * 0.35) moralDelta -= 4;
+        else if (netProfit > 0) moralDelta += 2;
+        if (c.cash < 0) moralDelta -= 5;
+        c.moral = clamp(Math.round(c.moral + moralDelta), 15, 100);
+
+        // Clientes Fiéis
+        let loyaltyRate = sector.loyaltyRate;
+        if (c.upgrades.includes('crm')) loyaltyRate += 0.14;
+        if (c.quality >= 75) loyaltyRate += 0.08;
+        if (c.quality < 45) loyaltyRate -= 0.10;
+        const churn = Math.round((c.loyalCustomers || 0) * (c.reputation < 45 ? 0.22 : 0.09));
+        const gainedLoyal = Math.max(0, Math.round(sales * Math.max(0.05, loyaltyRate) * 0.45)) + (fx.loyal || 0);
+        c.loyalCustomers = clamp(Math.round((c.loyalCustomers || 0) - churn + gainedLoyal), 0, 1200);
+
+        // 7. Estágio e Alerta de Falência
+        const oldStage = c.stage;
+        c.stage = this.computeStage(c);
+        const leveledUp = c.stage > oldStage;
+
+        if (c.cash < 0) {
+          c.negativeStreak = (c.negativeStreak || 0) + 1;
+        } else {
+          c.negativeStreak = 0;
+        }
+
+        const bankrupt = c.cash < -2500 || c.negativeStreak >= 2;
+        if (bankrupt) {
+          c.status = 'bankrupt';
+        }
+
+        // 8. Dica contextualizada do Mentor Empreendedor
+        const tips = [];
+        if (bankrupt) {
+          tips.push('O caixa permaneceu negativo além do limite sustentável. Analisem no DRE o peso dos custos fixos versus a margem de contribuição!');
+        } else if (c.cash < 0) {
+          tips.push('ALERTA DE CAIXA NEGATIVO! Vocês têm 1 mês para recuperar o saldo (reduzindo custos, ajustando preço ou usando microcrédito) ou a empresa fechará as portas.');
+        }
+        if (lostSales >= 6) {
+          tips.push(`Gargalo operacional: vocês deixaram de atender ${lostSales} ${sector.unitName} por falta de capacidade! Considere contratar equipe ou investir em equipamentos.`);
+        }
+        if (econ.unitMargin <= 10) {
+          tips.push('A margem por unidade está muito apertada. Verifique se o preço está cobrindo bem os insumos e custos fixos.');
+        }
+        if (c.quality < audience.qualityExpectation - 8) {
+          tips.push(`Seu público (${audience.name}) espera qualidade mais alta (ideal >= ${audience.qualityExpectation}). Invista em insumos melhores, treinamento ou especialista.`);
+        }
+        if (netProfit > 1500 && c.cash > 4000 && c.upgrades.length < 3) {
+          tips.push('Bom lucro e caixa saudável! Que tal reinvestir parte do lucro em melhorias permanentes para escalar o negócio?');
+        }
+        if (leveledUp) {
+          const st = STAGES[c.stage - 1];
+          tips.unshift(`Parabéns! A empresa subiu para o Nível ${c.stage}: ${st.name} ${st.icon}`);
+        }
+        if (tips.length === 0) {
+          tips.push(netProfit >= 0
+            ? 'Mês equilibrado! Continuem acompanhando a relação entre demanda, capacidade e custos fixos.'
+            : 'Prejuízo pontual neste mês. Reavaliem o investimento em marketing, preço ou custos fixos para voltar ao azul.');
+        }
+
+        // 9. Registro no Histórico
+        const monthRecord = {
+          month: c.month,
+          monthLabel: `${MONTHS_PT[(c.month - 1) % 12]} (Ano ${Math.floor((c.month - 1) / 12) + 1})`,
+          demand,
+          capacity,
+          sales,
+          lostSales,
+          unitPrice: econ.unitPrice,
+          unitVarCost: econ.unitVarCost,
+          revenue,
+          variableCosts,
+          contributionMargin,
+          fixedBreakdown: fixed,
+          eventCash,
+          netProfit,
+          cashBefore,
+          cashAfter: c.cash,
+          reputation: c.reputation,
+          quality: c.quality,
+          loyalCustomers: c.loyalCustomers,
+          stage: c.stage,
+          eventTitle: eventObj.title,
+          eventIcon: eventObj.icon,
+          choiceLabel: choice.label,
+          eventOutcome: fx.msg || 'Decisão aplicada.',
+          tips,
+          leveledUp,
+          bankrupt
+        };
+
+        c.history = c.history || [];
+        c.history.push(monthRecord);
+        c.recentEvents = [...(c.recentEvents || []).slice(-10), eventObj.id];
+        c.totalRevenue = (c.totalRevenue || 0) + revenue;
+        c.totalProfit = (c.totalProfit || 0) + netProfit;
+        c.totalSales = (c.totalSales || 0) + sales;
+        c.month += 1;
+
+        upsertCompany(c);
+        return monthRecord;
+      }
+    };
+
+    // =========================================================================
+    // GERADOR DE QR CODE OFFLINE (ISO/IEC 18004 — Versões 1 a 10, Nível M)
+    // =========================================================================
+
+    const DEFAULT_SHARE_URL = 'https://felipefdo.github.io/Empreendedorismo/';
+
+    const MiniQR = (() => {
+      const EXP = new Uint8Array(512);
+      const LOG = new Uint8Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        EXP[i] = x;
+        LOG[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+
+      const gfMul = (a, b) => (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]];
+
+      function rsRemainder(data, ecLen) {
+        let gen = [1];
+        for (let i = 0; i < ecLen; i++) {
+          const next = new Array(gen.length + 1).fill(0);
+          for (let j = 0; j < gen.length; j++) {
+            next[j] ^= gen[j];
+            next[j + 1] ^= gfMul(gen[j], EXP[i]);
+          }
+          gen = next;
+        }
+        const rem = new Uint8Array(ecLen);
+        for (let i = 0; i < data.length; i++) {
+          const factor = data[i] ^ rem[0];
+          for (let j = 0; j < ecLen - 1; j++) rem[j] = rem[j + 1];
+          rem[ecLen - 1] = 0;
+          if (factor !== 0) {
+            for (let j = 0; j < ecLen; j++) rem[j] ^= gfMul(gen[j + 1], factor);
+          }
+        }
+        return Array.from(rem);
+      }
+
+      const SPECS_M = {
+        1:  [16,  10, [[1, 16]], []],
+        2:  [28,  16, [[1, 28]], [6, 18]],
+        3:  [44,  26, [[1, 44]], [6, 22]],
+        4:  [64,  18, [[2, 32]], [6, 26]],
+        5:  [86,  24, [[2, 43]], [6, 30]],
+        6:  [108, 16, [[4, 27]], [6, 34]],
+        7:  [124, 18, [[4, 31]], [6, 22, 38]],
+        8:  [154, 22, [[2, 38], [2, 39]], [6, 24, 42]],
+        9:  [182, 22, [[3, 36], [2, 37]], [6, 26, 46]],
+        10: [216, 26, [[4, 43], [1, 44]], [6, 28, 50]]
+      };
+
+      function encode(text) {
+        const bytes = Array.from(new TextEncoder().encode(text));
+        let ver = 0;
+        for (let v = 1; v <= 10; v++) {
+          const headerBits = 4 + (v < 10 ? 8 : 16);
+          if (headerBits + bytes.length * 8 <= SPECS_M[v][0] * 8) { ver = v; break; }
+        }
+        if (!ver) throw new Error('Link muito longo para o QR Code (máx. ~210 caracteres).');
+
+        const [totalData, ecPerBlock, blockGroups, alignPos] = SPECS_M[ver];
+        const size = ver * 4 + 17;
+        const bits = [];
+        const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+        pushBits(0b0100, 4);
+        pushBits(bytes.length, ver < 10 ? 8 : 16);
+        bytes.forEach(b => pushBits(b, 8));
+        const maxBits = totalData * 8;
+        for (let i = 0; i < 4 && bits.length < maxBits; i++) bits.push(0);
+        while (bits.length % 8 !== 0) bits.push(0);
+        const dataBytes = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let b = 0;
+          for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+          dataBytes.push(b);
+        }
+        const pads = [0xec, 0x11];
+        let pi = 0;
+        while (dataBytes.length < totalData) dataBytes.push(pads[pi++ & 1]);
+
+        const dataBlocks = [], ecBlocks = [];
+        let offset = 0;
+        for (const [count, len] of blockGroups) {
+          for (let c = 0; c < count; c++) {
+            const blk = dataBytes.slice(offset, offset + len);
+            offset += len;
+            dataBlocks.push(blk);
+            ecBlocks.push(rsRemainder(blk, ecPerBlock));
+          }
+        }
+        const codewords = [];
+        const maxBlkLen = Math.max(...dataBlocks.map(b => b.length));
+        for (let i = 0; i < maxBlkLen; i++) for (const b of dataBlocks) if (i < b.length) codewords.push(b[i]);
+        for (let i = 0; i < ecPerBlock; i++) for (const e of ecBlocks) codewords.push(e[i]);
+
+        const mat = Array.from({ length: size }, () => new Int8Array(size).fill(-1));
+        const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+        const setFunc = (r, c, v) => {
+          if (r >= 0 && r < size && c >= 0 && c < size) { mat[r][c] = v ? 1 : 0; isFunc[r][c] = 1; }
+        };
+
+        const drawFinder = (r0, c0) => {
+          for (let dr = -1; dr <= 7; dr++) {
+            for (let dc = -1; dc <= 7; dc++) {
+              const r = r0 + dr, c = c0 + dc;
+              if (r < 0 || r >= size || c < 0 || c >= size) continue;
+              const inside = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+              const dark = inside && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+              setFunc(r, c, dark);
+            }
+          }
+        };
+        drawFinder(0, 0);
+        drawFinder(0, size - 7);
+        drawFinder(size - 7, 0);
+
+        for (const r0 of alignPos) {
+          for (const c0 of alignPos) {
+            if (isFunc[r0][c0]) continue;
+            for (let dr = -2; dr <= 2; dr++) {
+              for (let dc = -2; dc <= 2; dc++) {
+                setFunc(r0 + dr, c0 + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+              }
+            }
+          }
+        }
+        for (let i = 8; i < size - 8; i++) {
+          if (!isFunc[6][i]) setFunc(6, i, (i & 1) === 0);
+          if (!isFunc[i][6]) setFunc(i, 6, (i & 1) === 0);
+        }
+        for (let i = 0; i <= 8; i++) {
+          if (!isFunc[8][i]) setFunc(8, i, 0);
+          if (!isFunc[i][8]) setFunc(i, 8, 0);
+        }
+        for (let i = 0; i < 8; i++) {
+          setFunc(8, size - 1 - i, 0);
+          setFunc(size - 1 - i, 8, 0);
+        }
+        setFunc(size - 8, 8, 1);
+
+        if (ver >= 7) {
+          let rem = ver;
+          for (let i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >> 11) * 0x1f25);
+          const vbits = (ver << 12) | rem;
+          for (let i = 0; i < 18; i++) {
+            const bit = (vbits >> i) & 1;
+            const a = Math.floor(i / 3), b = size - 11 + (i % 3);
+            setFunc(a, b, bit);
+            setFunc(b, a, bit);
+          }
+        }
+
+        const allBits = [];
+        for (const cw of codewords) for (let b = 7; b >= 0; b--) allBits.push((cw >> b) & 1);
+        let bi = 0;
+        for (let right = size - 1; right >= 1; right -= 2) {
+          if (right === 6) right = 5;
+          const upward = (((right + 1) & 2) === 0);
+          for (let step = 0; step < size; step++) {
+            const r = upward ? (size - 1 - step) : step;
+            for (let k = 0; k < 2; k++) {
+              const c = right - k;
+              if (!isFunc[r][c]) mat[r][c] = bi < allBits.length ? allBits[bi++] : 0;
+            }
+          }
+        }
+
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (!isFunc[r][c] && ((r + c) % 2 === 0)) mat[r][c] ^= 1;
+          }
+        }
+
+        const fmtData = 0b00000; // EC M (00) + Mask 0 (000)
+        let rem = fmtData;
+        for (let i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >> 9) * 0x537);
+        const fmtBits = ((fmtData << 10) | rem) ^ 0x5412;
+        const getFmt = (i) => (fmtBits >> i) & 1;
+        for (let i = 0; i <= 5; i++) mat[8][i] = getFmt(14 - i);
+        mat[8][7] = getFmt(8);
+        mat[8][8] = getFmt(7);
+        mat[7][8] = getFmt(6);
+        for (let i = 0; i <= 5; i++) mat[5 - i][8] = getFmt(5 - i);
+        for (let i = 0; i < 8; i++) mat[8][size - 1 - i] = getFmt(i);
+        for (let i = 0; i < 7; i++) mat[size - 7 + i][8] = getFmt(14 - i);
+
+        return { size, mat };
+      }
+
+      function toSvg(text, pxSize = 300) {
+        const { size, mat } = encode(text);
+        const quiet = 4;
+        const total = size + quiet * 2;
+        let rects = '';
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (mat[r][c]) rects += `<rect x="${c + quiet}" y="${r + quiet}" width="1" height="1" />`;
+          }
+        }
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" width="${pxSize}" height="${pxSize}" shape-rendering="crispEdges" style="display:block;margin:0 auto;max-width:100%;height:auto;border-radius:14px;border:2px solid #cbd5e1;background:#fff;"><rect width="${total}" height="${total}" fill="#fff"/><g fill="#0f172a">${rects}</g></svg>`;
+      }
+
+      return { toSvg };
+    })();
+
+    // =========================================================================
+    // GRÁFICO SVG (100% OFFLINE)
+    // =========================================================================
+
+    function renderEvolutionChart(history) {
+      if (!history || history.length === 0) {
+        return `<p class="text-muted">Feche o primeiro mês para visualizar o gráfico de evolução financeira da empresa.</p>`;
+      }
+      const w = 680, h = 230, padL = 62, padR = 24, padT = 20, padB = 34;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+
+      const cashVals = history.map(x => x.cashAfter);
+      const profitVals = history.map(x => x.netProfit);
+      const allVals = [...cashVals, ...profitVals, 0];
+      let minV = Math.min(...allVals);
+      let maxV = Math.max(...allVals);
+      if (maxV === minV) { maxV += 1000; minV -= 500; }
+      const margin = (maxV - minV) * 0.12;
+      minV -= margin;
+      maxV += margin;
+
+      const xPos = (i) => history.length === 1 ? padL + plotW / 2 : padL + (i / (history.length - 1)) * plotW;
+      const yPos = (v) => padT + plotH - ((v - minV) / (maxV - minV)) * plotH;
+
+      const zeroY = yPos(0);
+      const cashPoints = history.map((x, i) => `${xPos(i).toFixed(1)},${yPos(x.cashAfter).toFixed(1)}`).join(' ');
+      const profitPoints = history.map((x, i) => `${xPos(i).toFixed(1)},${yPos(x.netProfit).toFixed(1)}`).join(' ');
+
+      const gridTicks = 4;
+      let gridLines = '';
+      for (let t = 0; t <= gridTicks; t++) {
+        const val = minV + (t / gridTicks) * (maxV - minV);
+        const y = yPos(val);
+        gridLines += `
+          <line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3,3" />
+          <text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748b">${fmtMoney(val)}</text>
+        `;
+      }
+
+      let xLabels = '';
+      const step = Math.max(1, Math.ceil(history.length / 10));
+      history.forEach((rec, i) => {
+        if (i % step === 0 || i === history.length - 1) {
+          xLabels += `<text x="${xPos(i)}" y="${h - 10}" text-anchor="middle" font-size="11" fill="#64748b">M${rec.month}</text>`;
+        }
+      });
+
+      const dotsCash = history.map((rec, i) =>
+        `<circle cx="${xPos(i)}" cy="${yPos(rec.cashAfter)}" r="4.5" fill="#4338ca"><title>Mês ${rec.month} — Caixa: ${fmtMoney(rec.cashAfter)}</title></circle>`
+      ).join('');
+
+      const dotsProfit = history.map((rec, i) =>
+        `<circle cx="${xPos(i)}" cy="${yPos(rec.netProfit)}" r="4" fill="#059669"><title>Mês ${rec.month} — Lucro: ${fmtMoney(rec.netProfit)}</title></circle>`
+      ).join('');
+
+      return `
+        <div class="chart-box">
+          <svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:${w}px;height:auto;display:block;">
+            ${gridLines}
+            <line x1="${padL}" y1="${zeroY}" x2="${w - padR}" y2="${zeroY}" stroke="#94a3b8" stroke-width="1.5" />
+            ${history.length > 1 ? `<polyline fill="none" stroke="#4338ca" stroke-width="3" points="${cashPoints}" />` : ''}
+            ${history.length > 1 ? `<polyline fill="none" stroke="#059669" stroke-width="2.5" stroke-dasharray="6,4" points="${profitPoints}" />` : ''}
+            ${dotsCash}
+            ${dotsProfit}
+            ${xLabels}
+          </svg>
+          <div class="flex mt-1" style="font-size:0.84rem;">
+            <span class="badge">● Caixa Acumulado (R$)</span>
+            <span class="badge badge-success">● Lucro/Prejuízo Mensal (R$)</span>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // INTERFACE E FLUXO DA APLICAÇÃO
+    // =========================================================================
+
+    const App = {
+      view: 'home', // home | wizard | play | ranking | report
+      activeCompanyId: null,
+      activeTab: 'decisions', // decisions | team | upgrades | finances | history
+      wizardStep: 1,
+      wizardDraft: null,
+      pendingEvent: null,
+      lastReport: null,
+
+      init() {
+        if (localStorage.getItem(PROJECTOR_KEY) === '1') {
+          document.documentElement.classList.add('projector-mode');
+        }
+        this.render();
+      },
+
+      toggleProjector() {
+        const isOn = document.documentElement.classList.toggle('projector-mode');
+        localStorage.setItem(PROJECTOR_KEY, isOn ? '1' : '0');
+        showToast(isOn ? 'Modo Projetor ativado (texto ampliado)' : 'Modo Normal restaurado');
+        this.renderTopbar();
+      },
+
+      getActiveCompany() {
+        if (!this.activeCompanyId) return null;
+        return loadAllCompanies().find(c => c.id === this.activeCompanyId) || null;
+      },
+
+      goHome() {
+        this.view = 'home';
+        this.pendingEvent = null;
+        this.lastReport = null;
+        this.render();
+      },
+
+      openRanking() {
+        this.view = 'ranking';
+        this.render();
+      },
+
+      openReport(id) {
+        if (id) this.activeCompanyId = id;
+        this.view = 'report';
+        this.render();
+      },
+
+      openCompany(id) {
+        this.activeCompanyId = id;
+        this.activeTab = 'decisions';
+        this.view = 'play';
+        this.render();
+      },
+
+      startWizard() {
+        this.wizardStep = 1;
+        this.wizardDraft = {
+          name: '',
+          members: '',
+          slogan: '',
+          sectorId: 'food',
+          audienceId: 'families',
+          modelId: 'home',
+          diffId: 'quality'
+        };
+        this.view = 'wizard';
+        this.render();
+      },
+
+      updateDraft(field, value) {
+        this.wizardDraft[field] = value;
+        if (field !== 'name' && field !== 'members' && field !== 'slogan') {
+          this.render();
+        }
+      },
+
+      wizardNext() {
+        if (this.wizardStep === 1) {
+          const nameInput = document.getElementById('wiz-name');
+          const membersInput = document.getElementById('wiz-members');
+          const sloganInput = document.getElementById('wiz-slogan');
+          if (nameInput) this.wizardDraft.name = nameInput.value.trim();
+          if (membersInput) this.wizardDraft.members = membersInput.value.trim();
+          if (sloganInput) this.wizardDraft.slogan = sloganInput.value.trim();
+          if (!this.wizardDraft.name) {
+            showToast('Dê um nome para a empresa antes de continuar!');
+            if (nameInput) nameInput.focus();
+            return;
+          }
+        }
+        if (this.wizardStep < 4) {
+          this.wizardStep++;
+          this.render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          this.createCompanyFromDraft();
+        }
+      },
+
+      wizardBack() {
+        if (this.wizardStep > 1) {
+          this.wizardStep--;
+          this.render();
+        } else {
+          this.goHome();
+        }
+      },
+
+      createCompanyFromDraft() {
+        const d = this.wizardDraft;
+        const model = byId(MODELS, d.modelId);
+        const diff = byId(DIFFERENTIALS, d.diffId);
+        const startingCapital = 3500;
+        const company = {
+          id: 'emp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          name: d.name,
+          members: d.members || 'Equipe Empreendedora',
+          slogan: d.slogan || 'Começando pequeno, sonhando grande.',
+          sectorId: d.sectorId,
+          audienceId: d.audienceId,
+          modelId: d.modelId,
+          diffId: d.diffId,
+          month: 1,
+          cash: startingCapital - model.startupCost,
+          startingCapital,
+          reputation: clamp(model.repStart + (diff.repBonus || 0), 35, 80),
+          quality: clamp(58 + (diff.qualityBonus || 0), 40, 85),
+          moral: 80,
+          loyalCustomers: 6,
+          stage: 1,
+          status: 'active',
+          negativeStreak: 0,
+          permCapBonus: 0,
+          staff: [],
+          upgrades: [],
+          loans: [],
+          decisions: {
+            priceId: 'justo',
+            marketingId: 'social',
+            qualityId: 'padrao'
+          },
+          history: [],
+          recentEvents: [],
+          totalRevenue: 0,
+          totalProfit: 0,
+          totalSales: 0,
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString()
+        };
+        upsertCompany(company);
+        showToast(`Empresa "${company.name}" fundada com sucesso!`);
+        this.openCompany(company.id);
+      },
+
+      // Decisões do mês
+      setDecision(field, val) {
+        const c = this.getActiveCompany();
+        if (!c || c.status !== 'active') return;
+        c.decisions[field] = val;
+        upsertCompany(c);
+        this.render();
+      },
+
+      hireStaff(staffId) {
+        const c = this.getActiveCompany();
+        if (!c || c.status !== 'active') return;
+        const maxStaff = Engine.getMaxStaff(c);
+        if (c.staff.length >= maxStaff) {
+          showToast(`Limite de equipe atingido (${maxStaff}). Expanda sua estrutura para contratar mais.`);
+          return;
+        }
+        const s = byId(STAFF_CATALOG, staffId);
+        c.staff.push(staffId);
+        upsertCompany(c);
+        showToast(`${s.name} contratado(a)! Salário entra nos custos fixos do mês.`);
+        this.render();
+      },
+
+      fireStaff(staffId) {
+        const c = this.getActiveCompany();
+        if (!c || c.status !== 'active') return;
+        const idx = c.staff.indexOf(staffId);
+        if (idx < 0) return;
+        const s = byId(STAFF_CATALOG, staffId);
+        const severance = Math.round(s.salary * 0.5);
+        if (!confirm(`Dispensar ${s.name}? Haverá custo de rescisão imediato de ${fmtMoney(severance)} e leve queda na moral (-6).`)) return;
+        c.staff.splice(idx, 1);
+        c.cash -= severance;
+        c.moral = clamp(c.moral - 6, 15, 100);
+        upsertCompany(c);
+        showToast(`${s.name} dispensado(a). Rescisão: ${fmtMoney(severance)}.`);
+        this.render();
+      },
+
+      buyUpgrade(upgradeId) {
+        const c = this.getActiveCompany();
+        if (!c || c.status !== 'active') return;
+        if (c.upgrades.includes(upgradeId)) return;
+        const u = byId(UPGRADES_CATALOG, upgradeId);
+        if (c.cash < u.cost) {
+          showToast(`Caixa insuficiente! Você precisa de ${fmtMoney(u.cost)}.`);
+          return;
+        }
+        c.cash -= u.cost;
+        c.upgrades.push(upgradeId);
+        c.quality = clamp(c.quality + (u.qualDelta || 0), 15, 100);
+        c.reputation = clamp(c.reputation + (u.repDelta || 0), 5, 100);
+        c.stage = Engine.computeStage(c);
+        upsertCompany(c);
+        showToast(`Melhoria adquirida: ${u.name}!`);
+        this.render();
+      },
+
+      takeLoan(loanId) {
+        const c = this.getActiveCompany();
+        if (!c || c.status !== 'active') return;
+        const opt = byId(LOAN_OPTIONS, loanId);
+        if (!opt) return;
+        if (c.loans.length >= 2) {
+          showToast('Limite de 2 empréstimos ativos simultâneos atingido.');
+          return;
+        }
+        if (c.stage < opt.minStage) {
+          showToast(`Disponível a partir do Nível ${opt.minStage}.`);
+          return;
+        }
+        const totalPay = opt.months * opt.installment;
+        if (!confirm(`Contratar ${opt.label}?\nVocê recebe ${fmtMoney(opt.amount)} agora e paga ${opt.months}x de ${fmtMoney(opt.installment)} (Total: ${fmtMoney(totalPay)}).`)) return;
+        c.cash += opt.amount;
+        c.loans.push({
+          id: 'loan_' + Date.now(),
+          label: opt.label,
+          amount: opt.amount,
+          installment: opt.installment,
+          remainingMonths: opt.months,
+          totalMonths: opt.months
+        });
+        upsertCompany(c);
+        showToast(`${fmtMoney(opt.amount)} creditados no caixa!`);
+        this.render();
+      },
+
+      // Avançar Mês -> Abre Modal do Evento Aleatório
+      triggerNextMonth() {
+        const c = this.getActiveCompany();
+        if (!c || c.status !== 'active') return;
+        this.pendingEvent = Engine.pickRandomEvent(c);
+        this.renderModal();
+      },
+
+      resolveEventChoice(choiceIndex) {
+        const c = this.getActiveCompany();
+        if (!c || !this.pendingEvent) return;
+        const record = Engine.simulateMonth(c, this.pendingEvent, choiceIndex);
+        this.pendingEvent = null;
+        this.lastReport = record;
+        this.render();
+        this.renderModal();
+      },
+
+      closeModal() {
+        this.pendingEvent = null;
+        this.lastReport = null;
+        document.getElementById('modal-root').innerHTML = '';
+      },
+
+      // Exportar / Importar Progresso
+      openSaveModal(companyId) {
+        const companies = loadAllCompanies();
+        const target = companyId ? companies.find(c => c.id === companyId) : null;
+        const payload = target ? { type: 'single_company', data: target } : { type: 'all_companies', data: companies };
+        const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+
+        document.getElementById('modal-root').innerHTML = `
+          <div class="modal-backdrop" onclick="if(event.target===this) App.closeModal()">
+            <div class="modal">
+              <div class="card-header">
+                <h2 class="card-title">💾 Salvar / Transferir Progresso entre Aulas</h2>
+                <button class="btn btn-sm" onclick="App.closeModal()">Fechar ✕</button>
+              </div>
+              <p class="text-muted">
+                O progresso já fica salvo automaticamente neste navegador. Use as opções abaixo para <strong>levar para outro computador/celular</strong> ou <strong>reunir os grupos no projetor</strong>:
+              </p>
+
+              <div class="card mb-2" style="background:var(--surface-2);">
+                <h3 style="margin:0 0 0.5rem 0;font-size:1rem;">📤 Exportar ${target ? `Empresa "${escapeHtml(target.name)}"` : 'Todas as Empresas'}</h3>
+                <div class="flex mb-1">
+                  <button class="btn btn-primary btn-sm" onclick="App.copySaveCode()">📋 Copiar Código</button>
+                  <button class="btn btn-sm" onclick="App.downloadSaveFile(${target ? `'${target.id}'` : 'null'})">⬇️ Baixar Arquivo (.json)</button>
+                </div>
+                <textarea id="export-code-box" rows="3" readonly style="font-size:0.78rem;font-family:monospace;">${encoded}</textarea>
+              </div>
+
+              <div class="card" style="background:var(--surface-2);">
+                <h3 style="margin:0 0 0.5rem 0;font-size:1rem;">📥 Importar Empresa / Progresso</h3>
+                <p style="font-size:0.85rem;margin:0 0 0.5rem 0;" class="text-muted">Cole o código copiado de outro aparelho ou selecione um arquivo <code>.json</code>:</p>
+                <textarea id="import-code-box" rows="3" placeholder="Cole aqui o código de salvamento..." style="font-size:0.82rem;font-family:monospace;"></textarea>
+                <div class="flex mt-1">
+                  <button class="btn btn-success btn-sm" onclick="App.importFromCode()">✅ Importar Código</button>
+                  <label class="btn btn-sm" style="margin:0;cursor:pointer;">
+                    📂 Carregar Arquivo .json
+                    <input type="file" accept=".json,application/json" style="display:none;" onchange="App.importFromFile(event)" />
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      },
+
+      copySaveCode() {
+        const box = document.getElementById('export-code-box');
+        if (!box) return;
+        box.select();
+        navigator.clipboard?.writeText(box.value).then(() => showToast('Código copiado! Cole no WhatsApp ou Classroom.'))
+          .catch(() => { document.execCommand('copy'); showToast('Código copiado!'); });
+      },
+
+      downloadSaveFile(companyId) {
+        const companies = loadAllCompanies();
+        const target = companyId ? companies.find(c => c.id === companyId) : null;
+        const payload = target ? { type: 'single_company', data: target } : { type: 'all_companies', data: companies };
+        const filename = target
+          ? `empreenda_${target.name.toLowerCase().replace(/[^a-z0-9]+/g, '_')}_m${target.month}.json`
+          : `empreenda_turma_${new Date().toISOString().slice(0, 10)}.json`;
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast(`Arquivo ${filename} baixado!`);
+      },
+
+      applyImportedPayload(payload) {
+        let importedCount = 0;
+        if (payload && payload.type === 'single_company' && payload.data && payload.data.id) {
+          upsertCompany(payload.data);
+          importedCount = 1;
+        } else if (payload && payload.type === 'all_companies' && Array.isArray(payload.data)) {
+          payload.data.forEach(comp => {
+            if (comp && comp.id) { upsertCompany(comp); importedCount++; }
+          });
+        } else if (payload && payload.id && payload.sectorId) {
+          upsertCompany(payload);
+          importedCount = 1;
+        } else {
+          throw new Error('Formato inválido');
+        }
+        this.closeModal();
+        showToast(`${importedCount} empresa(s) importada(s) com sucesso!`);
+        this.render();
+      },
+
+      importFromCode() {
+        const raw = (document.getElementById('import-code-box')?.value || '').trim();
+        if (!raw) { showToast('Cole um código primeiro.'); return; }
+        try {
+          let payload;
+          if (raw.startsWith('{')) {
+            payload = JSON.parse(raw);
+          } else {
+            payload = JSON.parse(decodeURIComponent(escape(atob(raw))));
+          }
+          this.applyImportedPayload(payload);
+        } catch (e) {
+          showToast('Código inválido ou incompleto. Verifique se copiou inteiro.');
+        }
+      },
+
+      importFromFile(event) {
+        const file = event.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const payload = JSON.parse(reader.result);
+            this.applyImportedPayload(payload);
+          } catch (e) {
+            showToast('Arquivo .json inválido.');
+          }
+        };
+        reader.readAsText(file);
+      },
+
+      removeCompany(id) {
+        const comp = loadAllCompanies().find(c => c.id === id);
+        const name = comp ? comp.name : 'esta empresa';
+        if (!confirm(`Excluir a empresa "${name}" deste navegador? Essa ação não pode ser desfeita.`)) return;
+        deleteCompanyById(id);
+        if (this.activeCompanyId === id) this.activeCompanyId = null;
+        showToast(`Empresa "${name}" removida.`);
+        this.render();
+      },
+
+      getShareUrl() {
+        if (window.location && /^https?:\/\//i.test(window.location.href)) {
+          return window.location.href.split('#')[0].split('?')[0];
+        }
+        return DEFAULT_SHARE_URL;
+      },
+
+      openQrModal() {
+        const url = this.getShareUrl();
+        let qrHtml = '';
+        try {
+          qrHtml = MiniQR.toSvg(url, 320);
+        } catch (e) {
+          qrHtml = `<p class="text-danger">${escapeHtml(e.message)}</p>`;
+        }
+        document.getElementById('modal-root').innerHTML = `
+          <div class="modal-backdrop" onclick="if(event.target===this) App.closeModal()">
+            <div class="modal" style="max-width:540px;text-align:center;">
+              <div class="card-header">
+                <h2 class="card-title">📱 Acessar no Celular (QR Code)</h2>
+                <button class="btn btn-sm" onclick="App.closeModal()">Fechar ✕</button>
+              </div>
+              <p class="text-muted" style="margin-top:0;font-size:0.92rem;">
+                Aponte a câmera do celular para a tela para abrir o simulador <strong>Empreenda!</strong> direto no navegador:
+              </p>
+              <div id="qr-svg-wrap" style="padding:0.75rem 0;">${qrHtml}</div>
+              <div class="form-group" style="text-align:left;margin-top:0.5rem;">
+                <label for="qr-url-input">Link do jogo (você pode alterar se mudar o endereço):</label>
+                <div class="flex">
+                  <input type="text" id="qr-url-input" value="${escapeHtml(url)}" style="flex:1;font-size:0.9rem;" oninput="App.refreshQrPreview()" />
+                </div>
+              </div>
+              <div class="flex" style="justify-content:center;margin-top:0.75rem;">
+                <button class="btn btn-primary" onclick="App.copyShareLink()">📋 Copiar Link</button>
+                <button class="btn" onclick="App.downloadQrSvg()">⬇️ Baixar QR Code (.svg)</button>
+              </div>
+            </div>
+          </div>
+        `;
+      },
+
+      refreshQrPreview() {
+        const input = document.getElementById('qr-url-input');
+        const wrap = document.getElementById('qr-svg-wrap');
+        if (!input || !wrap) return;
+        const val = input.value.trim();
+        if (!val) { wrap.innerHTML = '<p class="text-muted">Digite um link acima para gerar o QR Code.</p>'; return; }
+        try {
+          wrap.innerHTML = MiniQR.toSvg(val, 320);
+        } catch (e) {
+          wrap.innerHTML = `<p class="text-danger">${escapeHtml(e.message)}</p>`;
+        }
+      },
+
+      copyShareLink() {
+        const input = document.getElementById('qr-url-input');
+        const val = (input ? input.value : this.getShareUrl()).trim();
+        if (!val) return;
+        navigator.clipboard?.writeText(val).then(() => showToast('Link copiado! Agora é só colar no WhatsApp ou Classroom.'))
+          .catch(() => { if (input) { input.select(); document.execCommand('copy'); } showToast('Link copiado!'); });
+      },
+
+      downloadQrSvg() {
+        const wrap = document.getElementById('qr-svg-wrap');
+        const svg = wrap ? wrap.querySelector('svg') : null;
+        if (!svg) return;
+        const blob = new Blob([svg.outerHTML], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'qrcode_empreenda.svg';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('QR Code baixado (qrcode_empreenda.svg)!');
+      },
+
+      openHelpModal() {
+        document.getElementById('modal-root').innerHTML = `
+          <div class="modal-backdrop" onclick="if(event.target===this) App.closeModal()">
+            <div class="modal">
+              <div class="card-header">
+                <h2 class="card-title">📖 Como Jogar & Conceitos de Empreendedorismo</h2>
+                <button class="btn btn-sm" onclick="App.closeModal()">Fechar ✕</button>
+              </div>
+              <div class="grid">
+                <div class="callout callout-info">
+                  <strong>Objetivo:</strong> Começar um negócio do zero com capital limitado, sobreviver aos desafios mensais, manter o caixa positivo e crescer de <em>Começando de Baixo (Nível 1)</em> até <em>Negócio em Expansão (Nível 5)</em>.
+                </div>
+                <div>
+                  <h4 style="margin:0 0 0.35rem 0;">Conceitos reais aplicados no jogo:</h4>
+                  <ul style="margin:0;padding-left:1.25rem;display:grid;gap:0.35rem;font-size:0.92rem;">
+                    <li><strong>Custo Fixo:</strong> Contas que você paga todo mês vendendo muito ou pouco (aluguel, salários, marketing, parcelas).</li>
+                    <li><strong>Custo Variável:</strong> Custo de insumos/produção que só existe quando você realiza uma venda.</li>
+                    <li><strong>Margem de Contribuição:</strong> Preço de Venda − Custo Variável. É o que sobra de cada venda para pagar os custos fixos e gerar lucro!</li>
+                    <li><strong>Capacidade Produtiva (Gargalo):</strong> Não adianta investir pesado em marketing se sua equipe/estrutura não consegue atender a fila de clientes.</li>
+                    <li><strong>Fit Produto × Público:</strong> Cobrar caro de um público econômico reduz vendas; entregar qualidade baixa para um público exigente derruba a reputação.</li>
+                    <li><strong>Fluxo de Caixa:</strong> Ficar com caixa negativo por 2 meses seguidos ou estourar o limite leva à falência — mesmo que o produto seja bom!</li>
+                  </ul>
+                </div>
+                <div class="callout callout-success">
+                  <strong>Dica para o Projeto em Sala:</strong> Use o botão <strong>"📺 Projetor"</strong> no topo para ampliar as fontes na lousa e o botão <strong>"💾 Salvar / Importar"</strong> para continuar o jogo nas próximas aulas ou juntar as empresas da turma no <strong>Ranking</strong>!
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      },
+
+      // =======================================================================
+      // RENDERIZAÇÃO
+      // =======================================================================
+
+      render() {
+        this.renderTopbar();
+        const root = document.getElementById('app');
+        if (this.view === 'home') root.innerHTML = this.viewHome();
+        else if (this.view === 'wizard') root.innerHTML = this.viewWizard();
+        else if (this.view === 'play') root.innerHTML = this.viewPlay();
+        else if (this.view === 'ranking') root.innerHTML = this.viewRanking();
+        else if (this.view === 'report') root.innerHTML = this.viewReport();
+      },
+
+      renderTopbar() {
+        const isProj = document.documentElement.classList.contains('projector-mode');
+        const c = this.view === 'play' ? this.getActiveCompany() : null;
+        document.getElementById('topbar-actions').innerHTML = `
+          ${this.view !== 'home' ? `<button class="btn btn-sm" onclick="App.goHome()">🏠 Empresas</button>` : ''}
+          <button class="btn btn-sm ${this.view === 'ranking' ? 'btn-active' : ''}" onclick="App.openRanking()">🏆 Ranking da Turma</button>
+          <button class="btn btn-sm" onclick="App.openSaveModal(${c ? `'${c.id}'` : 'null'})">💾 Salvar / Importar</button>
+          <button class="btn btn-sm" onclick="App.openQrModal()" title="Mostrar QR Code para a turma acessar no celular">📱 QR Code</button>
+          <button class="btn btn-sm hide-mobile ${isProj ? 'btn-active' : ''}" onclick="App.toggleProjector()" title="Aumentar texto para projetor em sala">📺 Projetor</button>
+          <button class="btn btn-sm" onclick="App.openHelpModal()">❓ Guia</button>
+        `;
+      },
+
+      viewHome() {
+        const companies = loadAllCompanies();
+        return `
+          <section class="hero">
+            <h1>Transforme uma ideia em uma empresa de verdade</h1>
+            <p>
+              Escolha seu ramo, público-alvo e estrutura inicial. Tome decisões mensais de preço, marketing, qualidade e equipe, enfrente imprevistos reais do mercado e tente sair da garagem até se tornar referência!
+            </p>
+            <div class="flex">
+              <button class="btn btn-lg" style="background:#fff;color:var(--primary);border:none;" onclick="App.startWizard()">
+                ➕ Fundar Nova Empresa
+              </button>
+              ${companies.length > 0 ? `<button class="btn btn-lg" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.4);" onclick="App.openRanking()">🏆 Ver Ranking (${companies.length})</button>` : ''}
+              <button class="btn btn-lg" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.35);" onclick="App.openSaveModal(null)">
+                📥 Importar Save de Outro Aparelho
+              </button>
+            </div>
+          </section>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">📂 Empresas Salvas neste Aparelho (${companies.length})</h2>
+              <span class="text-muted" style="font-size:0.86rem;">O progresso salva automaticamente a cada mês</span>
+            </div>
+
+            ${companies.length === 0 ? `
+              <div style="text-align:center;padding:2rem 1rem;">
+                <div style="font-size:3rem;margin-bottom:0.5rem;">🚀</div>
+                <h3 style="margin:0 0 0.4rem 0;">Nenhuma empresa criada ainda</h3>
+                <p class="text-muted" style="max-width:480px;margin:0 auto 1rem auto;">
+                  Clique em <strong>"Fundar Nova Empresa"</strong> para montar o primeiro negócio da turma, ou importe um código salvo de outra aula.
+                </p>
+                <button class="btn btn-primary" onclick="App.startWizard()">Começar Agora</button>
+              </div>
+            ` : `
+              <div class="grid grid-2">
+                ${companies.map(c => {
+                  const sec = Engine.getSector(c);
+                  const st = STAGES[(c.stage || 1) - 1];
+                  const nw = Engine.getNetWorth(c);
+                  return `
+                    <div class="card" style="box-shadow:none;background:var(--surface-2);display:flex;flex-direction:column;justify-content:space-between;gap:0.8rem;">
+                      <div>
+                        <div class="space-between">
+                          <div class="flex">
+                            <span style="font-size:1.6rem;">${sec?.icon || '🏢'}</span>
+                            <div>
+                              <div style="font-weight:800;font-size:1.05rem;">${escapeHtml(c.name)}</div>
+                              <div class="text-muted" style="font-size:0.82rem;">${escapeHtml(c.members)} • ${sec?.name || ''}</div>
+                            </div>
+                          </div>
+                          ${c.status === 'bankrupt'
+                            ? `<span class="badge badge-danger">Faliu (Mês ${c.month - 1})</span>`
+                            : `<span class="badge">${st.icon} Nível ${c.stage}</span>`}
+                        </div>
+
+                        <div class="grid grid-3 mt-1" style="gap:0.5rem;margin-top:0.8rem;">
+                          <div style="background:#fff;padding:0.5rem 0.65rem;border-radius:8px;border:1px solid var(--border);">
+                            <div style="font-size:0.72rem;color:var(--text-muted);font-weight:700;">MÊS ATUAL</div>
+                            <div style="font-weight:800;">Mês ${c.month}</div>
+                          </div>
+                          <div style="background:#fff;padding:0.5rem 0.65rem;border-radius:8px;border:1px solid var(--border);">
+                            <div style="font-size:0.72rem;color:var(--text-muted);font-weight:700;">CAIXA</div>
+                            <div style="font-weight:800;" class="${c.cash < 0 ? 'text-danger' : 'text-success'}">${fmtMoney(c.cash)}</div>
+                          </div>
+                          <div style="background:#fff;padding:0.5rem 0.65rem;border-radius:8px;border:1px solid var(--border);">
+                            <div style="font-size:0.72rem;color:var(--text-muted);font-weight:700;">REPUTAÇÃO</div>
+                            <div style="font-weight:800;">⭐ ${c.reputation}/100</div>
+                          </div>
+                        </div>
+                        <div class="text-muted mt-1" style="font-size:0.8rem;">
+                          Patrimônio estimado: <strong>${fmtMoney(nw)}</strong> • Clientes fiéis: <strong>${c.loyalCustomers}</strong>
+                        </div>
+                      </div>
+
+                      <div class="flex">
+                        <button class="btn btn-primary btn-sm" style="flex:1;" onclick="App.openCompany('${c.id}')">
+                          ${c.status === 'bankrupt' ? '🔍 Ver Histórico' : '▶️ Continuar Jogo'}
+                        </button>
+                        <button class="btn btn-sm" onclick="App.openReport('${c.id}')" title="Relatório para impressão/entrega">📄 Relatório</button>
+                        <button class="btn btn-sm" onclick="App.openSaveModal('${c.id}')" title="Exportar código desta empresa">💾</button>
+                        <button class="btn btn-sm" onclick="App.removeCompany('${c.id}')" title="Excluir">🗑️</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </div>
+        `;
+      },
+
+      viewWizard() {
+        const d = this.wizardDraft;
+        const fit = Engine.evaluateFit(d.sectorId, d.audienceId, d.modelId, d.diffId);
+        const selModel = byId(MODELS, d.modelId);
+
+        return `
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">🏗️ Fundação da Empresa — Passo ${this.wizardStep} de 4</h2>
+              <button class="btn btn-sm" onclick="App.goHome()">Cancelar</button>
+            </div>
+
+            <div class="stepper">
+              <div class="step-pill ${this.wizardStep === 1 ? 'active' : this.wizardStep > 1 ? 'done' : ''}">1. Identidade</div>
+              <div class="step-pill ${this.wizardStep === 2 ? 'active' : this.wizardStep > 2 ? 'done' : ''}">2. Ramo & Serviço</div>
+              <div class="step-pill ${this.wizardStep === 3 ? 'active' : this.wizardStep > 3 ? 'done' : ''}">3. Público-Alvo</div>
+              <div class="step-pill ${this.wizardStep === 4 ? 'active' : ''}">4. Estrutura & Diferencial</div>
+            </div>
+
+            ${this.wizardStep === 1 ? `
+              <div class="grid grid-2">
+                <div>
+                  <div class="form-group">
+                    <label for="wiz-name">Nome da Empresa *</label>
+                    <input type="text" id="wiz-name" value="${escapeHtml(d.name)}" placeholder="Ex.: Sabor da Vila, PixelLab, PetFeliz..." maxlength="40" />
+                  </div>
+                  <div class="form-group">
+                    <label for="wiz-members">Integrantes do Grupo / Empreendedor(es)</label>
+                    <input type="text" id="wiz-members" value="${escapeHtml(d.members)}" placeholder="Ex.: Ana, Lucas, Bia e Pedro (Grupo 2)" maxlength="80" />
+                  </div>
+                  <div class="form-group">
+                    <label for="wiz-slogan">Slogan ou Propósito (opcional)</label>
+                    <input type="text" id="wiz-slogan" value="${escapeHtml(d.slogan)}" placeholder="Ex.: Qualidade artesanal com preço justo" maxlength="80" />
+                  </div>
+                </div>
+                <div class="callout callout-info" style="align-self:start;">
+                  <strong>💰 Capital Inicial da Equipe: R$ 3.500</strong>
+                  <p style="margin:0.5rem 0 0 0;">
+                    Todas as equipes começam com <strong>R$ 3.500</strong> de economias próprias. Parte desse valor será usada para montar a estrutura inicial (Passo 4) e o restante será o seu <strong>capital de giro</strong> para aguentar os primeiros meses!
+                  </p>
+                </div>
+              </div>
+            ` : ''}
+
+            ${this.wizardStep === 2 ? `
+              <p class="text-muted mb-2">Escolha o setor de atuação. Cada ramo tem margem, volume de pedidos e comportamento de mercado diferentes:</p>
+              <div class="grid grid-3">
+                ${SECTORS.map(s => `
+                  <button class="option-card ${d.sectorId === s.id ? 'selected' : ''}" onclick="App.updateDraft('sectorId', '${s.id}')">
+                    <div class="option-title"><span>${s.icon} ${s.name}</span></div>
+                    <div class="option-desc"><em>${s.examples}</em></div>
+                    <div class="option-desc">${s.desc}</div>
+                    <div class="option-meta">
+                      <span class="badge">Preço ref: ${fmtMoney(s.basePrice)}</span>
+                      <span class="badge badge-neutral">Custo var: ${fmtMoney(s.baseVarCost)}</span>
+                    </div>
+                  </button>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            ${this.wizardStep === 3 ? `
+              <p class="text-muted mb-2">Para quem vocês vão vender? O público-alvo define o quanto aceitam pagar e o nível de qualidade que esperam:</p>
+              <div class="grid grid-2">
+                ${AUDIENCES.map(a => {
+                  const sec = byId(SECTORS, d.sectorId);
+                  const isIdeal = sec.idealAudiences.includes(a.id);
+                  return `
+                    <button class="option-card ${d.audienceId === a.id ? 'selected' : ''}" onclick="App.updateDraft('audienceId', '${a.id}')">
+                      <div class="option-title">
+                        <span>${a.icon} ${a.name}</span>
+                        ${isIdeal ? `<span class="badge badge-success">Alta afinidade</span>` : `<span class="badge badge-warning">Mais desafiador</span>`}
+                      </div>
+                      <div class="option-desc">${a.desc}</div>
+                      <div class="option-meta">
+                        <span class="badge badge-info">Qualidade esperada: ${a.qualityExpectation}+</span>
+                        <span class="badge badge-neutral">Ticket: ${Math.round(a.ticketBonus * 100)}%</span>
+                      </div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            ` : ''}
+
+            ${this.wizardStep === 4 ? `
+              <h3 style="margin:0 0 0.5rem 0;">Onde a empresa vai começar? (Capital disponível: R$ 3.500)</h3>
+              <div class="grid grid-3 mb-2">
+                ${MODELS.map(m => `
+                  <button class="option-card ${d.modelId === m.id ? 'selected' : ''}" onclick="App.updateDraft('modelId', '${m.id}')">
+                    <div class="option-title"><span>${m.icon} ${m.name}</span></div>
+                    <div class="option-desc">${m.desc}</div>
+                    <div class="option-meta">
+                      <span class="badge badge-danger">Montagem: ${fmtMoney(m.startupCost)}</span>
+                      <span class="badge badge-warning">Fixo: ${fmtMoney(m.fixedCost)}/mês</span>
+                      <span class="badge badge-info">Cap: ${m.capacity}/mês</span>
+                    </div>
+                  </button>
+                `).join('')}
+              </div>
+
+              <h3 style="margin:1rem 0 0.5rem 0;">Qual será o principal diferencial competitivo?</h3>
+              <div class="grid grid-4 mb-2">
+                ${DIFFERENTIALS.map(df => `
+                  <button class="option-card ${d.diffId === df.id ? 'selected' : ''}" onclick="App.updateDraft('diffId', '${df.id}')">
+                    <div class="option-title"><span>${df.icon} ${df.name}</span></div>
+                    <div class="option-desc">${df.desc}</div>
+                  </button>
+                `).join('')}
+              </div>
+
+              ${fit ? `
+                <div class="callout ${fit.score >= 80 ? 'callout-success' : 'callout-warning'} mt-2">
+                  <div class="space-between">
+                    <strong>🧭 Análise Inicial de Modelo de Negócio (Fit: ${fit.score}/100)</strong>
+                    <strong>Caixa após montagem: ${fmtMoney(3500 - selModel.startupCost)}</strong>
+                  </div>
+                  <ul style="margin:0.4rem 0 0 0;padding-left:1.2rem;font-size:0.9rem;">
+                    ${fit.notes.map(n => `<li>${n}</li>`).join('')}
+                  </ul>
+                </div>
+              ` : ''}
+            ` : ''}
+
+            <div class="space-between mt-2" style="padding-top:1rem;border-top:1px solid var(--border);">
+              <button class="btn" onclick="App.wizardBack()">← Voltar</button>
+              <button class="btn btn-primary btn-lg" onclick="App.wizardNext()">
+                ${this.wizardStep < 4 ? 'Próximo Passo →' : '🚀 Abrir as Portas da Empresa!'}
+              </button>
+            </div>
+          </div>
+        `;
+      },
+
+      viewPlay() {
+        const c = this.getActiveCompany();
+        if (!c) { this.view = 'home'; return this.viewHome(); }
+
+        const sec = Engine.getSector(c);
+        const aud = Engine.getAudience(c);
+        const diff = Engine.getDiff(c);
+        const st = STAGES[(c.stage || 1) - 1];
+        const capacity = Engine.getCapacity(c);
+        const fixed = Engine.getMonthlyFixedBreakdown(c);
+        const econ = Engine.getUnitEconomics(c);
+        const estDemand = Engine.estimateDemandPreview(c);
+        const estSales = Math.min(estDemand, capacity);
+        const estProfit = (estSales * econ.unitMargin) - fixed.total;
+        const breakEvenUnits = econ.unitMargin > 0 ? Math.ceil(fixed.total / econ.unitMargin) : '∞';
+        const monthName = MONTHS_PT[(c.month - 1) % 12];
+        const yearNum = Math.floor((c.month - 1) / 12) + 1;
+        const seasonFactor = sec.seasonality[(c.month - 1) % 12];
+
+        return `
+          <!-- Company Header -->
+          <div class="company-banner">
+            <div class="company-identity">
+              <div class="company-avatar">${sec.icon}</div>
+              <div>
+                <div class="flex" style="gap:0.5rem;">
+                  <h2 style="margin:0;font-size:1.3rem;">${escapeHtml(c.name)}</h2>
+                  <span class="badge">${st.icon} Nível ${c.stage}: ${st.name}</span>
+                  ${c.status === 'bankrupt' ? `<span class="badge badge-danger">FALÊNCIA</span>` : ''}
+                </div>
+                <div class="text-muted" style="font-size:0.86rem;">
+                  ${sec.name} • Público: <strong>${aud.name}</strong> • Diferencial: <strong>${diff.name}</strong> • Grupo: ${escapeHtml(c.members)}
+                </div>
+              </div>
+            </div>
+            <div class="flex">
+              <div style="text-align:right;margin-right:0.5rem;">
+                <div style="font-size:0.76rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;">Período Atual</div>
+                <div style="font-weight:800;font-size:1.05rem;">📅 Mês ${c.month} — ${monthName} (Ano ${yearNum})</div>
+                <div style="font-size:0.78rem;" class="text-muted">
+                  Sazonalidade: ${seasonFactor >= 1.10 ? '🔥 Alta temporada' : seasonFactor <= 0.94 ? '📉 Mês mais calmo' : '➖ Normal'}
+                </div>
+              </div>
+              <button class="btn btn-sm" onclick="App.openReport('${c.id}')">📄 Relatório</button>
+            </div>
+          </div>
+
+          ${c.status === 'bankrupt' ? `
+            <div class="callout callout-danger mb-2">
+              <strong>🚨 Empresa Encerrada por Falência (Mês ${c.month - 1})</strong>
+              <p style="margin:0.4rem 0 0 0;">
+                O fluxo de caixa ficou negativo além do limite de recuperação. Vocês podem analisar todo o histórico abaixo, gerar o <strong>Relatório Final</strong> para debater o aprendizado na aula e fundar uma nova empresa aplicando as lições!
+              </p>
+            </div>
+          ` : c.cash < 0 ? `
+            <div class="callout callout-danger mb-2">
+              <strong>⚠️ ALERTA VERMELHO: Caixa Negativo (${fmtMoney(c.cash)})!</strong>
+              Se a empresa fechar mais um mês no vermelho ou ultrapassar -R$ 2.500, declarará falência. Ajuste preços, corte marketing/custos ou avalie um microcrédito na aba Finanças.
+            </div>
+          ` : ''}
+
+          <!-- KPIs -->
+          <div class="grid grid-kpi mb-2">
+            <div class="kpi-card">
+              <span class="kpi-label">💰 Caixa Atual</span>
+              <span class="kpi-value ${c.cash < 0 ? 'text-danger' : 'text-success'}">${fmtMoney(c.cash)}</span>
+              <span class="kpi-sub">Patrimônio: ${fmtMoney(Engine.getNetWorth(c))}</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">⭐ Reputação</span>
+              <span class="kpi-value">${c.reputation}<span style="font-size:0.9rem;color:var(--text-muted);">/100</span></span>
+              <div class="progress-track mt-1"><div class="progress-fill" style="width:${c.reputation}%;background:${c.reputation >= 65 ? '#059669' : c.reputation >= 45 ? '#d97706' : '#e11d48'};"></div></div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">✨ Qualidade</span>
+              <span class="kpi-value">${c.quality}<span style="font-size:0.9rem;color:var(--text-muted);">/100</span></span>
+              <span class="kpi-sub">Esperado pelo público: ${aud.qualityExpectation}+</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">❤️ Clientes Fiéis</span>
+              <span class="kpi-value">${c.loyalCustomers}</span>
+              <span class="kpi-sub">Moral da equipe: ${c.moral}/100</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">⚙️ Capacidade / Mês</span>
+              <span class="kpi-value">${capacity}</span>
+              <span class="kpi-sub">${sec.unitName} • Demanda est.: ~${estDemand}</span>
+            </div>
+          </div>
+
+          <!-- Navigation Tabs -->
+          <div class="tabs">
+            <button class="tab-btn ${this.activeTab === 'decisions' ? 'active' : ''}" onclick="App.activeTab='decisions'; App.render();">🎯 Decisões do Mês</button>
+            <button class="tab-btn ${this.activeTab === 'team' ? 'active' : ''}" onclick="App.activeTab='team'; App.render();">👥 Equipe (${c.staff.length}/${Engine.getMaxStaff(c)})</button>
+            <button class="tab-btn ${this.activeTab === 'upgrades' ? 'active' : ''}" onclick="App.activeTab='upgrades'; App.render();">🏗️ Melhorias (${c.upgrades.length}/${UPGRADES_CATALOG.length})</button>
+            <button class="tab-btn ${this.activeTab === 'finances' ? 'active' : ''}" onclick="App.activeTab='finances'; App.render();">🏦 Finanças & Crédito</button>
+            <button class="tab-btn ${this.activeTab === 'history' ? 'active' : ''}" onclick="App.activeTab='history'; App.render();">📊 Gráficos & Histórico (${c.history.length})</button>
+          </div>
+
+          <!-- Tab Content -->
+          ${this.activeTab === 'decisions' ? this.tabDecisions(c, sec, econ, fixed, estDemand, capacity, breakEvenUnits) : ''}
+          ${this.activeTab === 'team' ? this.tabTeam(c) : ''}
+          ${this.activeTab === 'upgrades' ? this.tabUpgrades(c) : ''}
+          ${this.activeTab === 'finances' ? this.tabFinances(c, fixed) : ''}
+          ${this.activeTab === 'history' ? this.tabHistory(c) : ''}
+
+          <!-- Bottom Action Bar -->
+          ${c.status === 'active' ? `
+            <div class="action-bar">
+              <div>
+                <div style="font-weight:800;font-size:1rem;">Pronto para rodar o Mês ${c.month} (${monthName})?</div>
+                <div class="text-muted" style="font-size:0.86rem;">
+                  Previsão sem imprevistos: <strong>~${estSales} ${sec.unitName}</strong> •
+                  Margem/unid.: <strong>${fmtMoney(econ.unitMargin)}</strong> •
+                  Custos Fixos: <strong>${fmtMoney(fixed.total)}</strong> •
+                  Resultado estimado: <strong class="${estProfit >= 0 ? 'text-success' : 'text-danger'}">${estProfit >= 0 ? '+' : ''}${fmtMoney(estProfit)}</strong>
+                </div>
+              </div>
+              <button class="btn btn-primary btn-lg" onclick="App.triggerNextMonth()">
+                🎲 Fechar Mês & Enfrentar Evento →
+              </button>
+            </div>
+          ` : ''}
+        `;
+      },
+
+      tabDecisions(c, sec, econ, fixed, estDemand, capacity, breakEvenUnits) {
+        const disabled = c.status !== 'active';
+        return `
+          <div class="grid grid-2">
+            <!-- Price & Quality -->
+            <div class="card">
+              <h3 class="card-title mb-1">🏷️ 1. Estratégia de Preço</h3>
+              <p class="text-muted" style="font-size:0.85rem;margin-top:0;">
+                Preço atual: <strong>${fmtMoney(econ.unitPrice)}</strong> | Custo variável: <strong>${fmtMoney(econ.unitVarCost)}</strong> |
+                Margem por unidade: <strong class="${econ.unitMargin > 0 ? 'text-success' : 'text-danger'}">${fmtMoney(econ.unitMargin)}</strong>
+              </p>
+              <div class="grid" style="gap:0.55rem;">
+                ${PRICE_LEVELS.map(p => `
+                  <button class="option-card ${c.decisions.priceId === p.id ? 'selected' : ''}" ${disabled ? 'disabled' : ''} onclick="App.setDecision('priceId', '${p.id}')">
+                    <div class="option-title"><span>${p.label}</span></div>
+                    <div class="option-desc">${p.hint}</div>
+                  </button>
+                `).join('')}
+              </div>
+
+              <h3 class="card-title mt-2 mb-1">✨ 2. Qualidade dos Insumos / Entrega</h3>
+              <div class="grid" style="gap:0.55rem;">
+                ${QUALITY_LEVELS.map(q => `
+                  <button class="option-card ${c.decisions.qualityId === q.id ? 'selected' : ''}" ${disabled ? 'disabled' : ''} onclick="App.setDecision('qualityId', '${q.id}')">
+                    <div class="option-title"><span>${q.label}</span></div>
+                    <div class="option-desc">${q.hint}</div>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Marketing & Forecast -->
+            <div class="card">
+              <h3 class="card-title mb-1">📣 3. Investimento em Marketing</h3>
+              <p class="text-muted" style="font-size:0.85rem;margin-top:0;">
+                Quanto a empresa vai investir em divulgação neste mês?
+              </p>
+              <div class="grid" style="gap:0.55rem;">
+                ${MARKETING_LEVELS.map(m => `
+                  <button class="option-card ${c.decisions.marketingId === m.id ? 'selected' : ''}" ${disabled ? 'disabled' : ''} onclick="App.setDecision('marketingId', '${m.id}')">
+                    <div class="option-title">
+                      <span>${m.label}</span>
+                      <span class="badge ${m.cost === 0 ? 'badge-neutral' : 'badge-warning'}">${fmtMoney(m.cost)}/mês</span>
+                    </div>
+                    <div class="option-desc">${m.hint}</div>
+                  </button>
+                `).join('')}
+              </div>
+
+              <div class="callout ${estDemand > capacity ? 'callout-warning' : 'callout-info'} mt-2">
+                <strong>📐 Radar de Planejamento (antes de imprevistos)</strong>
+                <ul style="margin:0.45rem 0 0 0;padding-left:1.2rem;font-size:0.88rem;">
+                  <li><strong>Ponto de Equilíbrio:</strong> vocês precisam vender pelo menos <strong>${breakEvenUnits} ${sec.unitName}</strong> para empatar os custos fixos (${fmtMoney(fixed.total)}).</li>
+                  <li><strong>Demanda vs. Capacidade:</strong> demanda estimada de <strong>~${estDemand}</strong> contra capacidade de <strong>${capacity}</strong>.
+                    ${estDemand > capacity ? `<span class="text-warning"><strong>Atenção:</strong> pode haver fila e vendas perdidas!</span>` : `Capacidade confortável para atender.`}
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `;
+      },
+
+      tabTeam(c) {
+        const counts = Engine.getStaffCounts(c);
+        const maxStaff = Engine.getMaxStaff(c);
+        const payroll = Engine.getMonthlyFixedBreakdown(c).payroll;
+        const disabled = c.status !== 'active';
+
+        return `
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">👥 Gestão de Equipe (${c.staff.length} de ${maxStaff} vagas)</h3>
+                <p class="text-muted" style="margin:0.2rem 0 0 0;font-size:0.86rem;">
+                  Folha salarial mensal atual: <strong>${fmtMoney(payroll)}/mês</strong>. Para abrir mais vagas, adquira melhorias de estrutura/treinamento.
+                </p>
+              </div>
+              <span class="badge badge-info">Moral da equipe: ${c.moral}/100</span>
+            </div>
+
+            <div class="grid grid-2">
+              ${STAFF_CATALOG.map(s => `
+                <div class="card" style="box-shadow:none;background:var(--surface-2);">
+                  <div class="space-between">
+                    <div style="font-weight:800;font-size:1.02rem;">${s.icon} ${s.name}</div>
+                    <span class="badge badge-warning">${fmtMoney(s.salary)}/mês</span>
+                  </div>
+                  <p class="option-desc mt-1">${s.desc}</p>
+                  <div class="option-meta mb-1">
+                    <span class="badge badge-info">+${s.capacity} capacidade</span>
+                    ${s.demandBonus ? `<span class="badge badge-success">+${s.demandBonus} demanda</span>` : ''}
+                    ${s.qualBonus ? `<span class="badge">+${s.qualBonus} qualidade</span>` : ''}
+                    ${s.mktMult > 1 ? `<span class="badge">+${Math.round((s.mktMult - 1) * 100)}% marketing</span>` : ''}
+                  </div>
+                  <div class="space-between mt-1" style="padding-top:0.6rem;border-top:1px solid var(--border);">
+                    <strong>Atuais: ${counts[s.id]}</strong>
+                    <div class="flex">
+                      ${counts[s.id] > 0 ? `<button class="btn btn-sm" ${disabled ? 'disabled' : ''} onclick="App.fireStaff('${s.id}')">Dispensar</button>` : ''}
+                      <button class="btn btn-primary btn-sm" ${disabled || c.staff.length >= maxStaff ? 'disabled' : ''} onclick="App.hireStaff('${s.id}')">➕ Contratar</button>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      },
+
+      tabUpgrades(c) {
+        const disabled = c.status !== 'active';
+        return `
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">🏗️ Investimentos & Expansão Permanente</h3>
+                <p class="text-muted" style="margin:0.2rem 0 0 0;font-size:0.86rem;">
+                  Reinvista o lucro do caixa em melhorias estruturais para crescer de estágio e atender mais clientes!
+                </p>
+              </div>
+              <span class="badge badge-success">Caixa disponível: ${fmtMoney(c.cash)}</span>
+            </div>
+
+            <div class="grid grid-2">
+              ${UPGRADES_CATALOG.map(u => {
+                const owned = c.upgrades.includes(u.id);
+                const canAfford = c.cash >= u.cost;
+                return `
+                  <div class="card" style="box-shadow:none;background:${owned ? 'var(--success-soft)' : 'var(--surface-2)'};border-color:${owned ? '#6ee7b7' : 'var(--border)'};">
+                    <div class="space-between">
+                      <div style="font-weight:800;">${u.icon} ${u.name}</div>
+                      ${owned
+                        ? `<span class="badge badge-success">✓ Adquirido</span>`
+                        : `<span class="badge ${canAfford ? '' : 'badge-danger'}">${fmtMoney(u.cost)}</span>`}
+                    </div>
+                    <p class="option-desc mt-1">${u.desc}</p>
+                    <div class="option-meta mb-1">
+                      ${u.capDelta ? `<span class="badge badge-info">+${u.capDelta} cap.</span>` : ''}
+                      ${u.demandDelta ? `<span class="badge badge-success">+${u.demandDelta} demanda</span>` : ''}
+                      ${u.repDelta ? `<span class="badge">+${u.repDelta} rep.</span>` : ''}
+                      ${u.qualDelta ? `<span class="badge">+${u.qualDelta} qual.</span>` : ''}
+                      ${u.varCostMult < 1 ? `<span class="badge badge-success">-${Math.round((1 - u.varCostMult) * 100)}% custo var.</span>` : ''}
+                      ${u.fixedDelta ? `<span class="badge badge-warning">+${fmtMoney(u.fixedDelta)}/mês fixo</span>` : ''}
+                      ${u.maxStaffDelta ? `<span class="badge badge-neutral">+${u.maxStaffDelta} vagas equipe</span>` : ''}
+                    </div>
+                    ${!owned ? `
+                      <div class="mt-1">
+                        <button class="btn btn-primary btn-sm" ${disabled || !canAfford ? 'disabled' : ''} onclick="App.buyUpgrade('${u.id}')">
+                          ${canAfford ? `Investir ${fmtMoney(u.cost)}` : `Faltam ${fmtMoney(u.cost - c.cash)}`}
+                        </button>
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      },
+
+      tabFinances(c, fixed) {
+        const disabled = c.status !== 'active';
+        const totalDebt = Engine.getTotalDebt(c);
+        return `
+          <div class="grid grid-2">
+            <div class="card">
+              <h3 class="card-title mb-1">📑 Detalhamento dos Custos Fixos Mensais</h3>
+              <table>
+                <tbody>
+                  <tr><td>Estrutura / Espaço Inicial</td><td style="text-align:right;">${fmtMoney(fixed.structure)}</td></tr>
+                  <tr><td>Manutenção de Melhorias / MEI</td><td style="text-align:right;">${fmtMoney(fixed.upgradesFixed)}</td></tr>
+                  <tr><td>Folha Salarial (${c.staff.length} pessoa(s))</td><td style="text-align:right;">${fmtMoney(fixed.payroll)}</td></tr>
+                  <tr><td>Marketing Selecionado</td><td style="text-align:right;">${fmtMoney(fixed.marketing)}</td></tr>
+                  <tr><td>Parcelas de Empréstimos</td><td style="text-align:right;">${fmtMoney(fixed.loans)}</td></tr>
+                  <tr class="row-highlight"><td>Total de Custos Fixos do Mês</td><td style="text-align:right;">${fmtMoney(fixed.total)}</td></tr>
+                </tbody>
+              </table>
+
+              <h4 class="mt-2 mb-1">📋 Empréstimos Ativos (Dívida total: ${fmtMoney(totalDebt)})</h4>
+              ${c.loans.length === 0 ? `<p class="text-muted" style="font-size:0.88rem;">A empresa não possui dívidas no momento.</p>` : `
+                <div class="grid" style="gap:0.5rem;">
+                  ${c.loans.map(l => `
+                    <div class="callout callout-warning">
+                      <strong>${l.label}</strong> — Parcela: <strong>${fmtMoney(l.installment)}/mês</strong> • Restam <strong>${l.remainingMonths}</strong> de ${l.totalMonths} meses.
+                    </div>
+                  `).join('')}
+                </div>
+              `}
+            </div>
+
+            <div class="card">
+              <h3 class="card-title mb-1">🏦 Linhas de Microcrédito & Financiamento</h3>
+              <p class="text-muted" style="font-size:0.86rem;margin-top:0;">
+                Crédito pode ajudar a expandir mais rápido ou salvar o caixa em uma crise — mas lembre-se dos juros e do peso da parcela todo mês!
+              </p>
+              <div class="grid" style="gap:0.75rem;">
+                ${LOAN_OPTIONS.map(opt => {
+                  const locked = c.stage < opt.minStage;
+                  const totalPay = opt.months * opt.installment;
+                  const interest = totalPay - opt.amount;
+                  return `
+                    <div class="card" style="box-shadow:none;background:var(--surface-2);">
+                      <div class="space-between">
+                        <strong>${opt.label}</strong>
+                        <span class="badge badge-success">Recebe ${fmtMoney(opt.amount)}</span>
+                      </div>
+                      <div class="text-muted mt-1" style="font-size:0.85rem;">
+                        Pagamento: <strong>${opt.months}x de ${fmtMoney(opt.installment)}</strong> • Total: ${fmtMoney(totalPay)} (juros de ${fmtMoney(interest)})
+                      </div>
+                      <div class="mt-1">
+                        <button class="btn btn-sm ${locked ? '' : 'btn-primary'}" ${disabled || locked || c.loans.length >= 2 ? 'disabled' : ''} onclick="App.takeLoan('${opt.id}')">
+                          ${locked ? `🔒 Libera no Nível ${opt.minStage}` : c.loans.length >= 2 ? 'Limite de 2 créditos atingido' : 'Contratar Crédito'}
+                        </button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <div class="callout callout-info mt-2">
+                <strong>🚀 Trilha de Crescimento (Estágios)</strong>
+                <ul style="margin:0.4rem 0 0 0;padding-left:1.2rem;font-size:0.84rem;">
+                  ${STAGES.map(s => `
+                    <li style="${c.stage === s.level ? 'font-weight:800;color:var(--primary);' : ''}">
+                      ${s.icon} <strong>Nível ${s.level} (${s.name}):</strong> ${s.desc}
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+            </div>
+          </div>
+        `;
+      },
+
+      tabHistory(c) {
+        return `
+          <div class="grid">
+            <div class="card">
+              <h3 class="card-title mb-1">📈 Evolução Financeira (Caixa × Lucro Mensal)</h3>
+              ${renderEvolutionChart(c.history)}
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">🗓️ Diário Mensal de Resultados</h3>
+                <button class="btn btn-sm" onclick="App.openReport('${c.id}')">🖨️ Abrir Relatório Completo</button>
+              </div>
+              ${c.history.length === 0 ? `<p class="text-muted">Nenhum mês fechado ainda.</p>` : `
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Mês</th>
+                        <th>Vendas / Dem.</th>
+                        <th>Receita</th>
+                        <th>Custos</th>
+                        <th>Evento</th>
+                        <th>Lucro/Prej.</th>
+                        <th>Caixa Final</th>
+                        <th>Rep.</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${[...c.history].reverse().map(r => `
+                        <tr>
+                          <td><strong>M${r.month}</strong><br/><span class="text-muted" style="font-size:0.78rem;">${r.monthLabel}</span></td>
+                          <td>${r.sales} / ${r.demand}${r.lostSales > 0 ? `<br/><span class="text-warning" style="font-size:0.75rem;">-${r.lostSales} perd.</span>` : ''}</td>
+                          <td>${fmtMoney(r.revenue)}</td>
+                          <td>${fmtMoney(r.variableCosts + r.fixedBreakdown.total)}</td>
+                          <td style="max-width:220px;font-size:0.82rem;">${r.eventIcon} ${escapeHtml(r.eventTitle)}<br/><span class="text-muted">${escapeHtml(r.choiceLabel)}</span></td>
+                          <td class="${r.netProfit >= 0 ? 'text-success' : 'text-danger'}" style="font-weight:800;">${r.netProfit >= 0 ? '+' : ''}${fmtMoney(r.netProfit)}</td>
+                          <td style="font-weight:700;">${fmtMoney(r.cashAfter)}</td>
+                          <td>⭐ ${r.reputation}</td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+      },
+
+      viewRanking() {
+        const companies = loadAllCompanies().sort((a, b) => Engine.getNetWorth(b) - Engine.getNetWorth(a));
+        return `
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">🏆 Ranking da Turma — Placar Comparativo</h2>
+                <p class="text-muted" style="margin:0.2rem 0 0 0;font-size:0.88rem;">
+                  Perfeito para projetar no fim da aula! Importe os códigos das equipes para comparar todas aqui.
+                </p>
+              </div>
+              <div class="flex">
+                <button class="btn btn-sm" onclick="App.openSaveModal(null)">📥 Importar Grupo</button>
+                <button class="btn btn-primary btn-sm" onclick="App.startWizard()">➕ Nova Empresa</button>
+              </div>
+            </div>
+
+            ${companies.length === 0 ? `<p class="text-muted">Nenhuma empresa cadastrada ainda.</p>` : `
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Empresa / Grupo</th>
+                      <th>Ramo</th>
+                      <th>Mês</th>
+                      <th>Estágio</th>
+                      <th>Patrimônio</th>
+                      <th>Caixa</th>
+                      <th>Reputação</th>
+                      <th>Fiéis</th>
+                      <th>Ação</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${companies.map((c, idx) => {
+                      const sec = Engine.getSector(c);
+                      const st = STAGES[(c.stage || 1) - 1];
+                      const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `${idx + 1}º`;
+                      return `
+                        <tr>
+                          <td style="font-size:1.1rem;font-weight:800;">${medal}</td>
+                          <td>
+                            <strong>${escapeHtml(c.name)}</strong>
+                            ${c.status === 'bankrupt' ? `<span class="badge badge-danger">Faliu</span>` : ''}
+                            <br/><span class="text-muted" style="font-size:0.8rem;">${escapeHtml(c.members)}</span>
+                          </td>
+                          <td>${sec.icon} ${sec.name}</td>
+                          <td>Mês ${c.month}</td>
+                          <td><span class="badge">${st.icon} Nv ${c.stage}</span></td>
+                          <td style="font-weight:800;" class="${Engine.getNetWorth(c) >= 0 ? 'text-success' : 'text-danger'}">${fmtMoney(Engine.getNetWorth(c))}</td>
+                          <td>${fmtMoney(c.cash)}</td>
+                          <td>⭐ ${c.reputation}</td>
+                          <td>❤️ ${c.loyalCustomers}</td>
+                          <td><button class="btn btn-sm" onclick="App.openCompany('${c.id}')">Abrir</button></td>
+                        </tr>
+                      `;
+                    }).join('')}
+                  </tbody>
+                </table>
+              </div>
+            `}
+          </div>
+        `;
+      },
+
+      viewReport() {
+        const c = this.getActiveCompany();
+        if (!c) { this.view = 'home'; return this.viewHome(); }
+        const sec = Engine.getSector(c);
+        const aud = Engine.getAudience(c);
+        const mod = Engine.getModel(c);
+        const diff = Engine.getDiff(c);
+        const st = STAGES[(c.stage || 1) - 1];
+
+        return `
+          <div class="card">
+            <div class="card-header no-print">
+              <button class="btn btn-sm" onclick="App.openCompany('${c.id}')">← Voltar ao Jogo</button>
+              <div class="flex">
+                <button class="btn btn-primary" onclick="window.print()">🖨️ Imprimir / Salvar em PDF</button>
+              </div>
+            </div>
+
+            <div style="border-bottom:2px solid var(--primary);padding-bottom:1rem;margin-bottom:1rem;">
+              <div class="space-between">
+                <div>
+                  <div class="badge mb-1">Relatório de Projeto — Empreendedorismo (3º Ano)</div>
+                  <h1 style="margin:0.25rem 0;font-size:1.75rem;">${sec.icon} ${escapeHtml(c.name)}</h1>
+                  <div class="text-muted"><strong>Equipe:</strong> ${escapeHtml(c.members)} • <strong>Slogan:</strong> "${escapeHtml(c.slogan)}"</div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-weight:800;font-size:1.1rem;">${st.icon} Nível ${c.stage}: ${st.name}</div>
+                  <div class="text-muted">Meses simulados: ${c.history.length}</div>
+                  ${c.status === 'bankrupt' ? `<span class="badge badge-danger">Encerrada por Falência</span>` : `<span class="badge badge-success">Em Operação</span>`}
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-4 mb-2">
+              <div class="kpi-card"><span class="kpi-label">Caixa Atual</span><span class="kpi-value">${fmtMoney(c.cash)}</span></div>
+              <div class="kpi-card"><span class="kpi-label">Patrimônio Estimado</span><span class="kpi-value">${fmtMoney(Engine.getNetWorth(c))}</span></div>
+              <div class="kpi-card"><span class="kpi-label">Receita Acumulada</span><span class="kpi-value">${fmtMoney(c.totalRevenue)}</span></div>
+              <div class="kpi-card"><span class="kpi-label">Lucro Acumulado</span><span class="kpi-value ${c.totalProfit >= 0 ? 'text-success' : 'text-danger'}">${fmtMoney(c.totalProfit)}</span></div>
+            </div>
+
+            <div class="grid grid-2 mb-2">
+              <div class="card" style="box-shadow:none;background:var(--surface-2);">
+                <h3 class="card-title mb-1">🧭 Modelo de Negócio</h3>
+                <ul style="margin:0;padding-left:1.2rem;font-size:0.9rem;display:grid;gap:0.3rem;">
+                  <li><strong>Setor:</strong> ${sec.name}</li>
+                  <li><strong>Público-Alvo:</strong> ${aud.name}</li>
+                  <li><strong>Estrutura Inicial:</strong> ${mod.name}</li>
+                  <li><strong>Diferencial Competitivo:</strong> ${diff.name}</li>
+                  <li><strong>Indicadores Finais:</strong> Reputação ${c.reputation}/100 • Qualidade ${c.quality}/100 • ${c.loyalCustomers} clientes fiéis</li>
+                </ul>
+              </div>
+              <div class="card" style="box-shadow:none;background:var(--surface-2);">
+                <h3 class="card-title mb-1">🏗️ Estrutura Atual</h3>
+                <p style="margin:0 0 0.4rem 0;font-size:0.9rem;">
+                  <strong>Equipe (${c.staff.length}):</strong> ${c.staff.length === 0 ? 'Operação pelos próprios sócios' : c.staff.map(id => byId(STAFF_CATALOG, id)?.name).join(', ')}
+                </p>
+                <p style="margin:0;font-size:0.9rem;">
+                  <strong>Melhorias (${c.upgrades.length}):</strong> ${c.upgrades.length === 0 ? 'Nenhuma adquirida ainda' : c.upgrades.map(id => byId(UPGRADES_CATALOG, id)?.name).join(', ')}
+                </p>
+              </div>
+            </div>
+
+            <div class="mb-2">
+              <h3 class="card-title mb-1">📈 Gráfico de Evolução</h3>
+              ${renderEvolutionChart(c.history)}
+            </div>
+
+            ${c.history.length > 0 ? `
+              <div>
+                <h3 class="card-title mb-1">🗓️ Resumo dos Meses e Desafios Enfrentados</h3>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr><th>Mês</th><th>Vendas</th><th>Receita</th><th>Lucro/Prej.</th><th>Caixa</th><th>Desafio e Decisão</th></tr>
+                    </thead>
+                    <tbody>
+                      ${c.history.map(r => `
+                        <tr>
+                          <td>M${r.month}</td>
+                          <td>${r.sales}/${r.demand}</td>
+                          <td>${fmtMoney(r.revenue)}</td>
+                          <td class="${r.netProfit >= 0 ? 'text-success' : 'text-danger'}">${fmtMoney(r.netProfit)}</td>
+                          <td>${fmtMoney(r.cashAfter)}</td>
+                          <td style="font-size:0.84rem;"><strong>${escapeHtml(r.eventTitle)}</strong> → ${escapeHtml(r.choiceLabel)}</td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      },
+
+      renderModal() {
+        const root = document.getElementById('modal-root');
+
+        // 1. Modal do Evento Aleatório
+        if (this.pendingEvent) {
+          const ev = this.pendingEvent;
+          root.innerHTML = `
+            <div class="modal-backdrop">
+              <div class="modal">
+                <div class="flex mb-1">
+                  <span class="badge badge-warning">🎲 Evento Aleatório do Mês</span>
+                  <span class="badge badge-neutral">${ev.category}</span>
+                </div>
+                <h2 style="margin:0.3rem 0 0.6rem 0;font-size:1.45rem;">${ev.icon} ${escapeHtml(ev.title)}</h2>
+                <p style="font-size:1.02rem;color:var(--text);margin-bottom:1.2rem;">${escapeHtml(ev.text)}</p>
+                <div style="font-weight:700;margin-bottom:0.6rem;color:var(--primary);">Como a equipe decide reagir? (Debatam e escolham uma opção)</div>
+                <div class="grid" style="gap:0.75rem;">
+                  ${ev.choices.map((ch, idx) => `
+                    <button class="option-card" onclick="App.resolveEventChoice(${idx})">
+                      <div class="option-title"><span>${String.fromCharCode(65 + idx)}) ${escapeHtml(ch.label)}</span></div>
+                      <div class="option-desc">${escapeHtml(ch.detail)}</div>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        // 2. Modal do Fechamento / DRE do Mês
+        if (this.lastReport) {
+          const r = this.lastReport;
+          const c = this.getActiveCompany();
+          const sec = Engine.getSector(c);
+          root.innerHTML = `
+            <div class="modal-backdrop" onclick="if(event.target===this) App.closeModal()">
+              <div class="modal">
+                <div class="space-between mb-1">
+                  <span class="badge ${r.netProfit >= 0 ? 'badge-success' : 'badge-danger'}">
+                    ${r.netProfit >= 0 ? '✅ Mês no Azul (Lucro)' : '📉 Mês no Vermelho (Prejuízo)'}
+                  </span>
+                  <span class="text-muted" style="font-weight:700;">Mês ${r.month} — ${r.monthLabel}</span>
+                </div>
+
+                <h2 style="margin:0.25rem 0 0.75rem 0;">📊 Fechamento do Mês</h2>
+
+                <div class="callout callout-info mb-2">
+                  <strong>${r.eventIcon} Desfecho do Evento (${escapeHtml(r.eventTitle)}):</strong>
+                  <div class="mt-1">${escapeHtml(r.eventOutcome)}</div>
+                </div>
+
+                <div class="grid grid-3 mb-2">
+                  <div class="kpi-card">
+                    <span class="kpi-label">Vendas Realizadas</span>
+                    <span class="kpi-value">${r.sales} <span style="font-size:0.85rem;color:var(--text-muted);">/ ${r.demand}</span></span>
+                    <span class="kpi-sub">${r.lostSales > 0 ? `⚠️ ${r.lostSales} perdidas por capacidade` : `✅ Toda demanda atendida`}</span>
+                  </div>
+                  <div class="kpi-card">
+                    <span class="kpi-label">Lucro / Prejuízo</span>
+                    <span class="kpi-value ${r.netProfit >= 0 ? 'text-success' : 'text-danger'}">${r.netProfit >= 0 ? '+' : ''}${fmtMoney(r.netProfit)}</span>
+                    <span class="kpi-sub">Preço médio: ${fmtMoney(r.unitPrice)}</span>
+                  </div>
+                  <div class="kpi-card">
+                    <span class="kpi-label">Novo Saldo em Caixa</span>
+                    <span class="kpi-value ${r.cashAfter >= 0 ? 'text-success' : 'text-danger'}">${fmtMoney(r.cashAfter)}</span>
+                    <span class="kpi-sub">⭐ Rep: ${r.reputation} • ❤️ Fiéis: ${r.loyalCustomers}</span>
+                  </div>
+                </div>
+
+                <h4 style="margin:0 0 0.4rem 0;">Demonstrativo Simplificado (DRE do Mês)</h4>
+                <table class="mb-2">
+                  <tbody>
+                    <tr><td>(+) Receita Bruta (${r.sales} ${sec.unitName} × ${fmtMoney(r.unitPrice)})</td><td style="text-align:right;" class="text-success"><strong>${fmtMoney(r.revenue)}</strong></td></tr>
+                    <tr><td>(-) Custos Variáveis (${r.sales} × ${fmtMoney(r.unitVarCost)})</td><td style="text-align:right;">-${fmtMoney(r.variableCosts)}</td></tr>
+                    <tr class="row-highlight"><td>(=) Margem de Contribuição</td><td style="text-align:right;">${fmtMoney(r.contributionMargin)}</td></tr>
+                    <tr><td>(-) Custos Fixos (Estrutura + Equipe + Marketing + Parcelas)</td><td style="text-align:right;">-${fmtMoney(r.fixedBreakdown.total)}</td></tr>
+                    ${r.eventCash !== 0 ? `<tr><td>(${r.eventCash > 0 ? '+' : '-'}) Impacto Financeiro do Evento</td><td style="text-align:right;" class="${r.eventCash > 0 ? 'text-success' : 'text-danger'}">${r.eventCash > 0 ? '+' : ''}${fmtMoney(r.eventCash)}</td></tr>` : ''}
+                    <tr class="row-highlight"><td>(=) Resultado Líquido do Mês</td><td style="text-align:right;" class="${r.netProfit >= 0 ? 'text-success' : 'text-danger'}">${r.netProfit >= 0 ? '+' : ''}${fmtMoney(r.netProfit)}</td></tr>
+                  </tbody>
+                </table>
+
+                <div class="callout ${r.bankrupt ? 'callout-danger' : r.leveledUp ? 'callout-success' : 'callout-warning'} mb-2">
+                  <strong>💡 Análise do Mentor Empreendedor:</strong>
+                  <ul style="margin:0.35rem 0 0 0;padding-left:1.2rem;font-size:0.9rem;">
+                    ${r.tips.map(t => `<li>${escapeHtml(t)}</li>`).join('')}
+                  </ul>
+                </div>
+
+                <div class="space-between">
+                  <button class="btn btn-sm" onclick="App.closeModal(); App.openSaveModal('${c.id}');">💾 Exportar Progresso</button>
+                  <button class="btn btn-primary btn-lg" onclick="App.closeModal()">
+                    ${r.bankrupt ? 'Ver Diagnóstico Final' : `Ir para o Mês ${c.month} →`}
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        root.innerHTML = '';
+      }
+    };
+
+    App.init();
+  </script>
+</body>
+</html>
