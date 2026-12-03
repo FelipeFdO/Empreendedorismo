@@ -2956,8 +2956,8 @@
     // =========================================================================
 
     const DEFAULT_SHARE_URL = 'https://felipefdo.github.io/Empreendedorismo/';
-    // Opcional: depois de criar o Apps Script na sua Planilha Google, cole o link aqui para já vir configurado para toda a turma:
-    const TEACHER_SYNC_URL = '';
+    // Link do Google Apps Script da Planilha do Professor (já conectado para toda a turma!)
+    const TEACHER_SYNC_URL = 'https://script.google.com/macros/s/AKfycbx4dGSMW8_JA5kSCTJdJ5L9Z8hqEeTkIUET2hCW6kuzRdeATUczNzMQRAsJl7GKbVb-/exec';
     const SYNC_URL_STORAGE_KEY = 'empreenda_3ano_sync_url';
 
     const MiniQR = (() => {
@@ -3711,17 +3711,22 @@
 
               <div class="card mb-2" style="background:var(--info-soft);border-color:#7dd3fc;">
                 <h3 style="margin:0 0 0.4rem 0;font-size:1rem;">☁️ Envio Direto para a Planilha do Professor</h3>
-                <p style="font-size:0.84rem;margin:0 0 0.5rem 0;" class="text-muted">
-                  Quando conectado a uma Planilha Google do professor (via Apps Script gratuito), basta clicar abaixo para enviar seu progresso automaticamente:
+                <p style="font-size:0.84rem;margin:0 0 0.6rem 0;" class="text-muted">
+                  ${this.getSyncUrl()
+                    ? '✅ <strong>Planilha conectada!</strong> Clique abaixo para enviar o progresso da sua empresa direto para o professor:'
+                    : 'Conecte o link Web App do Google Apps Script do professor para enviar saves em 1 clique:'}
                 </p>
                 <div class="flex mb-1">
-                  <input type="text" id="sync-url-input" value="${escapeHtml(this.getSyncUrl())}" placeholder="Cole o link Web App do Google Apps Script (opcional)..." style="flex:1;font-size:0.82rem;" onchange="App.saveSyncUrl()" />
-                  <button class="btn btn-sm" onclick="App.saveSyncUrl()">Salvar Link</button>
+                  <button class="btn btn-primary btn-sm" onclick="App.sendToTeacher(${target ? `'${target.id}'` : 'null'})">☁️ Enviar Save para o Professor</button>
+                  <button class="btn btn-sm" onclick="App.pullClassFromTeacher()">🔄 Puxar Turma (Professor)</button>
                 </div>
-                <div class="flex">
-                  <button class="btn btn-primary btn-sm" onclick="App.saveSyncUrl(); App.sendToTeacher(${target ? `'${target.id}'` : 'null'})">☁️ Enviar Save para o Professor</button>
-                  <button class="btn btn-sm" onclick="App.saveSyncUrl(); App.pullClassFromTeacher()">🔄 Puxar Turma (Professor)</button>
-                </div>
+                <details style="margin-top:0.5rem;font-size:0.8rem;">
+                  <summary style="cursor:pointer;color:var(--text-muted);font-weight:600;">⚙️ Configurar / trocar link da planilha (Professor)</summary>
+                  <div class="flex mt-1">
+                    <input type="text" id="sync-url-input" value="${escapeHtml(this.getSyncUrl())}" placeholder="Cole o link Web App (/exec)..." style="flex:1;font-size:0.8rem;" onchange="App.saveSyncUrl()" />
+                    <button class="btn btn-sm" onclick="App.saveSyncUrl()">Salvar Link</button>
+                  </div>
+                </details>
               </div>
 
               <div class="card mb-2" style="background:var(--surface-2);">
@@ -4247,6 +4252,7 @@
                   Sazonalidade: ${seasonFactor >= 1.10 ? '🔥 Alta temporada' : seasonFactor <= 0.94 ? '📉 Mês mais calmo' : '➖ Normal'}
                 </div>
               </div>
+              <button class="btn btn-primary btn-sm" onclick="App.sendToTeacher('${c.id}')" title="Enviar progresso direto para a Planilha do Professor">☁️ Enviar ao Prof.</button>
               <button class="btn btn-sm" onclick="App.openReport('${c.id}')">📄 Relatório</button>
             </div>
           </div>
@@ -5171,7 +5177,10 @@
                 </div>
 
                 <div class="space-between">
-                  <button class="btn btn-sm" onclick="App.closeModal(); App.openSaveModal('${c.id}');">💾 Exportar Progresso</button>
+                  <div class="flex">
+                    <button class="btn btn-sm" onclick="App.sendToTeacher('${c.id}')">☁️ Enviar ao Prof.</button>
+                    <button class="btn btn-sm" onclick="App.closeModal(); App.openSaveModal('${c.id}');">💾 Exportar</button>
+                  </div>
                   <button class="btn btn-primary btn-lg" onclick="App.closeModal()">
                     ${r.bankrupt ? 'Ver Diagnóstico Final' : `Ir para o Mês ${c.month} →`}
                   </button>
