@@ -416,6 +416,89 @@
     .callout-danger { border-left-color: var(--danger); background: var(--danger-soft); }
     .callout-info { border-left-color: var(--info); background: var(--info-soft); }
 
+    /* Banner chamativo de Alta Demanda */
+    .demand-alert {
+      background: linear-gradient(135deg, #fff7ed 0%, #fef2f2 100%);
+      border: 2px solid #ea580c;
+      border-left: 7px solid #dc2626;
+      border-radius: 14px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      box-shadow: 0 8px 22px rgba(234, 88, 12, 0.16);
+      animation: pulseBorder 2.2s infinite;
+    }
+
+    @keyframes pulseBorder {
+      0%, 100% { box-shadow: 0 6px 20px rgba(234, 88, 12, 0.16); }
+      50% { box-shadow: 0 8px 28px rgba(220, 38, 38, 0.32); }
+    }
+
+    .demand-alert-title {
+      color: #9a3412;
+      font-size: 1.06rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .kpi-card-alert {
+      border: 2px solid #ea580c;
+      background: #fff7ed;
+    }
+
+    /* Market Share Bar & Reviews */
+    .share-bar {
+      display: flex;
+      height: 28px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #e2e8f0;
+    }
+
+    .share-seg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      transition: width 0.3s ease;
+    }
+
+    .review-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .review-card.negative {
+      border-left: 4px solid var(--danger);
+      background: #fff8f8;
+    }
+
+    .review-card.positive {
+      border-left: 4px solid var(--success);
+    }
+
+    .stars {
+      color: #f59e0b;
+      letter-spacing: 0.08em;
+      font-size: 1rem;
+    }
+
     /* Tables */
     .table-wrap { overflow-x: auto; }
 
@@ -846,11 +929,27 @@
         desc: 'Clientes fiéis e recorrentes, mas muito exigentes com confiança e cuidado.'
       },
       {
+        id: 'repairs',
+        name: 'Serviços & Reparos',
+        icon: '🔧',
+        examples: 'Assistência técnica, oficina de bikes, elétrica/hidráulica, marcenaria, chaveiro',
+        unitName: 'serviços',
+        basePrice: 58,
+        baseVarCost: 17,
+        baseDemand: 22,
+        mktSensitivity: 0.95,
+        repSensitivity: 1.28,
+        loyaltyRate: 0.25,
+        idealAudiences: ['families', 'b2b', 'students'],
+        seasonality: [1.04, 1.02, 1.02, 1.0, 1.0, 1.02, 1.04, 1.04, 1.05, 1.06, 1.08, 1.12],
+        desc: 'Demanda estável o ano todo. Agilidade, confiança e indicação boca a boca são o grande motor de vendas.'
+      },
+      {
         id: 'eco',
-        name: 'Sustentabilidade & Reparos',
+        name: 'Sustentabilidade & Brechó',
         icon: '♻️',
-        examples: 'Brechó curado, oficina de bikes, reparos criativos, eco-produtos',
-        unitName: 'serviços/itens',
+        examples: 'Brechó curado, produtos ecológicos, reciclagem criativa, upcycling',
+        unitName: 'itens/serviços',
         basePrice: 52,
         baseVarCost: 17,
         baseDemand: 23,
@@ -1060,6 +1159,87 @@
         repMonthly: 2,
         mktMult: 1.30,
         desc: 'Turbina campanhas (+30%) e traz fluxo constante de novos clientes.'
+      },
+      {
+        id: 'maintenance',
+        name: 'Limpeza & Manutenção',
+        icon: '🧹',
+        salary: 950,
+        capacity: 10,
+        demandBonus: 2,
+        qualBonus: 4,
+        repMonthly: 3,
+        moralMonthly: 4,
+        mktMult: 1.0,
+        desc: 'Mantém o ambiente limpo e equipamentos em dia (+qualidade, +reputação, +moral e reduz pela metade gastos em eventos de quebra/manutenção!).'
+      },
+      {
+        id: 'support',
+        name: 'Pós-Venda & Relacionamento',
+        icon: '🎧',
+        salary: 1650,
+        capacity: 18,
+        demandBonus: 6,
+        qualBonus: 2,
+        repMonthly: 4,
+        moralMonthly: 2,
+        loyaltyBonus: 0.10,
+        mktMult: 1.0,
+        desc: 'Cuida dos clientes após a compra (+10% fidelização, +4 reputação/mês e ameniza perdas de imagem em filas/crises).'
+      },
+      {
+        id: 'accountant',
+        name: 'Analista Financeiro / Contador',
+        icon: '💼',
+        salary: 2200,
+        capacity: 10,
+        demandBonus: 0,
+        qualBonus: 1,
+        repMonthly: 2,
+        taxDiscount: 0.20,
+        mktMult: 1.0,
+        desc: 'Organiza o caixa e faz planejamento tributário legal: reduz em 20% os impostos do Simples Nacional!'
+      },
+      {
+        id: 'ops_manager',
+        name: 'Gerente Operacional',
+        icon: '📊',
+        salary: 2800,
+        capacity: 55,
+        demandBonus: 8,
+        qualBonus: 4,
+        repMonthly: 2,
+        moralMonthly: 5,
+        extraStaffSlots: 2,
+        mktMult: 1.05,
+        desc: 'Coordena times maiores (+2 vagas de equipe, +55 capacidade, +5 moral/mês e evita caos operacional).'
+      }
+    ];
+
+    const TEAM_ACTIONS = [
+      {
+        id: 'coffee',
+        name: 'Confraternização & Feedback',
+        icon: '☕',
+        baseCost: 250,
+        perStaffCost: 50,
+        desc: 'Aumenta +12 de moral da equipe neste mês.'
+      },
+      {
+        id: 'workshop',
+        name: 'Workshop Rápido de Qualidade',
+        icon: '🎓',
+        baseCost: 480,
+        perStaffCost: 60,
+        desc: 'Eleva +5 de qualidade e +6 de moral imediatamente.'
+      },
+      {
+        id: 'bonus',
+        name: 'Bônus de Produtividade',
+        icon: '⚡',
+        baseCost: 550,
+        perStaffCost: 120,
+        desc: 'Dá +15 de moral e +18 de capacidade extra neste mês!'
       }
     ];
 
@@ -1083,7 +1263,7 @@
         name: 'Equipamentos Profissionais',
         icon: '⚙️',
         cost: 1800,
-        fixedDelta: 80,
+        fixedDelta: 110,
         capDelta: 32,
         demandDelta: 0,
         qualDelta: 8,
@@ -1097,7 +1277,7 @@
         name: 'Loja Online / App de Pedidos',
         icon: '📱',
         cost: 1500,
-        fixedDelta: 120,
+        fixedDelta: 140,
         capDelta: 10,
         demandDelta: 18,
         qualDelta: 2,
@@ -1125,7 +1305,7 @@
         name: 'Clube de Fidelidade & CRM',
         icon: '❤️',
         cost: 2100,
-        fixedDelta: 90,
+        fixedDelta: 110,
         capDelta: 0,
         demandDelta: 12,
         qualDelta: 3,
@@ -1140,7 +1320,7 @@
         name: 'Sede / Loja Própria Estruturada',
         icon: '🏬',
         cost: 4800,
-        fixedDelta: 850,
+        fixedDelta: 950,
         capDelta: 70,
         demandDelta: 28,
         qualDelta: 6,
@@ -1154,7 +1334,7 @@
         name: 'Gestão Financeira & Automação',
         icon: '🤖',
         cost: 3600,
-        fixedDelta: 150,
+        fixedDelta: 180,
         capDelta: 45,
         demandDelta: 8,
         qualDelta: 6,
@@ -1164,33 +1344,293 @@
         desc: 'Reduz custo variável em 10%, evita gargalos e aumenta previsibilidade do caixa.'
       },
       {
+        id: 'solar',
+        name: 'Energia Solar & Eficiência',
+        icon: '☀️',
+        cost: 6500,
+        fixedDelta: -450,
+        capDelta: 0,
+        demandDelta: 6,
+        qualDelta: 3,
+        repDelta: 7,
+        varCostMult: 1.0,
+        maxStaffDelta: 0,
+        desc: 'Investimento verde que REDUZ os custos fixos em R$ 450/mês e fortalece a imagem sustentável!'
+      },
+      {
+        id: 'own_app',
+        name: 'Aplicativo Próprio com Cashback',
+        icon: '📲',
+        cost: 7800,
+        fixedDelta: 380,
+        capDelta: 20,
+        demandDelta: 42,
+        qualDelta: 4,
+        repDelta: 6,
+        varCostMult: 1.0,
+        maxStaffDelta: 0,
+        loyaltyBonus: 0.12,
+        desc: 'Canal direto sem comissão de apps terceiros, turbina recompra e amplia o alcance.'
+      },
+      {
+        id: 'iso_seal',
+        name: 'Selo de Excelência & Padrão ISO',
+        icon: '🛡️',
+        cost: 8500,
+        fixedDelta: 320,
+        capDelta: 15,
+        demandDelta: 20,
+        qualDelta: 12,
+        repDelta: 14,
+        varCostMult: 1.0,
+        maxStaffDelta: 1,
+        desc: 'Certificação máxima de qualidade que posiciona a marca acima dos concorrentes.'
+      },
+      {
+        id: 'central_prod',
+        name: 'Central de Produção / Oficina Ampliada',
+        icon: '🏭',
+        cost: 9500,
+        fixedDelta: 1350,
+        capDelta: 115,
+        demandDelta: 15,
+        qualDelta: 6,
+        repDelta: 5,
+        varCostMult: 0.92,
+        maxStaffDelta: 5,
+        desc: 'Estrutura industrial/profissional para atender grandes volumes com menor custo unitário.'
+      },
+      {
         id: 'franchise',
         name: 'Segunda Unidade / Expansão Regional',
         icon: '🌎',
-        cost: 11500,
-        fixedDelta: 1900,
-        capDelta: 140,
-        demandDelta: 60,
+        cost: 12500,
+        fixedDelta: 2100,
+        capDelta: 145,
+        demandDelta: 62,
         qualDelta: 4,
         repDelta: 15,
         varCostMult: 0.95,
         maxStaffDelta: 6,
-        desc: 'Marco máximo de crescimento! Multiplica alcance, capacidade e presença na cidade.'
+        desc: 'Abre uma segunda unidade! Multiplica alcance, capacidade e presença na cidade.'
+      },
+      {
+        id: 'distribution',
+        name: 'Centro de Distribuição & Estoque',
+        icon: '📦',
+        cost: 17500,
+        fixedDelta: 2400,
+        capDelta: 185,
+        demandDelta: 45,
+        qualDelta: 5,
+        repDelta: 8,
+        varCostMult: 0.90,
+        maxStaffDelta: 6,
+        desc: 'Logística avançada para compras em escala (-10% custo variável) e alta capacidade.'
+      },
+      {
+        id: 'holding',
+        name: 'Marca Nacional / Rede de Franquias',
+        icon: '👑',
+        cost: 35000,
+        fixedDelta: 4500,
+        capDelta: 270,
+        demandDelta: 115,
+        qualDelta: 6,
+        repDelta: 20,
+        varCostMult: 0.94,
+        maxStaffDelta: 8,
+        desc: 'O topo do empreendedorismo! Transforma o negócio em referência nacional (requer gestão afiada do caixa).'
       }
+    ];
+
+    const PARTNERSHIPS_CATALOG = [
+      {
+        id: 'delivery_app',
+        name: 'Apps de Entrega / Marketplace Local',
+        icon: '🛵',
+        fixedCost: 0,
+        revCommission: 0.12,
+        demandDelta: 30,
+        capDelta: 0,
+        varCostMult: 1.0,
+        ticketMult: 1.0,
+        mktMult: 1.0,
+        repMonthly: 0,
+        loyalMonthly: 2,
+        minStage: 1,
+        minRep: 0,
+        requireMei: false,
+        desc: 'Traz +30 clientes/mês sem custo fixo, mas cobra 12% de comissão sobre a receita bruta!'
+      },
+      {
+        id: 'schools_conv',
+        name: 'Convênio Escolas & Faculdades',
+        icon: '🏫',
+        fixedCost: 350,
+        revCommission: 0,
+        demandDelta: 24,
+        capDelta: 0,
+        varCostMult: 1.0,
+        ticketMult: 0.97,
+        mktMult: 1.0,
+        repMonthly: 2,
+        loyalMonthly: 5,
+        minStage: 1,
+        minRep: 58,
+        requireMei: false,
+        desc: 'Desconto para estudantes e professores em troca de fluxo constante (+24 demanda e +5 fiéis/mês).'
+      },
+      {
+        id: 'wholesale_sup',
+        name: 'Aliança com Fornecedor Atacadista',
+        icon: '📦',
+        fixedCost: 600,
+        revCommission: 0,
+        demandDelta: 0,
+        capDelta: 12,
+        varCostMult: 0.86,
+        ticketMult: 1.0,
+        mktMult: 1.0,
+        repMonthly: 0,
+        loyalMonthly: 0,
+        minStage: 2,
+        minRep: 55,
+        requireMei: false,
+        desc: 'Contrato de exclusividade que reduz em 14% o custo variável de cada venda (ótimo para alto volume!).'
+      },
+      {
+        id: 'b2b_club',
+        name: 'Clube de Benefícios Empresariais (B2B)',
+        icon: '💳',
+        fixedCost: 500,
+        revCommission: 0,
+        demandDelta: 28,
+        capDelta: 0,
+        varCostMult: 1.0,
+        ticketMult: 1.08,
+        mktMult: 1.0,
+        repMonthly: 2,
+        loyalMonthly: 4,
+        minStage: 2,
+        minRep: 66,
+        requireMei: true,
+        desc: 'Parceria com empresas locais para atender funcionários (+28 demanda e +8% no ticket médio). Exige MEI.'
+      },
+      {
+        id: 'creator_agency',
+        name: 'Agência de Criadores & Influenciadores',
+        icon: '🎬',
+        fixedCost: 1450,
+        revCommission: 0,
+        demandDelta: 26,
+        capDelta: 0,
+        varCostMult: 1.0,
+        ticketMult: 1.0,
+        mktMult: 1.40,
+        repMonthly: 3,
+        loyalMonthly: 4,
+        minStage: 2,
+        minRep: 60,
+        requireMei: false,
+        desc: 'Divulgação recorrente com criadores da região (+40% eficiência de marketing e +26 demanda).'
+      },
+      {
+        id: 'green_coop',
+        name: 'Cooperativa Sustentável (Selo ESG)',
+        icon: '🌱',
+        fixedCost: 650,
+        revCommission: 0,
+        demandDelta: 18,
+        capDelta: 0,
+        varCostMult: 1.0,
+        ticketMult: 1.03,
+        mktMult: 1.0,
+        repMonthly: 5,
+        loyalMonthly: 3,
+        minStage: 2,
+        minRep: 55,
+        requireMei: false,
+        desc: 'Logística reversa e impacto social (+5 reputação/mês e diferenciação forte frente aos concorrentes).'
+      },
+      {
+        id: 'regional_log',
+        name: 'Transportadora & Logística Regional',
+        icon: '🚚',
+        fixedCost: 1400,
+        revCommission: 0,
+        demandDelta: 40,
+        capDelta: 55,
+        varCostMult: 1.0,
+        ticketMult: 1.0,
+        mktMult: 1.0,
+        repMonthly: 1,
+        loyalMonthly: 3,
+        minStage: 3,
+        minRep: 65,
+        requireMei: true,
+        desc: 'Entrega rápida para cidades vizinhas (+55 capacidade e +40 demanda regional). Exige MEI.'
+      }
+    ];
+
+    const COMPETITOR_TEMPLATES = {
+      food: [
+        { name: 'Point Express', icon: '🍟', style: 'Preço Baixo', priceMult: 0.86, quality: 56, rep: 58, power: 1.0, color: '#f59e0b' },
+        { name: 'Cozinha da Praça', icon: '🍲', style: 'Tradicional', priceMult: 1.00, quality: 68, rep: 68, power: 1.15, color: '#0ea5e9' },
+        { name: 'Bistrô Urbano', icon: '🍷', style: 'Premium', priceMult: 1.24, quality: 82, rep: 76, power: 1.05, color: '#8b5cf6' }
+      ],
+      tech: [
+        { name: 'ClickFácil Digital', icon: '🖱️', style: 'Preço Baixo', priceMult: 0.85, quality: 55, rep: 57, power: 1.0, color: '#f59e0b' },
+        { name: 'NorteTech Soluções', icon: '🖥️', style: 'Tradicional', priceMult: 1.02, quality: 70, rep: 69, power: 1.15, color: '#0ea5e9' },
+        { name: 'Apex Studio Pro', icon: '⚡', style: 'Premium', priceMult: 1.26, quality: 84, rep: 78, power: 1.05, color: '#8b5cf6' }
+      ],
+      fashion: [
+        { name: 'Moda Popular Mix', icon: '🛍️', style: 'Preço Baixo', priceMult: 0.84, quality: 54, rep: 58, power: 1.05, color: '#f59e0b' },
+        { name: 'Ateliê Urbano', icon: '🧥', style: 'Tendência', priceMult: 1.02, quality: 69, rep: 70, power: 1.15, color: '#0ea5e9' },
+        { name: 'Maison Autoral', icon: '💎', style: 'Premium', priceMult: 1.28, quality: 83, rep: 77, power: 1.0, color: '#8b5cf6' }
+      ],
+      beauty: [
+        { name: 'Espaço Rápido', icon: '✂️', style: 'Preço Baixo', priceMult: 0.85, quality: 56, rep: 59, power: 1.0, color: '#f59e0b' },
+        { name: 'Studio Essência', icon: '💆', style: 'Tradicional', priceMult: 1.00, quality: 71, rep: 70, power: 1.15, color: '#0ea5e9' },
+        { name: 'Lumière Spa & Care', icon: '🌸', style: 'Premium', priceMult: 1.25, quality: 84, rep: 79, power: 1.05, color: '#8b5cf6' }
+      ],
+      pet: [
+        { name: 'Pet Econômico', icon: '🦴', style: 'Preço Baixo', priceMult: 0.86, quality: 56, rep: 58, power: 1.0, color: '#f59e0b' },
+        { name: 'Amigo Fiel Pet', icon: '🐶', style: 'Tradicional', priceMult: 1.00, quality: 70, rep: 71, power: 1.15, color: '#0ea5e9' },
+        { name: 'Pet Resort Boutique', icon: '👑', style: 'Premium', priceMult: 1.24, quality: 83, rep: 78, power: 1.05, color: '#8b5cf6' }
+      ],
+      repairs: [
+        { name: 'Quebra-Galho Express', icon: '🪛', style: 'Preço Baixo', priceMult: 0.85, quality: 54, rep: 56, power: 1.0, color: '#f59e0b' },
+        { name: 'Oficina Central', icon: '🔧', style: 'Tradicional', priceMult: 1.00, quality: 70, rep: 70, power: 1.18, color: '#0ea5e9' },
+        { name: 'MasterFix Certificada', icon: '🛡️', style: 'Premium', priceMult: 1.22, quality: 83, rep: 78, power: 1.05, color: '#8b5cf6' }
+      ],
+      eco: [
+        { name: 'Garimpo Livre', icon: '🏷️', style: 'Preço Baixo', priceMult: 0.85, quality: 57, rep: 60, power: 1.0, color: '#f59e0b' },
+        { name: 'Raiz Circular', icon: '🌿', style: 'Tradicional', priceMult: 1.00, quality: 70, rep: 71, power: 1.15, color: '#0ea5e9' },
+        { name: 'VerdeLab Design', icon: '🌍', style: 'Premium', priceMult: 1.24, quality: 82, rep: 78, power: 1.05, color: '#8b5cf6' }
+      ]
+    };
+
+    const REVIEWER_NAMES = [
+      'Mariana S.', 'Gabriel R.', 'Beatriz M.', 'Lucas T.', 'Camila F.', 'Rafael O.',
+      'Juliana P.', 'Matheus C.', 'Larissa A.', 'Thiago N.', 'Fernanda L.', 'Pedro H.',
+      'Isabela K.', 'Vitor D.', 'Letícia G.', 'Diego B.', 'Amanda V.', 'Bruno E.'
     ];
 
     const LOAN_OPTIONS = [
       { id: 'micro', label: 'Microcrédito Inicial', amount: 2000, months: 6, installment: 380, minStage: 1 },
       { id: 'growth', label: 'Crédito de Expansão', amount: 5000, months: 10, installment: 585, minStage: 2 },
-      { id: 'scale', label: 'Financiamento Empresarial', amount: 10000, months: 12, installment: 970, minStage: 3 }
+      { id: 'scale', label: 'Financiamento Empresarial', amount: 10000, months: 12, installment: 970, minStage: 3 },
+      { id: 'mega', label: 'Linha BNDES / Grande Porte', amount: 22000, months: 15, installment: 1720, minStage: 4 }
     ];
 
     const STAGES = [
       { level: 1, name: 'Começando de Baixo', icon: '🌱', desc: 'Validando produto e conquistando os primeiros clientes.' },
-      { level: 2, name: 'Microempresa em Alta', icon: '🌿', desc: 'Caixa acima de R$ 5.500 ou 2+ melhorias e reputação >= 60.' },
-      { level: 3, name: 'Pequena Empresa Estruturada', icon: '🏢', desc: 'Faturamento sólido, equipe formada e caixa >= R$ 10.000.' },
-      { level: 4, name: 'Referência na Cidade', icon: '🏆', desc: 'Marca consolidada, alta reputação (>= 78) e caixa >= R$ 20.000.' },
-      { level: 5, name: 'Negócio em Expansão', icon: '🚀', desc: 'Escala regional (2ª unidade ou patrimônio líquido >= R$ 40.000).' }
+      { level: 2, name: 'Microempresa em Alta', icon: '🌿', desc: 'Caixa >= R$ 5.500 (ou 2+ melhorias) e reputação >= 58.' },
+      { level: 3, name: 'Pequena Empresa Estruturada', icon: '🏢', desc: 'Patrimônio >= R$ 12.000, reputação >= 66 e equipe/melhorias.' },
+      { level: 4, name: 'Referência na Cidade', icon: '🏆', desc: 'Patrimônio >= R$ 26.000, reputação >= 76 e 4+ melhorias.' },
+      { level: 5, name: 'Negócio em Expansão', icon: '🚀', desc: 'Patrimônio >= R$ 50.000, reputação >= 80 e 2ª unidade ou 7+ melhorias.' },
+      { level: 6, name: 'Império / Marca Consolidada', icon: '👑', desc: 'Patrimônio >= R$ 95.000, reputação >= 85 e Marca Nacional ou 10+ melhorias.' }
     ];
 
     // 24 EVENTOS ALEATÓRIOS REALISTAS
@@ -1252,8 +1692,13 @@
         choices: [
           {
             label: 'Chamar assistência técnica expressa',
-            detail: 'Custa R$ 650, mas resolve rápido sem prejudicar entregas.',
-            effect: (c) => ({ cash: -650, rep: 2, msg: 'O conserto pesou no caixa, mas evitou cancelamentos e manteve o ritmo normal.' })
+            detail: 'Custa R$ 650 (metade se tiver equipe de Limpeza & Manutenção), resolve rápido sem prejudicar entregas.',
+            effect: (c) => {
+              const hasMaint = (c.staff || []).includes('maintenance');
+              return hasMaint
+                ? { cash: -325, rep: 3, msg: 'Seu auxiliar de Limpeza & Manutenção adiantou metade do reparo! Custo reduzido para R$ 325 e zero atraso.' }
+                : { cash: -650, rep: 2, msg: 'O conserto pesou no caixa, mas evitou cancelamentos e manteve o ritmo normal.' };
+            }
           },
           {
             label: 'Improvisar e esperar peça mais barata',
@@ -1747,8 +2192,13 @@
         choices: [
           {
             label: 'Quitar tudo à vista e revisar tarifas bancárias',
-            detail: 'Desembolso de R$ 420 agora, mas gera economia e tranquilidade (+3 moral).',
-            effect: (c) => ({ cash: -420, moral: 3, msg: 'Contas em dia! Vocês ainda eliminaram tarifas desnecessárias para o futuro.' })
+            detail: 'Desembolso de R$ 420 agora (metade se tiver equipe de Limpeza & Manutenção), gera tranquilidade (+3 moral).',
+            effect: (c) => {
+              const hasMaint = (c.staff || []).includes('maintenance');
+              return hasMaint
+                ? { cash: -210, moral: 4, msg: 'A manutenção preventiva da equipe cortou a despesa pela metade (R$ 210) e manteve tudo em ordem!' }
+                : { cash: -420, moral: 3, msg: 'Contas em dia! Vocês ainda eliminaram tarifas desnecessárias para o futuro.' };
+            }
           },
           {
             label: 'Negociar pagamento parcial e adiar reparos menores',
@@ -1852,10 +2302,40 @@
     // =========================================================================
 
     const Engine = {
-      getSector(c) { return byId(SECTORS, c.sectorId); },
-      getAudience(c) { return byId(AUDIENCES, c.audienceId); },
-      getModel(c) { return byId(MODELS, c.modelId); },
-      getDiff(c) { return byId(DIFFERENTIALS, c.diffId); },
+      getSector(c) { return byId(SECTORS, c.sectorId) || SECTORS[0]; },
+      getAudience(c) { return byId(AUDIENCES, c.audienceId) || AUDIENCES[0]; },
+      getModel(c) { return byId(MODELS, c.modelId) || MODELS[0]; },
+      getDiff(c) { return byId(DIFFERENTIALS, c.diffId) || DIFFERENTIALS[0]; },
+
+      initCompetitors(sectorId) {
+        const templates = COMPETITOR_TEMPLATES[sectorId] || COMPETITOR_TEMPLATES.food;
+        const sec = byId(SECTORS, sectorId) || SECTORS[0];
+        return templates.map((t, idx) => ({
+          id: 'comp_' + idx,
+          name: t.name,
+          icon: t.icon,
+          style: t.style,
+          color: t.color,
+          price: Math.round(sec.basePrice * t.priceMult),
+          quality: t.quality,
+          reputation: t.rep,
+          power: t.power,
+          lastAction: 'Operando normalmente no bairro.'
+        }));
+      },
+
+      ensureCompanyFields(c) {
+        if (!c) return c;
+        if (!Array.isArray(c.partnerships)) c.partnerships = [];
+        if (!Array.isArray(c.reviews)) c.reviews = [];
+        if (!Array.isArray(c.competitors) || c.competitors.length === 0) {
+          c.competitors = this.initCompetitors(c.sectorId);
+        }
+        if (typeof c.teamActionMonth !== 'number') c.teamActionMonth = 0;
+        if (typeof c.tempCapMonthBonus !== 'number') c.tempCapMonthBonus = 0;
+        if (typeof c.permCapBonus !== 'number') c.permCapBonus = 0;
+        return c;
+      },
 
       getStaffCounts(c) {
         const map = {};
@@ -1870,13 +2350,18 @@
           const u = byId(UPGRADES_CATALOG, uid);
           if (u && u.maxStaffDelta) max += u.maxStaffDelta;
         });
+        (c.staff || []).forEach(sid => {
+          const s = byId(STAFF_CATALOG, sid);
+          if (s && s.extraStaffSlots) max += s.extraStaffSlots;
+        });
         return max;
       },
 
       getCapacity(c, tempCap = 0) {
+        this.ensureCompanyFields(c);
         const model = this.getModel(c);
         const diff = this.getDiff(c);
-        let cap = model.capacity + (diff.capBonus || 0) + (c.permCapBonus || 0);
+        let cap = model.capacity + (diff.capBonus || 0) + (c.permCapBonus || 0) + (c.tempCapMonthBonus || 0);
         (c.staff || []).forEach(sid => {
           const s = byId(STAFF_CATALOG, sid);
           if (s) cap += s.capacity;
@@ -1885,12 +2370,16 @@
           const u = byId(UPGRADES_CATALOG, uid);
           if (u && u.capDelta) cap += u.capDelta;
         });
-        // Moral muito baixa reduz produtividade
+        (c.partnerships || []).forEach(pid => {
+          const p = byId(PARTNERSHIPS_CATALOG, pid);
+          if (p && p.capDelta) cap += p.capDelta;
+        });
         if (c.moral < 45) cap = Math.round(cap * 0.85);
         return Math.max(10, Math.round(cap + tempCap));
       },
 
       getMonthlyFixedBreakdown(c) {
+        this.ensureCompanyFields(c);
         const model = this.getModel(c);
         let structure = model.fixedCost;
         let upgradesFixed = 0;
@@ -1898,27 +2387,81 @@
           const u = byId(UPGRADES_CATALOG, uid);
           if (u && u.fixedDelta) upgradesFixed += u.fixedDelta;
         });
+        // Energia solar pode abater custos fixos, mas nunca abaixo de R$ 100 de estrutura
+        if (structure + upgradesFixed < 100) {
+          upgradesFixed = 100 - structure;
+        }
         let payroll = 0;
         (c.staff || []).forEach(sid => {
           const s = byId(STAFF_CATALOG, sid);
           if (s) payroll += s.salary;
         });
+        // Encargos trabalhistas simplificados (+15% sobre folha quando há 2+ funcionários)
+        const payrollTaxes = (c.staff || []).length >= 2 ? Math.round(payroll * 0.15) : 0;
+
+        let partnershipsFixed = 0;
+        (c.partnerships || []).forEach(pid => {
+          const p = byId(PARTNERSHIPS_CATALOG, pid);
+          if (p && p.fixedCost) partnershipsFixed += p.fixedCost;
+        });
+
         const mkt = byId(MARKETING_LEVELS, c.decisions.marketingId) || MARKETING_LEVELS[0];
         let loans = 0;
         (c.loans || []).forEach(l => {
           if (l.remainingMonths > 0) loans += l.installment;
         });
+
         return {
           structure,
           upgradesFixed,
           payroll,
+          payrollTaxes,
+          partnershipsFixed,
           marketing: mkt.cost,
           loans,
-          total: structure + upgradesFixed + payroll + mkt.cost + loans
+          total: structure + upgradesFixed + payroll + payrollTaxes + partnershipsFixed + mkt.cost + loans
+        };
+      },
+
+      getPartnershipCommissionRate(c) {
+        this.ensureCompanyFields(c);
+        let rate = 0;
+        (c.partnerships || []).forEach(pid => {
+          const p = byId(PARTNERSHIPS_CATALOG, pid);
+          if (p && p.revCommission) rate += p.revCommission;
+        });
+        return rate;
+      },
+
+      getTaxInfo(c, revenue) {
+        const hasAccountant = (c.staff || []).includes('accountant');
+        const hasMei = (c.upgrades || []).includes('mei');
+        if (revenue <= 6750) {
+          return {
+            regime: hasMei ? 'MEI (Fixo)' : 'Autônomo Inicial',
+            rate: 0,
+            amount: 0 // taxa fixa do MEI já está no custo da melhoria MEI
+          };
+        }
+        let baseRate = 0.06;
+        let regime = 'Simples Nacional — Faixa 1 (6%)';
+        if (revenue > 30000) {
+          baseRate = 0.13;
+          regime = 'Simples Nacional — Faixa 3 (13%)';
+        } else if (revenue > 15000) {
+          baseRate = 0.095;
+          regime = 'Simples Nacional — Faixa 2 (9,5%)';
+        }
+        const effectiveRate = hasAccountant ? baseRate * 0.80 : baseRate;
+        return {
+          regime: hasAccountant ? regime + ' (-20% Contador)' : regime,
+          rate: effectiveRate,
+          amount: Math.round(revenue * effectiveRate)
         };
       },
 
       getUnitEconomics(c, priceMultExtra = 1, varCostMultExtra = 1) {
+        this.ensureCompanyFields(c);
         const sector = this.getSector(c);
         const audience = this.getAudience(c);
         const diff = this.getDiff(c);
@@ -1931,10 +2474,161 @@
           if (u && u.varCostMult) varMult *= u.varCostMult;
         });
 
-        const unitPrice = Math.round(sector.basePrice * audience.ticketBonus * priceLvl.mult * priceMultExtra);
+        let ticketMult = 1.0;
+        (c.partnerships || []).forEach(pid => {
+          const p = byId(PARTNERSHIPS_CATALOG, pid);
+          if (p && p.varCostMult) varMult *= p.varCostMult;
+          if (p && p.ticketMult) ticketMult *= p.ticketMult;
+        });
+
+        const unitPrice = Math.round(sector.basePrice * audience.ticketBonus * priceLvl.mult * ticketMult * priceMultExtra);
         const unitVarCost = Math.max(4, Math.round(sector.baseVarCost * varMult));
         const unitMargin = unitPrice - unitVarCost;
         return { unitPrice, unitVarCost, unitMargin };
+      },
+
+      getMarketSnapshot(c) {
+        this.ensureCompanyFields(c);
+        const econ = this.getUnitEconomics(c);
+        const mkt = byId(MARKETING_LEVELS, c.decisions.marketingId) || MARKETING_LEVELS[0];
+        const comps = c.competitors || [];
+        const avgPrice = comps.reduce((s, x) => s + x.price, 0) / Math.max(1, comps.length);
+        const avgQual = comps.reduce((s, x) => s + x.quality, 0) / Math.max(1, comps.length);
+        const avgRep = comps.reduce((s, x) => s + x.reputation, 0) / Math.max(1, comps.length);
+
+        const priceScore = clamp((avgPrice / Math.max(10, econ.unitPrice)) * 55, 25, 80);
+        const playerScore = Math.max(20,
+          (c.reputation * 0.40) + (c.quality * 0.30) + (priceScore * 0.30)
+          + (mkt.boost * 0.25) + ((c.upgrades || []).length * 2.2) + ((c.partnerships || []).length * 3.0)
+        );
+
+        const compScores = comps.map(comp => {
+          const cPriceScore = clamp((avgPrice / Math.max(10, comp.price)) * 55, 25, 80);
+          return Math.max(20, ((comp.reputation * 0.42) + (comp.quality * 0.30) + (cPriceScore * 0.28)) * (comp.power || 1));
+        });
+
+        const totalScore = playerScore + compScores.reduce((a, b) => a + b, 0);
+        const playerShare = Math.round((playerScore / totalScore) * 100);
+        const shares = comps.map((comp, idx) => ({
+          ...comp,
+          share: Math.max(5, Math.round((compScores[idx] / totalScore) * 100))
+        }));
+
+        // Pressão competitiva real sobre a demanda (0.82 a 1.12)
+        const avgCompScore = compScores.reduce((a, b) => a + b, 0) / Math.max(1, compScores.length);
+        const competitiveFactor = clamp(0.95 + ((playerScore - avgCompScore) / 140), 0.80, 1.12);
+
+        return {
+          playerShare,
+          shares,
+          avgPrice: Math.round(avgPrice),
+          avgQual: Math.round(avgQual),
+          avgRep: Math.round(avgRep),
+          competitiveFactor
+        };
+      },
+
+      evolveCompetitors(c) {
+        this.ensureCompanyFields(c);
+        const sec = this.getSector(c);
+        const actions = [
+          { msg: 'Lançou promoção agressiva nas redes sociais.', pD: -0.05, qD: 0, rD: 1, powD: 0.04 },
+          { msg: 'Reformou a loja e melhorou o atendimento.', pD: 0.02, qD: 3, rD: 3, powD: 0.05 },
+          { msg: 'Fechou parceria com influenciadores locais.', pD: 0, qD: 1, rD: 2, powD: 0.05 },
+          { msg: 'Sofreu com atrasos e reclamações de clientes.', pD: 0, qD: -2, rD: -3, powD: -0.04 },
+          { msg: 'Reajustou preços por causa da inflação.', pD: 0.06, qD: 0, rD: -1, powD: -0.02 },
+          { msg: 'Investiu em novos equipamentos para ganhar agilidade.', pD: -0.02, qD: 2, rD: 2, powD: 0.04 }
+        ];
+        // Quanto mais a empresa do aluno cresce, mais os concorrentes reagem para disputar mercado!
+        const playerThreat = c.stage >= 3 ? 0.03 : 0.01;
+        c.competitors.forEach(comp => {
+          const act = actions[Math.floor(Math.random() * actions.length)];
+          comp.price = clamp(Math.round(comp.price * (1 + act.pD)), Math.round(sec.basePrice * 0.72), Math.round(sec.basePrice * 1.48));
+          comp.quality = clamp(Math.round(comp.quality + act.qD + (c.stage >= 4 ? 1 : 0)), 45, 95);
+          comp.reputation = clamp(Math.round(comp.reputation + act.rD + (c.stage >= 3 ? 1 : 0)), 45, 95);
+          comp.power = clamp(Number(((comp.power || 1) + act.powD + playerThreat).toFixed(2)), 0.85, 1.55);
+          comp.lastAction = act.msg;
+        });
+      },
+
+      generateMonthlyReviews(c, rec) {
+        this.ensureCompanyFields(c);
+        const aud = this.getAudience(c);
+        const hasMaint = (c.staff || []).includes('maintenance');
+        const hasSupport = (c.staff || []).includes('support');
+        const pickName = () => REVIEWER_NAMES[Math.floor(Math.random() * REVIEWER_NAMES.length)];
+        const newReviews = [];
+        const makeRev = (stars, tag, text) => ({
+          id: 'rev_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          month: rec.month,
+          author: pickName(),
+          stars,
+          tag,
+          text,
+          replied: false,
+          replyText: ''
+        });
+
+        // 1. Comentário sobre fila / gargalo
+        if (rec.lostSales >= 6) {
+          newReviews.push(makeRev(
+            rec.lostSales > 20 ? 1 : 2,
+            'Demora / Fila',
+            `Tentei ser atendido esse mês mas estava super lotado e demorou muito. Precisam aumentar a equipe!`
+          ));
+        }
+
+        // 2. Comentário sobre limpeza / organização
+        if (!hasMaint && c.stage >= 2 && Math.random() < 0.55) {
+          newReviews.push(makeRev(
+            3,
+            'Organização',
+            `O serviço até é bom, mas notei o espaço meio bagunçado e precisando de limpeza/manutenção.`
+          ));
+        } else if (hasMaint && Math.random() < 0.55) {
+          newReviews.push(makeRev(
+            5,
+            'Ambiente',
+            `Tudo impecavelmente limpo, organizado e bem cuidado! Passa muita confiança para voltar.`
+          ));
+        }
+
+        // 3. Comentário sobre preço / qualidade
+        if (c.decisions.qualityId === 'economica' || c.quality < aud.qualityExpectation - 10) {
+          newReviews.push(makeRev(
+            2,
+            'Qualidade',
+            `Senti que a qualidade caiu em relação ao que eu esperava. Dá para caprichar mais nos insumos!`
+          ));
+        } else if ((c.decisions.priceId === 'premium' || c.decisions.priceId === 'valorizado') && c.quality < 68) {
+          newReviews.push(makeRev(
+            2,
+            'Preço',
+            `Achei bem caro para o que entrega. Tem concorrente no bairro cobrando menos pela mesma coisa.`
+          ));
+        } else if (c.quality >= 72 && c.reputation >= 65) {
+          const praises = [
+            `Atendimento excelente e qualidade acima da média! Já recomendei para vários amigos.`,
+            `Superou minhas expectativas! Dá pra ver o capricho da equipe em cada detalhe.`,
+            `Melhor opção da região hoje. Preço justo pelo padrão de entrega!`
+          ];
+          newReviews.push(makeRev(5, 'Elogio', praises[Math.floor(Math.random() * praises.length)]));
+        } else {
+          newReviews.push(makeRev(
+            c.reputation >= 55 ? 4 : 3,
+            'Experiência Geral',
+            c.reputation >= 55
+              ? `Boa experiência no geral! Entregaram certinho no prazo e fui bem atendido.`
+              : `Serviço ok, mas ainda falta algum diferencial para se destacar dos concorrentes.`
+          ));
+        }
+
+        // 4. Pós-venda
+        if (hasSupport && newReviews.length < 3) {
+          newReviews.push(makeRev(5, 'Pós-Venda', `Adorei o cuidado no pós-venda! Mandaram mensagem perguntando se estava tudo certo.`));
+        }
+
+        c.reviews = [...newReviews, ...(c.reviews || [])].slice(0, 36);
       },
 
       getTotalDebt(c) {
@@ -1942,7 +2636,6 @@
       },
 
       getNetWorth(c) {
-        // Caixa + 50% do valor dos upgrades permanentes - dívidas restantes
         const assetVal = (c.upgrades || []).reduce((acc, uid) => {
           const u = byId(UPGRADES_CATALOG, uid);
           return acc + (u ? Math.round(u.cost * 0.5) : 0);
@@ -1952,14 +2645,16 @@
 
       computeStage(c) {
         const nw = this.getNetWorth(c);
+        const hasHolding = (c.upgrades || []).includes('holding');
         const hasFranchise = (c.upgrades || []).includes('franchise');
         const hasStore = (c.upgrades || []).includes('storefront');
         const upCount = (c.upgrades || []).length;
         const staffCount = (c.staff || []).length;
 
-        if (hasFranchise || (nw >= 40000 && c.reputation >= 80)) return 5;
-        if (nw >= 20000 && c.reputation >= 76 && (hasStore || upCount >= 4)) return 4;
-        if (nw >= 10000 && c.reputation >= 66 && (staffCount >= 1 || upCount >= 3)) return 3;
+        if ((hasHolding || upCount >= 10) && nw >= 95000 && c.reputation >= 84) return 6;
+        if ((hasFranchise || upCount >= 7) && nw >= 50000 && c.reputation >= 80) return 5;
+        if (nw >= 26000 && c.reputation >= 76 && (hasStore || upCount >= 4)) return 4;
+        if (nw >= 12000 && c.reputation >= 66 && (staffCount >= 1 || upCount >= 3)) return 3;
         if ((c.cash >= 5500 || upCount >= 2) && c.reputation >= 58) return 2;
         return 1;
       },
@@ -1973,7 +2668,6 @@
 
         let score = 70;
         const notes = [];
-
         if (sector.idealAudiences.includes(audienceId)) {
           score += 15;
           notes.push(`Ótima afinidade entre ${sector.name} e ${audience.name}.`);
@@ -1981,7 +2675,6 @@
           score -= 8;
           notes.push(`${audience.name} não é o público mais óbvio para ${sector.name} — exigirá estratégia caprichada.`);
         }
-
         if (audienceId === 'premium' && diffId === 'quality') {
           score += 12;
           notes.push('Diferencial de Qualidade Superior casa perfeitamente com público Premium!');
@@ -1999,7 +2692,6 @@
         } else if (modelId === 'home') {
           notes.push('Começar em casa protege seu caixa inicial e permite crescer com segurança.');
         }
-
         score = clamp(score, 40, 100);
         return { score, notes };
       },
@@ -2008,17 +2700,15 @@
         const recent = (c.recentEvents || []).slice(-6);
         let pool = EVENTS.filter(e => !recent.includes(e.id));
         if (pool.length === 0) pool = EVENTS;
-        // Evitar evento de investidor no mês 1 ou 2
         if (c.month <= 2) {
           const filtered = pool.filter(e => e.id !== 'investor_pitch' && e.id !== 'inspection');
           if (filtered.length > 0) pool = filtered;
         }
-        const idx = Math.floor(Math.random() * pool.length);
-        return pool[idx];
+        return pool[Math.floor(Math.random() * pool.length)];
       },
 
       estimateDemandPreview(c) {
-        // Estimativa aproximada para ajudar o grupo a raciocinar antes de fechar o mês
+        this.ensureCompanyFields(c);
         const sector = this.getSector(c);
         const audience = this.getAudience(c);
         const model = this.getModel(c);
@@ -2042,17 +2732,30 @@
           if (u && u.demandDelta) upDemand += u.demandDelta;
         });
 
-        const fitFactor = sector.idealAudiences.includes(audience.id) ? 1.08 : 0.94;
-        const repFactor = 0.65 + (c.reputation / 100) * 0.70; // 0.65 a 1.35
-        const loyalOrders = Math.round((c.loyalCustomers || 0) * 0.42);
-        const mktBoost = mkt.boost * sector.mktSensitivity * audience.mktBonus * diff.mktMult * staffMktMult;
+        let partDemand = 0;
+        let partMktMult = 1.0;
+        (c.partnerships || []).forEach(pid => {
+          const p = byId(PARTNERSHIPS_CATALOG, pid);
+          if (p) {
+            partDemand += (p.demandDelta || 0);
+            partMktMult *= (p.mktMult || 1);
+          }
+        });
+
+        const fitFactor = sector.idealAudiences.includes(audience.id) ? 1.07 : 0.93;
+        const repFactor = 0.62 + (c.reputation / 100) * 0.68;
+        const market = this.getMarketSnapshot(c);
+        const loyalOrders = Math.round((c.loyalCustomers || 0) * 0.34);
+        const mktBoost = mkt.boost * sector.mktSensitivity * audience.mktBonus * diff.mktMult * staffMktMult * partMktMult;
         const season = sector.seasonality[(c.month - 1) % 12] || 1.0;
 
-        const base = (sector.baseDemand + model.demandBonus + staffDemand + upDemand + mktBoost) * fitFactor * repFactor * priceEl * season + loyalOrders;
+        const base = (sector.baseDemand + model.demandBonus + staffDemand + upDemand + partDemand + mktBoost)
+          * fitFactor * repFactor * priceEl * season * market.competitiveFactor + loyalOrders;
         return Math.max(4, Math.round(base));
       },
 
       simulateMonth(c, eventObj, choiceIndex) {
+        this.ensureCompanyFields(c);
         const sector = this.getSector(c);
         const audience = this.getAudience(c);
         const diff = this.getDiff(c);
@@ -2067,7 +2770,7 @@
         if (fx.permCap) c.permCapBonus = (c.permCapBonus || 0) + fx.permCap;
         const capacity = this.getCapacity(c, fx.tempCap || 0);
 
-        // 2. Demanda real (com pequena variação orgânica +-6% para realismo)
+        // 2. Demanda real (com variação orgânica +-6%)
         const baseEst = this.estimateDemandPreview(c);
         const variance = 0.94 + Math.random() * 0.12;
         const demand = Math.max(3, Math.round(baseEst * (fx.demandMult || 1) * variance));
@@ -2076,16 +2779,23 @@
         const sales = Math.min(demand, capacity);
         const lostSales = Math.max(0, demand - capacity);
 
-        // 4. Financeiro (DRE)
+        // 4. Financeiro (DRE completo com Impostos e Comissões de Parceria)
         const revenue = sales * econ.unitPrice;
         const variableCosts = sales * econ.unitVarCost;
-        const contributionMargin = revenue - variableCosts;
+        const commissionRate = this.getPartnershipCommissionRate(c);
+        const partnershipCommissions = Math.round(revenue * commissionRate);
+        const taxInfo = this.getTaxInfo(c, revenue);
+        const taxes = taxInfo.amount;
+        const contributionMargin = revenue - variableCosts - partnershipCommissions - taxes;
         const fixed = this.getMonthlyFixedBreakdown(c);
         const eventCash = fx.cash || 0;
 
         const netProfit = contributionMargin - fixed.total + eventCash;
         const cashBefore = c.cash;
         c.cash = Math.round(c.cash + netProfit);
+
+        // Limpar bônus temporário mensal de ação de equipe
+        c.tempCapMonthBonus = 0;
 
         // 5. Atualização de parcelas de empréstimo
         (c.loans || []).forEach(l => {
@@ -2095,81 +2805,92 @@
 
         // 6. Qualidade, Reputação, Moral e Clientes Fiéis
         let qualDelta = qualLvl.qualDelta + (fx.qual || 0);
-        // Especialista ajuda na qualidade
         const specialistCount = (c.staff || []).filter(id => id === 'specialist').length;
+        const maintCount = (c.staff || []).filter(id => id === 'maintenance').length;
+        const supportCount = (c.staff || []).filter(id => id === 'support').length;
         if (specialistCount > 0) qualDelta += Math.min(4, specialistCount * 2);
+        if (maintCount > 0) qualDelta += Math.min(3, maintCount * 2);
+        // Empresas grandes sem manutenção ou gerente sofrem leve desgaste natural de qualidade
+        if (c.stage >= 3 && maintCount === 0) qualDelta -= 2;
         c.quality = clamp(Math.round(c.quality + qualDelta), 15, 100);
 
         let repDelta = qualLvl.repDelta + mkt.repDelta + (fx.rep || 0);
+        let staffMoralMonthly = 0;
+        let staffLoyaltyBonus = 0;
         (c.staff || []).forEach(sid => {
           const s = byId(STAFF_CATALOG, sid);
           if (s && s.repMonthly) repDelta += s.repMonthly;
+          if (s && s.moralMonthly) staffMoralMonthly += s.moralMonthly;
+          if (s && s.loyaltyBonus) staffLoyaltyBonus += s.loyaltyBonus;
+        });
+        let partLoyalMonthly = 0;
+        (c.partnerships || []).forEach(pid => {
+          const p = byId(PARTNERSHIPS_CATALOG, pid);
+          if (p && p.repMonthly) repDelta += p.repMonthly;
+          if (p && p.loyalMonthly) partLoyalMonthly += p.loyalMonthly;
         });
         if (diff.id === 'quality' && c.quality >= 70) repDelta += 2;
-
-        // Penalidade ou bônus de coerência (Preço vs Qualidade vs Público)
         if (c.quality < audience.qualityExpectation - 12) repDelta -= 4;
         else if (c.quality >= audience.qualityExpectation + 8) repDelta += 2;
-
-        if ((c.decisions.priceId === 'premium' || c.decisions.priceId === 'valorizado') && c.quality < 62) {
+        if ((c.decisions.priceId === 'premium' || c.decisions.priceId === 'valorizado') && c.quality < 64) {
           repDelta -= 5;
         }
-        // Perder muitas vendas por fila/atraso afeta um pouco a reputação
-        if (lostSales > Math.max(8, capacity * 0.25)) {
-          repDelta -= 4;
+        if (lostSales > Math.max(8, capacity * 0.22)) {
+          repDelta -= supportCount > 0 ? 2 : 5;
         }
         c.reputation = clamp(Math.round(c.reputation + repDelta), 5, 100);
 
         // Moral
-        let moralDelta = (fx.moral || 0);
-        if (lostSales > capacity * 0.35) moralDelta -= 4;
-        else if (netProfit > 0) moralDelta += 2;
-        if (c.cash < 0) moralDelta -= 5;
+        let moralDelta = (fx.moral || 0) + Math.min(6, staffMoralMonthly);
+        if (lostSales > capacity * 0.30) moralDelta -= 5;
+        else if (netProfit > 0) moralDelta += 1;
+        if (c.cash < 0) moralDelta -= 6;
+        // Equipe grande sem Gerente Operacional gera desgaste de coordenação
+        if ((c.staff || []).length >= 5 && !(c.staff || []).includes('ops_manager')) moralDelta -= 3;
         c.moral = clamp(Math.round(c.moral + moralDelta), 15, 100);
 
         // Clientes Fiéis
-        let loyaltyRate = sector.loyaltyRate;
-        if (c.upgrades.includes('crm')) loyaltyRate += 0.14;
-        if (c.quality >= 75) loyaltyRate += 0.08;
+        let loyaltyRate = sector.loyaltyRate + Math.min(0.18, staffLoyaltyBonus);
+        if (c.upgrades.includes('crm')) loyaltyRate += 0.12;
+        if (c.upgrades.includes('own_app')) loyaltyRate += 0.12;
+        if (c.quality >= 75) loyaltyRate += 0.07;
         if (c.quality < 45) loyaltyRate -= 0.10;
-        const churn = Math.round((c.loyalCustomers || 0) * (c.reputation < 45 ? 0.22 : 0.09));
-        const gainedLoyal = Math.max(0, Math.round(sales * Math.max(0.05, loyaltyRate) * 0.45)) + (fx.loyal || 0);
-        c.loyalCustomers = clamp(Math.round((c.loyalCustomers || 0) - churn + gainedLoyal), 0, 1200);
+        const churn = Math.round((c.loyalCustomers || 0) * (c.reputation < 48 ? 0.24 : 0.12));
+        const gainedLoyal = Math.max(0, Math.round(sales * Math.max(0.05, loyaltyRate) * 0.36)) + (fx.loyal || 0) + partLoyalMonthly;
+        c.loyalCustomers = clamp(Math.round((c.loyalCustomers || 0) - churn + gainedLoyal), 0, 1500);
 
-        // 7. Estágio e Alerta de Falência
+        // 7. Evolução dos Concorrentes!
+        this.evolveCompetitors(c);
+
+        // 8. Estágio e Alerta de Falência
         const oldStage = c.stage;
         c.stage = this.computeStage(c);
         const leveledUp = c.stage > oldStage;
 
-        if (c.cash < 0) {
-          c.negativeStreak = (c.negativeStreak || 0) + 1;
-        } else {
-          c.negativeStreak = 0;
-        }
+        if (c.cash < 0) c.negativeStreak = (c.negativeStreak || 0) + 1;
+        else c.negativeStreak = 0;
 
         const bankrupt = c.cash < -2500 || c.negativeStreak >= 2;
-        if (bankrupt) {
-          c.status = 'bankrupt';
-        }
+        if (bankrupt) c.status = 'bankrupt';
 
-        // 8. Dica contextualizada do Mentor Empreendedor
+        // 9. Dica contextualizada do Mentor Empreendedor
         const tips = [];
         if (bankrupt) {
-          tips.push('O caixa permaneceu negativo além do limite sustentável. Analisem no DRE o peso dos custos fixos versus a margem de contribuição!');
+          tips.push('O caixa permaneceu negativo além do limite sustentável. Analisem no DRE o peso dos custos fixos, impostos e margem!');
         } else if (c.cash < 0) {
-          tips.push('ALERTA DE CAIXA NEGATIVO! Vocês têm 1 mês para recuperar o saldo (reduzindo custos, ajustando preço ou usando microcrédito) ou a empresa fechará as portas.');
+          tips.push('ALERTA DE CAIXA NEGATIVO! Vocês têm 1 mês para recuperar o saldo ou a empresa fechará as portas.');
+        }
+        if (taxes > 0 && !(c.staff || []).includes('accountant')) {
+          tips.push(`Faturamento acima do limite do MEI (R$ 6.750): vocês pagaram ${fmtMoney(taxes)} de impostos (${taxInfo.regime}). Um Analista Financeiro/Contador reduz impostos em 20%!`);
+        }
+        if (partnershipCommissions > 0) {
+          tips.push(`Comissões de parcerias custaram ${fmtMoney(partnershipCommissions)} neste mês. Avaliem se o volume extra compensa a taxa.`);
         }
         if (lostSales >= 6) {
-          tips.push(`Gargalo operacional: vocês deixaram de atender ${lostSales} ${sector.unitName} por falta de capacidade! Considere contratar equipe ou investir em equipamentos.`);
+          tips.push(`Gargalo operacional: vocês perderam ${lostSales} ${sector.unitName} por falta de capacidade! Olhem a aba Equipe ou Melhorias.`);
         }
-        if (econ.unitMargin <= 10) {
-          tips.push('A margem por unidade está muito apertada. Verifique se o preço está cobrindo bem os insumos e custos fixos.');
-        }
-        if (c.quality < audience.qualityExpectation - 8) {
-          tips.push(`Seu público (${audience.name}) espera qualidade mais alta (ideal >= ${audience.qualityExpectation}). Invista em insumos melhores, treinamento ou especialista.`);
-        }
-        if (netProfit > 1500 && c.cash > 4000 && c.upgrades.length < 3) {
-          tips.push('Bom lucro e caixa saudável! Que tal reinvestir parte do lucro em melhorias permanentes para escalar o negócio?');
+        if ((c.staff || []).length >= 5 && !(c.staff || []).includes('ops_manager')) {
+          tips.push('Equipe grande sem Gerente Operacional está desgastando a moral (-3/mês). Considere contratar liderança!');
         }
         if (leveledUp) {
           const st = STAGES[c.stage - 1];
@@ -2177,11 +2898,11 @@
         }
         if (tips.length === 0) {
           tips.push(netProfit >= 0
-            ? 'Mês equilibrado! Continuem acompanhando a relação entre demanda, capacidade e custos fixos.'
-            : 'Prejuízo pontual neste mês. Reavaliem o investimento em marketing, preço ou custos fixos para voltar ao azul.');
+            ? 'Mês saudável! Fiquem de olho na aba Concorrentes e nas Avaliações dos clientes para manter a liderança.'
+            : 'Prejuízo pontual neste mês. Revisem custos fixos, parcerias, impostos e estratégia de preço.');
         }
 
-        // 9. Registro no Histórico
+        // 10. Registro no Histórico & Avaliações da Loja
         const monthRecord = {
           month: c.month,
           monthLabel: `${MONTHS_PT[(c.month - 1) % 12]} (Ano ${Math.floor((c.month - 1) / 12) + 1})`,
@@ -2193,6 +2914,9 @@
           unitVarCost: econ.unitVarCost,
           revenue,
           variableCosts,
+          partnershipCommissions,
+          taxes,
+          taxRegime: taxInfo.regime,
           contributionMargin,
           fixedBreakdown: fixed,
           eventCash,
@@ -2212,6 +2936,8 @@
           bankrupt
         };
 
+        this.generateMonthlyReviews(c, monthRecord);
+
         c.history = c.history || [];
         c.history.push(monthRecord);
         c.recentEvents = [...(c.recentEvents || []).slice(-10), eventObj.id];
@@ -2230,6 +2956,9 @@
     // =========================================================================
 
     const DEFAULT_SHARE_URL = 'https://felipefdo.github.io/Empreendedorismo/';
+    // Opcional: depois de criar o Apps Script na sua Planilha Google, cole o link aqui para já vir configurado para toda a turma:
+    const TEACHER_SYNC_URL = '';
+    const SYNC_URL_STORAGE_KEY = 'empreenda_3ano_sync_url';
 
     const MiniQR = (() => {
       const EXP = new Uint8Array(512);
@@ -2538,7 +3267,8 @@
 
       getActiveCompany() {
         if (!this.activeCompanyId) return null;
-        return loadAllCompanies().find(c => c.id === this.activeCompanyId) || null;
+        const c = loadAllCompanies().find(x => x.id === this.activeCompanyId) || null;
+        return c ? Engine.ensureCompanyFields(c) : null;
       },
 
       goHome() {
@@ -2589,7 +3319,7 @@
       },
 
       wizardNext() {
-        if (this.wizardStep === 1) {
+        if (this.wizardStep === 2) {
           const nameInput = document.getElementById('wiz-name');
           const membersInput = document.getElementById('wiz-members');
           const sloganInput = document.getElementById('wiz-slogan');
@@ -2645,8 +3375,13 @@
           status: 'active',
           negativeStreak: 0,
           permCapBonus: 0,
+          tempCapMonthBonus: 0,
+          teamActionMonth: 0,
           staff: [],
           upgrades: [],
+          partnerships: [],
+          competitors: Engine.initCompetitors(d.sectorId),
+          reviews: [],
           loans: [],
           decisions: {
             priceId: 'justo',
@@ -2725,6 +3460,184 @@
         this.render();
       },
 
+      runTeamAction(actionId) {
+        const c = this.getActiveCompany();
+        if (!c || c.status !== 'active') return;
+        if (c.teamActionMonth === c.month) {
+          showToast('Vocês já realizaram uma ação de gestão de equipe neste mês.');
+          return;
+        }
+        const act = byId(TEAM_ACTIONS, actionId);
+        if (!act) return;
+        const cost = act.baseCost + (c.staff.length * act.perStaffCost);
+        if (c.cash < cost) {
+          showToast(`Caixa insuficiente! Esta ação custa ${fmtMoney(cost)}.`);
+          return;
+        }
+        c.cash -= cost;
+        c.teamActionMonth = c.month;
+        if (actionId === 'coffee') {
+          c.moral = clamp(c.moral + 12, 15, 100);
+          showToast(`Confraternização realizada (-${fmtMoney(cost)})! Moral +12.`);
+        } else if (actionId === 'workshop') {
+          c.quality = clamp(c.quality + 5, 15, 100);
+          c.moral = clamp(c.moral + 6, 15, 100);
+          showToast(`Workshop concluído (-${fmtMoney(cost)})! Qualidade +5 e Moral +6.`);
+        } else if (actionId === 'bonus') {
+          c.moral = clamp(c.moral + 15, 15, 100);
+          c.tempCapMonthBonus = (c.tempCapMonthBonus || 0) + 18;
+          showToast(`Bônus aplicado (-${fmtMoney(cost)})! Moral +15 e +18 capacidade neste mês.`);
+        }
+        upsertCompany(c);
+        this.render();
+      },
+
+      togglePartnership(partId) {
+        const c = this.getActiveCompany();
+        if (!c || c.status !== 'active') return;
+        const p = byId(PARTNERSHIPS_CATALOG, partId);
+        if (!p) return;
+        const active = c.partnerships.includes(partId);
+        if (active) {
+          c.partnerships = c.partnerships.filter(id => id !== partId);
+          upsertCompany(c);
+          showToast(`Parceria encerrada: ${p.name}.`);
+          this.render();
+          return;
+        }
+        if (c.partnerships.length >= 3) {
+          showToast('Limite de 3 parcerias ativas simultaneamente atingido.');
+          return;
+        }
+        if (c.stage < p.minStage) {
+          showToast(`Disponível a partir do Nível ${p.minStage}.`);
+          return;
+        }
+        if (c.reputation < p.minRep) {
+          showToast(`Esta parceria exige reputação mínima de ${p.minRep}/100.`);
+          return;
+        }
+        if (p.requireMei && !c.upgrades.includes('mei')) {
+          showToast('Esta parceria exige a melhoria "Formalização MEI & Marca".');
+          return;
+        }
+        c.partnerships.push(partId);
+        upsertCompany(c);
+        showToast(`Parceria firmada: ${p.name}!`);
+        this.render();
+      },
+
+      replyReview(reviewId, withCoupon) {
+        const c = this.getActiveCompany();
+        if (!c || c.status !== 'active') return;
+        const rev = (c.reviews || []).find(r => r.id === reviewId);
+        if (!rev || rev.replied) return;
+        if (withCoupon) {
+          if (c.cash < 90) {
+            showToast('Caixa insuficiente para oferecer cortesia de R$ 90.');
+            return;
+          }
+          c.cash -= 90;
+          c.reputation = clamp(c.reputation + 3, 5, 100);
+          c.loyalCustomers = clamp((c.loyalCustomers || 0) + 1, 0, 1500);
+          rev.replied = true;
+          rev.replyText = 'Pedimos desculpas pela experiência! Enviamos um cupom/cortesia para você voltar e nos dar uma nova chance.';
+          showToast('Avaliação respondida com cortesia (-R$ 90)! +3 Reputação e +1 Cliente Fiel.');
+        } else {
+          c.reputation = clamp(c.reputation + 1, 5, 100);
+          rev.replied = true;
+          rev.replyText = 'Obrigado pelo feedback! Já repassamos para a equipe e estamos ajustando nossos processos.';
+          showToast('Avaliação respondida com atenção! +1 Reputação.');
+        }
+        upsertCompany(c);
+        this.render();
+      },
+
+      getSyncUrl() {
+        return (localStorage.getItem(SYNC_URL_STORAGE_KEY) || TEACHER_SYNC_URL || '').trim();
+      },
+
+      saveSyncUrl() {
+        const inp = document.getElementById('sync-url-input');
+        if (!inp) return;
+        const val = inp.value.trim();
+        localStorage.setItem(SYNC_URL_STORAGE_KEY, val);
+        showToast(val ? 'Link da Planilha do Professor salvo!' : 'Link da Planilha removido.');
+      },
+
+      async sendToTeacher(companyId) {
+        const url = this.getSyncUrl();
+        if (!url) {
+          showToast('Cole primeiro o link do Google Apps Script da Planilha do Professor.');
+          return;
+        }
+        const companies = loadAllCompanies();
+        const target = companyId ? companies.find(c => c.id === companyId) : companies[0];
+        if (!target) {
+          showToast('Crie ou abra uma empresa primeiro para enviar.');
+          return;
+        }
+        try {
+          showToast('Enviando progresso para o professor...');
+          const sec = Engine.getSector(target);
+          const payload = {
+            action: 'submit',
+            id: target.id,
+            name: target.name,
+            members: target.members,
+            sector: sec ? sec.name : target.sectorId,
+            month: target.month,
+            stage: target.stage,
+            cash: target.cash,
+            netWorth: Engine.getNetWorth(target),
+            reputation: target.reputation,
+            loyalCustomers: target.loyalCustomers,
+            status: target.status,
+            saveJson: JSON.stringify(target)
+          };
+          await fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          showToast(`✅ Save de "${target.name}" enviado para a Planilha do Professor!`);
+        } catch (e) {
+          showToast('Erro ao enviar. Verifique sua internet ou o link da planilha.');
+        }
+      },
+
+      async pullClassFromTeacher() {
+        const url = this.getSyncUrl();
+        if (!url) {
+          showToast('Configure primeiro o link da Planilha do Professor em "Salvar / Importar".');
+          this.openSaveModal(null);
+          return;
+        }
+        try {
+          showToast('Buscando empresas da turma na Planilha...');
+          const res = await fetch(url + (url.includes('?') ? '&' : '?') + 'action=list');
+          const data = await res.json();
+          if (!data || !Array.isArray(data.companies)) {
+            throw new Error('Resposta inválida da planilha');
+          }
+          let count = 0;
+          data.companies.forEach(raw => {
+            try {
+              const comp = typeof raw === 'string' ? JSON.parse(raw) : raw;
+              if (comp && comp.id && comp.sectorId) {
+                upsertCompany(comp);
+                count++;
+              }
+            } catch (_) {}
+          });
+          showToast(`🔄 ${count} empresa(s) sincronizada(s) da Planilha do Professor!`);
+          this.render();
+        } catch (e) {
+          showToast('Não foi possível puxar da planilha. Verifique se o Apps Script foi publicado com acesso "Qualquer pessoa".');
+        }
+      },
+
       takeLoan(loanId) {
         const c = this.getActiveCompany();
         if (!c || c.status !== 'active') return;
@@ -2795,6 +3708,21 @@
               <p class="text-muted">
                 O progresso já fica salvo automaticamente neste navegador. Use as opções abaixo para <strong>levar para outro computador/celular</strong> ou <strong>reunir os grupos no projetor</strong>:
               </p>
+
+              <div class="card mb-2" style="background:var(--info-soft);border-color:#7dd3fc;">
+                <h3 style="margin:0 0 0.4rem 0;font-size:1rem;">☁️ Envio Direto para a Planilha do Professor</h3>
+                <p style="font-size:0.84rem;margin:0 0 0.5rem 0;" class="text-muted">
+                  Quando conectado a uma Planilha Google do professor (via Apps Script gratuito), basta clicar abaixo para enviar seu progresso automaticamente:
+                </p>
+                <div class="flex mb-1">
+                  <input type="text" id="sync-url-input" value="${escapeHtml(this.getSyncUrl())}" placeholder="Cole o link Web App do Google Apps Script (opcional)..." style="flex:1;font-size:0.82rem;" onchange="App.saveSyncUrl()" />
+                  <button class="btn btn-sm" onclick="App.saveSyncUrl()">Salvar Link</button>
+                </div>
+                <div class="flex">
+                  <button class="btn btn-primary btn-sm" onclick="App.saveSyncUrl(); App.sendToTeacher(${target ? `'${target.id}'` : 'null'})">☁️ Enviar Save para o Professor</button>
+                  <button class="btn btn-sm" onclick="App.saveSyncUrl(); App.pullClassFromTeacher()">🔄 Puxar Turma (Professor)</button>
+                </div>
+              </div>
 
               <div class="card mb-2" style="background:var(--surface-2);">
                 <h3 style="margin:0 0 0.5rem 0;font-size:1rem;">📤 Exportar ${target ? `Empresa "${escapeHtml(target.name)}"` : 'Todas as Empresas'}</h3>
@@ -3139,6 +4067,7 @@
         const d = this.wizardDraft;
         const fit = Engine.evaluateFit(d.sectorId, d.audienceId, d.modelId, d.diffId);
         const selModel = byId(MODELS, d.modelId);
+        const selSector = byId(SECTORS, d.sectorId);
 
         return `
           <div class="card">
@@ -3148,39 +4077,14 @@
             </div>
 
             <div class="stepper">
-              <div class="step-pill ${this.wizardStep === 1 ? 'active' : this.wizardStep > 1 ? 'done' : ''}">1. Identidade</div>
-              <div class="step-pill ${this.wizardStep === 2 ? 'active' : this.wizardStep > 2 ? 'done' : ''}">2. Ramo & Serviço</div>
+              <div class="step-pill ${this.wizardStep === 1 ? 'active' : this.wizardStep > 1 ? 'done' : ''}">1. Ramo & Serviço</div>
+              <div class="step-pill ${this.wizardStep === 2 ? 'active' : this.wizardStep > 2 ? 'done' : ''}">2. Identidade</div>
               <div class="step-pill ${this.wizardStep === 3 ? 'active' : this.wizardStep > 3 ? 'done' : ''}">3. Público-Alvo</div>
               <div class="step-pill ${this.wizardStep === 4 ? 'active' : ''}">4. Estrutura & Diferencial</div>
             </div>
 
             ${this.wizardStep === 1 ? `
-              <div class="grid grid-2">
-                <div>
-                  <div class="form-group">
-                    <label for="wiz-name">Nome da Empresa *</label>
-                    <input type="text" id="wiz-name" value="${escapeHtml(d.name)}" placeholder="Ex.: Sabor da Vila, PixelLab, PetFeliz..." maxlength="40" />
-                  </div>
-                  <div class="form-group">
-                    <label for="wiz-members">Integrantes do Grupo / Empreendedor(es)</label>
-                    <input type="text" id="wiz-members" value="${escapeHtml(d.members)}" placeholder="Ex.: Ana, Lucas, Bia e Pedro (Grupo 2)" maxlength="80" />
-                  </div>
-                  <div class="form-group">
-                    <label for="wiz-slogan">Slogan ou Propósito (opcional)</label>
-                    <input type="text" id="wiz-slogan" value="${escapeHtml(d.slogan)}" placeholder="Ex.: Qualidade artesanal com preço justo" maxlength="80" />
-                  </div>
-                </div>
-                <div class="callout callout-info" style="align-self:start;">
-                  <strong>💰 Capital Inicial da Equipe: R$ 3.500</strong>
-                  <p style="margin:0.5rem 0 0 0;">
-                    Todas as equipes começam com <strong>R$ 3.500</strong> de economias próprias. Parte desse valor será usada para montar a estrutura inicial (Passo 4) e o restante será o seu <strong>capital de giro</strong> para aguentar os primeiros meses!
-                  </p>
-                </div>
-              </div>
-            ` : ''}
-
-            ${this.wizardStep === 2 ? `
-              <p class="text-muted mb-2">Escolha o setor de atuação. Cada ramo tem margem, volume de pedidos e comportamento de mercado diferentes:</p>
+              <p class="text-muted mb-2">Primeiro, escolha o <strong>ramo de atuação</strong> da empresa. Cada setor tem margem, volume de pedidos e comportamento de mercado diferentes:</p>
               <div class="grid grid-3">
                 ${SECTORS.map(s => `
                   <button class="option-card ${d.sectorId === s.id ? 'selected' : ''}" onclick="App.updateDraft('sectorId', '${s.id}')">
@@ -3193,6 +4097,34 @@
                     </div>
                   </button>
                 `).join('')}
+              </div>
+            ` : ''}
+
+            ${this.wizardStep === 2 ? `
+              <div class="callout callout-info mb-2">
+                <strong>Ramo escolhido: ${selSector.icon} ${selSector.name}</strong> — <em>${selSector.examples}</em>
+              </div>
+              <div class="grid grid-2">
+                <div>
+                  <div class="form-group">
+                    <label for="wiz-name">Nome da Empresa *</label>
+                    <input type="text" id="wiz-name" value="${escapeHtml(d.name)}" placeholder="Crie um nome criativo para seu negócio de ${escapeHtml(selSector.name)}..." maxlength="40" />
+                  </div>
+                  <div class="form-group">
+                    <label for="wiz-members">Integrantes do Grupo / Empreendedor(es)</label>
+                    <input type="text" id="wiz-members" value="${escapeHtml(d.members)}" placeholder="Ex.: Ana, Lucas, Bia e Pedro (Grupo 2)" maxlength="80" />
+                  </div>
+                  <div class="form-group">
+                    <label for="wiz-slogan">Slogan ou Propósito (opcional)</label>
+                    <input type="text" id="wiz-slogan" value="${escapeHtml(d.slogan)}" placeholder="Ex.: Qualidade artesanal com preço justo" maxlength="80" />
+                  </div>
+                </div>
+                <div class="callout callout-success" style="align-self:start;">
+                  <strong>💰 Capital Inicial da Equipe: R$ 3.500</strong>
+                  <p style="margin:0.5rem 0 0 0;">
+                    Todas as equipes começam com <strong>R$ 3.500</strong> de economias próprias. Parte desse valor será usada para montar a estrutura inicial (Passo 4) e o restante será o seu <strong>capital de giro</strong> para aguentar os primeiros meses!
+                  </p>
+                </div>
               </div>
             ` : ''}
 
@@ -3281,11 +4213,15 @@
         const econ = Engine.getUnitEconomics(c);
         const estDemand = Engine.estimateDemandPreview(c);
         const estSales = Math.min(estDemand, capacity);
-        const estProfit = (estSales * econ.unitMargin) - fixed.total;
+        const estRevenue = estSales * econ.unitPrice;
+        const estComm = Math.round(estRevenue * Engine.getPartnershipCommissionRate(c));
+        const estTax = Engine.getTaxInfo(c, estRevenue);
+        const estProfit = (estSales * econ.unitMargin) - estComm - estTax.amount - fixed.total;
         const breakEvenUnits = econ.unitMargin > 0 ? Math.ceil(fixed.total / econ.unitMargin) : '∞';
         const monthName = MONTHS_PT[(c.month - 1) % 12];
         const yearNum = Math.floor((c.month - 1) / 12) + 1;
         const seasonFactor = sec.seasonality[(c.month - 1) % 12];
+        const pendingNegReviews = (c.reviews || []).filter(r => r.stars <= 3 && !r.replied).length;
 
         return `
           <!-- Company Header -->
@@ -3351,27 +4287,52 @@
               <span class="kpi-value">${c.loyalCustomers}</span>
               <span class="kpi-sub">Moral da equipe: ${c.moral}/100</span>
             </div>
-            <div class="kpi-card">
+            <div class="kpi-card ${estDemand > capacity ? 'kpi-card-alert' : ''}">
               <span class="kpi-label">⚙️ Capacidade / Mês</span>
-              <span class="kpi-value">${capacity}</span>
-              <span class="kpi-sub">${sec.unitName} • Demanda est.: ~${estDemand}</span>
+              <span class="kpi-value ${estDemand > capacity ? 'text-danger' : ''}">${capacity}</span>
+              <span class="kpi-sub">
+                ${estDemand > capacity
+                  ? `<strong class="text-danger">⚠️ Lotado! Demanda ~${estDemand} (+${estDemand - capacity} na fila)</strong>`
+                  : `${sec.unitName} • Demanda est.: ~${estDemand}`}
+              </span>
             </div>
           </div>
 
+          ${c.status === 'active' && estDemand > capacity ? `
+            <div class="demand-alert">
+              <div>
+                <div class="demand-alert-title">🔥 ALTA DEMANDA — Gargalo de Capacidade (+${estDemand - capacity} ${sec.unitName} excedentes!)</div>
+                <div style="font-size:0.9rem;color:#7c2d12;margin-top:0.2rem;">
+                  A procura estimada (<strong>~${estDemand}</strong>) passou da sua capacidade atual (<strong>${capacity}</strong>). Vocês podem perder vendas e sofrer queda na reputação por fila/atraso!
+                </div>
+              </div>
+              <div class="flex">
+                <button class="btn btn-sm" style="border-color:#ea580c;color:#9a3412;" onclick="App.activeTab='team'; App.render();">👥 Contratar Equipe</button>
+                <button class="btn btn-sm" style="border-color:#ea580c;color:#9a3412;" onclick="App.activeTab='upgrades'; App.render();">🏗️ Ampliar Estrutura</button>
+              </div>
+            </div>
+          ` : ''}
+
           <!-- Navigation Tabs -->
           <div class="tabs">
-            <button class="tab-btn ${this.activeTab === 'decisions' ? 'active' : ''}" onclick="App.activeTab='decisions'; App.render();">🎯 Decisões do Mês</button>
+            <button class="tab-btn ${this.activeTab === 'decisions' ? 'active' : ''}" onclick="App.activeTab='decisions'; App.render();">🎯 Decisões</button>
             <button class="tab-btn ${this.activeTab === 'team' ? 'active' : ''}" onclick="App.activeTab='team'; App.render();">👥 Equipe (${c.staff.length}/${Engine.getMaxStaff(c)})</button>
             <button class="tab-btn ${this.activeTab === 'upgrades' ? 'active' : ''}" onclick="App.activeTab='upgrades'; App.render();">🏗️ Melhorias (${c.upgrades.length}/${UPGRADES_CATALOG.length})</button>
-            <button class="tab-btn ${this.activeTab === 'finances' ? 'active' : ''}" onclick="App.activeTab='finances'; App.render();">🏦 Finanças & Crédito</button>
-            <button class="tab-btn ${this.activeTab === 'history' ? 'active' : ''}" onclick="App.activeTab='history'; App.render();">📊 Gráficos & Histórico (${c.history.length})</button>
+            <button class="tab-btn ${this.activeTab === 'partnerships' ? 'active' : ''}" onclick="App.activeTab='partnerships'; App.render();">🤝 Parcerias (${c.partnerships.length}/3)</button>
+            <button class="tab-btn ${this.activeTab === 'competitors' ? 'active' : ''}" onclick="App.activeTab='competitors'; App.render();">⚔️ Concorrentes</button>
+            <button class="tab-btn ${this.activeTab === 'reviews' ? 'active' : ''}" onclick="App.activeTab='reviews'; App.render();">💬 Avaliações${pendingNegReviews > 0 ? ` (${pendingNegReviews}!)` : ''}</button>
+            <button class="tab-btn ${this.activeTab === 'finances' ? 'active' : ''}" onclick="App.activeTab='finances'; App.render();">🏦 Finanças</button>
+            <button class="tab-btn ${this.activeTab === 'history' ? 'active' : ''}" onclick="App.activeTab='history'; App.render();">📊 Histórico (${c.history.length})</button>
           </div>
 
           <!-- Tab Content -->
           ${this.activeTab === 'decisions' ? this.tabDecisions(c, sec, econ, fixed, estDemand, capacity, breakEvenUnits) : ''}
           ${this.activeTab === 'team' ? this.tabTeam(c) : ''}
           ${this.activeTab === 'upgrades' ? this.tabUpgrades(c) : ''}
-          ${this.activeTab === 'finances' ? this.tabFinances(c, fixed) : ''}
+          ${this.activeTab === 'partnerships' ? this.tabPartnerships(c) : ''}
+          ${this.activeTab === 'competitors' ? this.tabCompetitors(c) : ''}
+          ${this.activeTab === 'reviews' ? this.tabReviews(c) : ''}
+          ${this.activeTab === 'finances' ? this.tabFinances(c, fixed, estRevenue) : ''}
           ${this.activeTab === 'history' ? this.tabHistory(c) : ''}
 
           <!-- Bottom Action Bar -->
@@ -3382,8 +4343,8 @@
                 <div class="text-muted" style="font-size:0.86rem;">
                   Previsão sem imprevistos: <strong>~${estSales} ${sec.unitName}</strong> •
                   Margem/unid.: <strong>${fmtMoney(econ.unitMargin)}</strong> •
-                  Custos Fixos: <strong>${fmtMoney(fixed.total)}</strong> •
-                  Resultado estimado: <strong class="${estProfit >= 0 ? 'text-success' : 'text-danger'}">${estProfit >= 0 ? '+' : ''}${fmtMoney(estProfit)}</strong>
+                  Fixos: <strong>${fmtMoney(fixed.total)}</strong>${estTax.amount > 0 ? ` • Impostos est.: <strong>${fmtMoney(estTax.amount)}</strong>` : ''} •
+                  Resultado est.: <strong class="${estProfit >= 0 ? 'text-success' : 'text-danger'}">${estProfit >= 0 ? '+' : ''}${fmtMoney(estProfit)}</strong>
                 </div>
               </div>
               <button class="btn btn-primary btn-lg" onclick="App.triggerNextMonth()">
@@ -3460,44 +4421,88 @@
       tabTeam(c) {
         const counts = Engine.getStaffCounts(c);
         const maxStaff = Engine.getMaxStaff(c);
-        const payroll = Engine.getMonthlyFixedBreakdown(c).payroll;
+        const fixed = Engine.getMonthlyFixedBreakdown(c);
         const disabled = c.status !== 'active';
+        const usedAction = c.teamActionMonth === c.month;
 
         return `
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <h3 class="card-title">👥 Gestão de Equipe (${c.staff.length} de ${maxStaff} vagas)</h3>
-                <p class="text-muted" style="margin:0.2rem 0 0 0;font-size:0.86rem;">
-                  Folha salarial mensal atual: <strong>${fmtMoney(payroll)}/mês</strong>. Para abrir mais vagas, adquira melhorias de estrutura/treinamento.
-                </p>
+          <div class="grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">👥 Gestão de Equipe (${c.staff.length} de ${maxStaff} vagas)</h3>
+                  <p class="text-muted" style="margin:0.2rem 0 0 0;font-size:0.86rem;">
+                    Folha salarial: <strong>${fmtMoney(fixed.payroll)}/mês</strong>${fixed.payrollTaxes > 0 ? ` + Encargos (15%): <strong>${fmtMoney(fixed.payrollTaxes)}/mês</strong>` : ''}.
+                    Para abrir mais vagas, adquira melhorias de estrutura ou contrate um <strong>Gerente Operacional</strong>.
+                  </p>
+                </div>
+                <span class="badge badge-info">Moral da equipe: ${c.moral}/100</span>
               </div>
-              <span class="badge badge-info">Moral da equipe: ${c.moral}/100</span>
-            </div>
 
-            <div class="grid grid-2">
-              ${STAFF_CATALOG.map(s => `
-                <div class="card" style="box-shadow:none;background:var(--surface-2);">
-                  <div class="space-between">
-                    <div style="font-weight:800;font-size:1.02rem;">${s.icon} ${s.name}</div>
-                    <span class="badge badge-warning">${fmtMoney(s.salary)}/mês</span>
-                  </div>
-                  <p class="option-desc mt-1">${s.desc}</p>
-                  <div class="option-meta mb-1">
-                    <span class="badge badge-info">+${s.capacity} capacidade</span>
-                    ${s.demandBonus ? `<span class="badge badge-success">+${s.demandBonus} demanda</span>` : ''}
-                    ${s.qualBonus ? `<span class="badge">+${s.qualBonus} qualidade</span>` : ''}
-                    ${s.mktMult > 1 ? `<span class="badge">+${Math.round((s.mktMult - 1) * 100)}% marketing</span>` : ''}
-                  </div>
-                  <div class="space-between mt-1" style="padding-top:0.6rem;border-top:1px solid var(--border);">
-                    <strong>Atuais: ${counts[s.id]}</strong>
-                    <div class="flex">
-                      ${counts[s.id] > 0 ? `<button class="btn btn-sm" ${disabled ? 'disabled' : ''} onclick="App.fireStaff('${s.id}')">Dispensar</button>` : ''}
-                      <button class="btn btn-primary btn-sm" ${disabled || c.staff.length >= maxStaff ? 'disabled' : ''} onclick="App.hireStaff('${s.id}')">➕ Contratar</button>
+              ${c.staff.length >= 5 && !c.staff.includes('ops_manager') ? `
+                <div class="callout callout-warning mb-2">
+                  <strong>⚠️ Equipe grande sem liderança:</strong> com 5+ funcionários e sem <strong>Gerente Operacional</strong>, a moral cai -3 todo mês por desorganização!
+                </div>
+              ` : ''}
+
+              <div class="grid grid-2">
+                ${STAFF_CATALOG.map(s => `
+                  <div class="card" style="box-shadow:none;background:var(--surface-2);">
+                    <div class="space-between">
+                      <div style="font-weight:800;font-size:1.02rem;">${s.icon} ${s.name}</div>
+                      <span class="badge badge-warning">${fmtMoney(s.salary)}/mês</span>
+                    </div>
+                    <p class="option-desc mt-1">${s.desc}</p>
+                    <div class="option-meta mb-1">
+                      <span class="badge badge-info">+${s.capacity} capacidade</span>
+                      ${s.demandBonus ? `<span class="badge badge-success">+${s.demandBonus} demanda</span>` : ''}
+                      ${s.qualBonus ? `<span class="badge">+${s.qualBonus} qualidade</span>` : ''}
+                      ${s.moralMonthly ? `<span class="badge badge-success">+${s.moralMonthly} moral/mês</span>` : ''}
+                      ${s.loyaltyBonus ? `<span class="badge badge-success">+${Math.round(s.loyaltyBonus * 100)}% fidelização</span>` : ''}
+                      ${s.taxDiscount ? `<span class="badge badge-success">-${Math.round(s.taxDiscount * 100)}% impostos</span>` : ''}
+                      ${s.extraStaffSlots ? `<span class="badge badge-neutral">+${s.extraStaffSlots} vagas equipe</span>` : ''}
+                      ${s.mktMult > 1 ? `<span class="badge">+${Math.round((s.mktMult - 1) * 100)}% marketing</span>` : ''}
+                    </div>
+                    <div class="space-between mt-1" style="padding-top:0.6rem;border-top:1px solid var(--border);">
+                      <strong>Atuais: ${counts[s.id]}</strong>
+                      <div class="flex">
+                        ${counts[s.id] > 0 ? `<button class="btn btn-sm" ${disabled ? 'disabled' : ''} onclick="App.fireStaff('${s.id}')">Dispensar</button>` : ''}
+                        <button class="btn btn-primary btn-sm" ${disabled || c.staff.length >= maxStaff ? 'disabled' : ''} onclick="App.hireStaff('${s.id}')">➕ Contratar</button>
+                      </div>
                     </div>
                   </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">🎯 Ações Mensais de Gestão de Pessoas</h3>
+                  <p class="text-muted" style="margin:0.2rem 0 0 0;font-size:0.86rem;">
+                    Escolha até 1 ação por mês para motivar a equipe, melhorar a entrega ou ganhar fôlego extra na produção.
+                  </p>
                 </div>
-              `).join('')}
+                ${usedAction ? `<span class="badge badge-success">✓ Ação realizada neste mês</span>` : `<span class="badge">Disponível no Mês ${c.month}</span>`}
+              </div>
+              <div class="grid grid-3">
+                ${TEAM_ACTIONS.map(a => {
+                  const cost = a.baseCost + (c.staff.length * a.perStaffCost);
+                  const canAfford = c.cash >= cost;
+                  return `
+                    <div class="card" style="box-shadow:none;background:var(--surface-2);">
+                      <div class="space-between">
+                        <strong>${a.icon} ${a.name}</strong>
+                        <span class="badge ${canAfford ? 'badge-warning' : 'badge-danger'}">${fmtMoney(cost)}</span>
+                      </div>
+                      <p class="option-desc mt-1">${a.desc}</p>
+                      <button class="btn btn-primary btn-sm mt-1" ${disabled || usedAction || !canAfford ? 'disabled' : ''} onclick="App.runTeamAction('${a.id}')">
+                        ${usedAction ? 'Já usada este mês' : canAfford ? 'Aplicar Ação' : 'Caixa insuficiente'}
+                      </button>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
             </div>
           </div>
         `;
@@ -3509,9 +4514,9 @@
           <div class="card">
             <div class="card-header">
               <div>
-                <h3 class="card-title">🏗️ Investimentos & Expansão Permanente</h3>
+                <h3 class="card-title">🏗️ Investimentos & Expansão Permanente (${c.upgrades.length}/${UPGRADES_CATALOG.length})</h3>
                 <p class="text-muted" style="margin:0.2rem 0 0 0;font-size:0.86rem;">
-                  Reinvista o lucro do caixa em melhorias estruturais para crescer de estágio e atender mais clientes!
+                  Reinvista o lucro do caixa em melhorias estruturais — da garagem até uma marca nacional!
                 </p>
               </div>
               <span class="badge badge-success">Caixa disponível: ${fmtMoney(c.cash)}</span>
@@ -3536,7 +4541,8 @@
                       ${u.repDelta ? `<span class="badge">+${u.repDelta} rep.</span>` : ''}
                       ${u.qualDelta ? `<span class="badge">+${u.qualDelta} qual.</span>` : ''}
                       ${u.varCostMult < 1 ? `<span class="badge badge-success">-${Math.round((1 - u.varCostMult) * 100)}% custo var.</span>` : ''}
-                      ${u.fixedDelta ? `<span class="badge badge-warning">+${fmtMoney(u.fixedDelta)}/mês fixo</span>` : ''}
+                      ${u.fixedDelta > 0 ? `<span class="badge badge-warning">+${fmtMoney(u.fixedDelta)}/mês fixo</span>` : ''}
+                      ${u.fixedDelta < 0 ? `<span class="badge badge-success">${fmtMoney(u.fixedDelta)}/mês fixo!</span>` : ''}
                       ${u.maxStaffDelta ? `<span class="badge badge-neutral">+${u.maxStaffDelta} vagas equipe</span>` : ''}
                     </div>
                     ${!owned ? `
@@ -3554,23 +4560,256 @@
         `;
       },
 
-      tabFinances(c, fixed) {
+      tabPartnerships(c) {
+        const disabled = c.status !== 'active';
+        const activeCount = (c.partnerships || []).length;
+        return `
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">🤝 Parcerias Estratégicas de Empresa (${activeCount} de 3 ativas)</h3>
+                <p class="text-muted" style="margin:0.2rem 0 0 0;font-size:0.86rem;">
+                  Feche acordos com aplicativos, fornecedores, escolas e empresas locais. Atenção aos custos mensais e comissões!
+                </p>
+              </div>
+              <span class="badge badge-info">Nível ${c.stage} • Rep: ${c.reputation}/100</span>
+            </div>
+
+            <div class="grid grid-2">
+              ${PARTNERSHIPS_CATALOG.map(p => {
+                const isActive = c.partnerships.includes(p.id);
+                const lockedStage = c.stage < p.minStage;
+                const lockedRep = c.reputation < p.minRep;
+                const lockedMei = p.requireMei && !c.upgrades.includes('mei');
+                const locked = !isActive && (lockedStage || lockedRep || lockedMei);
+                let lockReason = '';
+                if (lockedStage) lockReason = `🔒 Requer Nível ${p.minStage}`;
+                else if (lockedMei) lockReason = `🔒 Requer Formalização MEI`;
+                else if (lockedRep) lockReason = `🔒 Requer Reputação ${p.minRep}+`;
+
+                return `
+                  <div class="card" style="box-shadow:none;background:${isActive ? 'var(--primary-soft)' : 'var(--surface-2)'};border-color:${isActive ? 'var(--primary)' : 'var(--border)'};">
+                    <div class="space-between">
+                      <div style="font-weight:800;">${p.icon} ${p.name}</div>
+                      ${isActive
+                        ? `<span class="badge badge-success">✓ Parceria Ativa</span>`
+                        : p.revCommission > 0
+                          ? `<span class="badge badge-danger">${Math.round(p.revCommission * 100)}% comissão</span>`
+                          : `<span class="badge badge-warning">${fmtMoney(p.fixedCost)}/mês</span>`}
+                    </div>
+                    <p class="option-desc mt-1">${p.desc}</p>
+                    <div class="option-meta mb-1">
+                      ${p.demandDelta ? `<span class="badge badge-success">+${p.demandDelta} demanda</span>` : ''}
+                      ${p.capDelta ? `<span class="badge badge-info">+${p.capDelta} cap.</span>` : ''}
+                      ${p.varCostMult < 1 ? `<span class="badge badge-success">-${Math.round((1 - p.varCostMult) * 100)}% custo var.</span>` : ''}
+                      ${p.ticketMult > 1 ? `<span class="badge badge-success">+${Math.round((p.ticketMult - 1) * 100)}% ticket</span>` : ''}
+                      ${p.mktMult > 1 ? `<span class="badge">+${Math.round((p.mktMult - 1) * 100)}% mkt</span>` : ''}
+                      ${p.repMonthly ? `<span class="badge">+${p.repMonthly} rep/mês</span>` : ''}
+                      ${p.loyalMonthly ? `<span class="badge badge-info">+${p.loyalMonthly} fiéis/mês</span>` : ''}
+                    </div>
+                    <div class="mt-1">
+                      ${isActive
+                        ? `<button class="btn btn-sm" ${disabled ? 'disabled' : ''} onclick="App.togglePartnership('${p.id}')">Encerrar Parceria</button>`
+                        : `<button class="btn btn-primary btn-sm" ${disabled || locked || activeCount >= 3 ? 'disabled' : ''} onclick="App.togglePartnership('${p.id}')">
+                            ${locked ? lockReason : activeCount >= 3 ? 'Limite de 3 atingido' : '🤝 Firmar Parceria'}
+                          </button>`}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      },
+
+      tabCompetitors(c) {
+        const snap = Engine.getMarketSnapshot(c);
+        const econ = Engine.getUnitEconomics(c);
+        const sec = Engine.getSector(c);
+        const allShares = [
+          { name: c.name + ' (Você)', share: snap.playerShare, color: '#4338ca' },
+          ...snap.shares.map(s => ({ name: s.name, share: s.share, color: s.color }))
+        ];
+        const sumShare = allShares.reduce((a, b) => a + b.share, 0) || 100;
+
+        return `
+          <div class="grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">⚔️ Panorama de Mercado & Concorrentes (${sec.name})</h3>
+                  <p class="text-muted" style="margin:0.2rem 0 0 0;font-size:0.86rem;">
+                    Os concorrentes reagem ao seu crescimento! Compare preço, qualidade e reputação para defender sua fatia de mercado.
+                  </p>
+                </div>
+                <span class="badge ${snap.competitiveFactor >= 1.0 ? 'badge-success' : 'badge-warning'}">
+                  Força Competitiva: ${Math.round(snap.competitiveFactor * 100)}%
+                </span>
+              </div>
+
+              <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.4rem;">Fatia Estimada de Mercado (Market Share)</div>
+              <div class="share-bar mb-1">
+                ${allShares.map(seg => {
+                  const pct = Math.round((seg.share / sumShare) * 100);
+                  return `<div class="share-seg" style="width:${pct}%;background:${seg.color};" title="${escapeHtml(seg.name)}: ${pct}%">${pct >= 12 ? pct + '%' : ''}</div>`;
+                }).join('')}
+              </div>
+              <div class="flex mb-2" style="font-size:0.82rem;">
+                ${allShares.map(seg => {
+                  const pct = Math.round((seg.share / sumShare) * 100);
+                  return `<span class="badge" style="background:${seg.color}18;color:${seg.color};">● ${escapeHtml(seg.name)}: ${pct}%</span>`;
+                }).join('')}
+              </div>
+
+              <div class="grid grid-3 mb-2">
+                <div class="kpi-card">
+                  <span class="kpi-label">Seu Preço vs. Mercado</span>
+                  <span class="kpi-value">${fmtMoney(econ.unitPrice)}</span>
+                  <span class="kpi-sub">Média dos rivais: ${fmtMoney(snap.avgPrice)}</span>
+                </div>
+                <div class="kpi-card">
+                  <span class="kpi-label">Sua Qualidade vs. Mercado</span>
+                  <span class="kpi-value">${c.quality}/100</span>
+                  <span class="kpi-sub">Média dos rivais: ${snap.avgQual}/100</span>
+                </div>
+                <div class="kpi-card">
+                  <span class="kpi-label">Sua Reputação vs. Mercado</span>
+                  <span class="kpi-value">⭐ ${c.reputation}</span>
+                  <span class="kpi-sub">Média dos rivais: ⭐ ${snap.avgRep}</span>
+                </div>
+              </div>
+
+              <h4 style="margin:0.5rem 0;">Empresas Concorrentes na Região</h4>
+              <div class="grid grid-3">
+                ${snap.shares.map(comp => `
+                  <div class="card" style="box-shadow:none;background:var(--surface-2);border-top:4px solid ${comp.color};">
+                    <div class="space-between">
+                      <strong style="font-size:1.02rem;">${comp.icon} ${escapeHtml(comp.name)}</strong>
+                      <span class="badge badge-neutral">${comp.style}</span>
+                    </div>
+                    <div class="grid grid-3 mt-1" style="gap:0.4rem;text-align:center;">
+                      <div style="background:#fff;padding:0.4rem;border-radius:8px;border:1px solid var(--border);">
+                        <div style="font-size:0.68rem;color:var(--text-muted);font-weight:700;">PREÇO</div>
+                        <div style="font-weight:800;font-size:0.9rem;">${fmtMoney(comp.price)}</div>
+                      </div>
+                      <div style="background:#fff;padding:0.4rem;border-radius:8px;border:1px solid var(--border);">
+                        <div style="font-size:0.68rem;color:var(--text-muted);font-weight:700;">QUALID.</div>
+                        <div style="font-weight:800;font-size:0.9rem;">${comp.quality}</div>
+                      </div>
+                      <div style="background:#fff;padding:0.4rem;border-radius:8px;border:1px solid var(--border);">
+                        <div style="font-size:0.68rem;color:var(--text-muted);font-weight:700;">REPUT.</div>
+                        <div style="font-weight:800;font-size:0.9rem;">⭐ ${comp.reputation}</div>
+                      </div>
+                    </div>
+                    <div class="text-muted mt-1" style="font-size:0.82rem;">
+                      <strong>Última movimentação:</strong> ${escapeHtml(comp.lastAction)}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      },
+
+      tabReviews(c) {
+        const reviews = c.reviews || [];
+        const disabled = c.status !== 'active';
+        const avgStars = reviews.length > 0
+          ? (reviews.reduce((s, r) => s + r.stars, 0) / reviews.length).toFixed(1)
+          : ((c.reputation / 100) * 5).toFixed(1);
+        const starStr = (n) => '★'.repeat(n) + '☆'.repeat(5 - n);
+
+        return `
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">💬 Comentários & Avaliações da Loja</h3>
+                <p class="text-muted" style="margin:0.2rem 0 0 0;font-size:0.86rem;">
+                  Veja o que os clientes estão falando sobre preço, qualidade, fila e limpeza. Responder críticas recupera reputação!
+                </p>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:1.4rem;font-weight:800;color:#d97706;">★ ${avgStars} <span style="font-size:0.85rem;color:var(--text-muted);">/ 5.0</span></div>
+                <div class="text-muted" style="font-size:0.78rem;">${reviews.length} avaliação(ões) recebida(s)</div>
+              </div>
+            </div>
+
+            ${reviews.length === 0 ? `
+              <div class="callout callout-info">
+                Os primeiros comentários dos clientes aparecerão aqui assim que vocês fecharem o <strong>Mês 1</strong>!
+              </div>
+            ` : `
+              <div class="grid grid-2">
+                ${reviews.map(rev => {
+                  const isNeg = rev.stars <= 3;
+                  return `
+                    <div class="review-card ${isNeg ? 'negative' : 'positive'}">
+                      <div class="space-between">
+                        <div>
+                          <strong>${escapeHtml(rev.author)}</strong>
+                          <span class="text-muted" style="font-size:0.78rem;"> • Mês ${rev.month}</span>
+                        </div>
+                        <span class="badge ${isNeg ? 'badge-danger' : 'badge-success'}">${escapeHtml(rev.tag)}</span>
+                      </div>
+                      <div class="stars">${starStr(rev.stars)}</div>
+                      <p style="margin:0;font-size:0.9rem;">"${escapeHtml(rev.text)}"</p>
+
+                      ${rev.replied ? `
+                        <div style="background:#fff;border-radius:8px;padding:0.55rem 0.7rem;border:1px solid var(--border);font-size:0.82rem;">
+                          <strong class="text-primary">Resposta da empresa:</strong> ${escapeHtml(rev.replyText)}
+                        </div>
+                      ` : isNeg ? `
+                        <div class="flex mt-1">
+                          <button class="btn btn-sm" ${disabled ? 'disabled' : ''} onclick="App.replyReview('${rev.id}', false)">💬 Responder (+1 Rep)</button>
+                          <button class="btn btn-primary btn-sm" ${disabled || c.cash < 90 ? 'disabled' : ''} onclick="App.replyReview('${rev.id}', true)">🎁 Cortesia R$ 90 (+3 Rep, +1 Fiel)</button>
+                        </div>
+                      ` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </div>
+        `;
+      },
+
+      tabFinances(c, fixed, estRevenue = 0) {
         const disabled = c.status !== 'active';
         const totalDebt = Engine.getTotalDebt(c);
+        const taxEst = Engine.getTaxInfo(c, estRevenue);
+        const commRate = Engine.getPartnershipCommissionRate(c);
         return `
           <div class="grid grid-2">
             <div class="card">
-              <h3 class="card-title mb-1">📑 Detalhamento dos Custos Fixos Mensais</h3>
+              <h3 class="card-title mb-1">📑 Detalhamento dos Custos Fixos & Impostos</h3>
               <table>
                 <tbody>
-                  <tr><td>Estrutura / Espaço Inicial</td><td style="text-align:right;">${fmtMoney(fixed.structure)}</td></tr>
-                  <tr><td>Manutenção de Melhorias / MEI</td><td style="text-align:right;">${fmtMoney(fixed.upgradesFixed)}</td></tr>
-                  <tr><td>Folha Salarial (${c.staff.length} pessoa(s))</td><td style="text-align:right;">${fmtMoney(fixed.payroll)}</td></tr>
+                  <tr><td>Estrutura / Espaço Inicial (Aluguel, água, luz)</td><td style="text-align:right;">${fmtMoney(fixed.structure)}</td></tr>
+                  <tr><td>Manutenção do Local & Melhorias (Inclui MEI/Solar)</td><td style="text-align:right;">${fmtMoney(fixed.upgradesFixed)}</td></tr>
+                  <tr><td>Folha Salarial (${c.staff.length} funcionário(s))</td><td style="text-align:right;">${fmtMoney(fixed.payroll)}</td></tr>
+                  ${fixed.payrollTaxes > 0 ? `<tr><td>Encargos Trabalhistas (15% sobre folha)</td><td style="text-align:right;">${fmtMoney(fixed.payrollTaxes)}</td></tr>` : ''}
+                  ${fixed.partnershipsFixed > 0 ? `<tr><td>Contratos de Parcerias Fixas</td><td style="text-align:right;">${fmtMoney(fixed.partnershipsFixed)}</td></tr>` : ''}
                   <tr><td>Marketing Selecionado</td><td style="text-align:right;">${fmtMoney(fixed.marketing)}</td></tr>
                   <tr><td>Parcelas de Empréstimos</td><td style="text-align:right;">${fmtMoney(fixed.loans)}</td></tr>
                   <tr class="row-highlight"><td>Total de Custos Fixos do Mês</td><td style="text-align:right;">${fmtMoney(fixed.total)}</td></tr>
                 </tbody>
               </table>
+
+              <div class="callout callout-info mt-2" style="font-size:0.84rem;">
+                <strong>🧾 Regime Tributário Estimado (Faturamento prev.: ${fmtMoney(estRevenue)})</strong>
+                <div class="mt-1">
+                  Enquadramento: <strong>${taxEst.regime}</strong> • Imposto est.: <strong>${fmtMoney(taxEst.amount)}</strong>
+                  ${commRate > 0 ? `<br/>Comissões de parcerias ativas: <strong>${Math.round(commRate * 100)}%</strong> sobre receita.` : ''}
+                </div>
+                <div class="text-muted mt-1" style="font-size:0.78rem;">
+                  Até R$ 6.750/mês = teto do MEI. Acima disso entra no Simples Nacional (6% a 13%). Um <strong>Analista Financeiro / Contador</strong> reduz impostos em 20%!
+                </div>
+              </div>
+
+              <p class="text-muted mt-1" style="font-size:0.8rem;">
+                💡 <em>Nota contábil:</em> Funcionários fixos (mesmo de Limpeza & Manutenção) entram na <strong>Folha Salarial</strong>; serviços avulsos/terceirizados e reparos prediais entram em <strong>Manutenção do Local</strong>.
+              </p>
 
               <h4 class="mt-2 mb-1">📋 Empréstimos Ativos (Dívida total: ${fmtMoney(totalDebt)})</h4>
               ${c.loans.length === 0 ? `<p class="text-muted" style="font-size:0.88rem;">A empresa não possui dívidas no momento.</p>` : `
@@ -3690,6 +4929,7 @@
                 </p>
               </div>
               <div class="flex">
+                <button class="btn btn-sm" onclick="App.pullClassFromTeacher()">🔄 Puxar Turma da Planilha</button>
                 <button class="btn btn-sm" onclick="App.openSaveModal(null)">📥 Importar Grupo</button>
                 <button class="btn btn-primary btn-sm" onclick="App.startWizard()">➕ Nova Empresa</button>
               </div>
@@ -3914,8 +5154,10 @@
                   <tbody>
                     <tr><td>(+) Receita Bruta (${r.sales} ${sec.unitName} × ${fmtMoney(r.unitPrice)})</td><td style="text-align:right;" class="text-success"><strong>${fmtMoney(r.revenue)}</strong></td></tr>
                     <tr><td>(-) Custos Variáveis (${r.sales} × ${fmtMoney(r.unitVarCost)})</td><td style="text-align:right;">-${fmtMoney(r.variableCosts)}</td></tr>
-                    <tr class="row-highlight"><td>(=) Margem de Contribuição</td><td style="text-align:right;">${fmtMoney(r.contributionMargin)}</td></tr>
-                    <tr><td>(-) Custos Fixos (Estrutura + Equipe + Marketing + Parcelas)</td><td style="text-align:right;">-${fmtMoney(r.fixedBreakdown.total)}</td></tr>
+                    ${(r.partnershipCommissions || 0) > 0 ? `<tr><td>(-) Comissões de Parcerias / Apps</td><td style="text-align:right;">-${fmtMoney(r.partnershipCommissions)}</td></tr>` : ''}
+                    ${(r.taxes || 0) > 0 ? `<tr><td>(-) Impostos (${escapeHtml(r.taxRegime || 'Simples')})</td><td style="text-align:right;">-${fmtMoney(r.taxes)}</td></tr>` : ''}
+                    <tr class="row-highlight"><td>(=) Margem de Contribuição Líquida</td><td style="text-align:right;">${fmtMoney(r.contributionMargin)}</td></tr>
+                    <tr><td>(-) Custos Fixos (Estrutura + Equipe/Encargos + Parcerias + Mkt + Parcelas)</td><td style="text-align:right;">-${fmtMoney(r.fixedBreakdown.total)}</td></tr>
                     ${r.eventCash !== 0 ? `<tr><td>(${r.eventCash > 0 ? '+' : '-'}) Impacto Financeiro do Evento</td><td style="text-align:right;" class="${r.eventCash > 0 ? 'text-success' : 'text-danger'}">${r.eventCash > 0 ? '+' : ''}${fmtMoney(r.eventCash)}</td></tr>` : ''}
                     <tr class="row-highlight"><td>(=) Resultado Líquido do Mês</td><td style="text-align:right;" class="${r.netProfit >= 0 ? 'text-success' : 'text-danger'}">${r.netProfit >= 0 ? '+' : ''}${fmtMoney(r.netProfit)}</td></tr>
                   </tbody>
