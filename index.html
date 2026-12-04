@@ -3565,6 +3565,42 @@
         showToast(val ? 'Link da Planilha do Professor salvo!' : 'Link da Planilha removido.');
       },
 
+      buildCompactSaveForSync(target) {
+        // Mantém 100% dos dados atuais da empresa e compacta o histórico/avaliações
+        // para ficar bem abaixo do limite de 50.000 caracteres por célula do Google Sheets
+        const recentHistory = (target.history || []).slice(-24).map(r => ({
+          month: r.month,
+          monthLabel: r.monthLabel,
+          demand: r.demand,
+          capacity: r.capacity,
+          sales: r.sales,
+          lostSales: r.lostSales || 0,
+          revenue: r.revenue,
+          variableCosts: r.variableCosts || 0,
+          fixedBreakdown: { total: r.fixedBreakdown ? (r.fixedBreakdown.total || 0) : 0 },
+          netProfit: r.netProfit,
+          cashAfter: r.cashAfter,
+          reputation: r.reputation,
+          eventIcon: r.eventIcon || '',
+          eventTitle: r.eventTitle || '',
+          choiceLabel: r.choiceLabel || ''
+        }));
+        const compact = {
+          ...target,
+          history: recentHistory,
+          reviews: (target.reviews || []).slice(0, 12),
+          recentEvents: (target.recentEvents || []).slice(-6)
+        };
+        let json = JSON.stringify(compact);
+        // Garantia extra: se por algum motivo ainda passar de 40.000 chars, reduz o histórico enviado
+        if (json.length > 40000) {
+          compact.history = recentHistory.slice(-10);
+          compact.reviews = (target.reviews || []).slice(0, 5);
+          json = JSON.stringify(compact);
+        }
+        return json;
+      },
+
       async sendToTeacher(companyId) {
         const url = this.getSyncUrl();
         if (!url) {
@@ -3593,7 +3629,7 @@
             reputation: target.reputation,
             loyalCustomers: target.loyalCustomers,
             status: target.status,
-            saveJson: JSON.stringify(target)
+            saveJson: this.buildCompactSaveForSync(target)
           };
           await fetch(url, {
             method: 'POST',
@@ -4907,7 +4943,7 @@
                           <td><strong>M${r.month}</strong><br/><span class="text-muted" style="font-size:0.78rem;">${r.monthLabel}</span></td>
                           <td>${r.sales} / ${r.demand}${r.lostSales > 0 ? `<br/><span class="text-warning" style="font-size:0.75rem;">-${r.lostSales} perd.</span>` : ''}</td>
                           <td>${fmtMoney(r.revenue)}</td>
-                          <td>${fmtMoney(r.variableCosts + r.fixedBreakdown.total)}</td>
+                          <td>${fmtMoney((r.variableCosts || 0) + (r.fixedBreakdown ? (r.fixedBreakdown.total || 0) : 0))}</td>
                           <td style="max-width:220px;font-size:0.82rem;">${r.eventIcon} ${escapeHtml(r.eventTitle)}<br/><span class="text-muted">${escapeHtml(r.choiceLabel)}</span></td>
                           <td class="${r.netProfit >= 0 ? 'text-success' : 'text-danger'}" style="font-weight:800;">${r.netProfit >= 0 ? '+' : ''}${fmtMoney(r.netProfit)}</td>
                           <td style="font-weight:700;">${fmtMoney(r.cashAfter)}</td>

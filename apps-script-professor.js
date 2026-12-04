@@ -41,13 +41,41 @@ function getOrCreateSheet_() {
   return sheet;
 }
 
+function compactSaveJsonIfNeeded_(rawJson) {
+  if (!rawJson || rawJson.length <= 45000) return rawJson || '';
+  try {
+    const obj = JSON.parse(rawJson);
+    if (Array.isArray(obj.history) && obj.history.length > 20) {
+      obj.history = obj.history.slice(-20).map(function(r) {
+        return {
+          month: r.month, monthLabel: r.monthLabel, demand: r.demand, capacity: r.capacity,
+          sales: r.sales, lostSales: r.lostSales || 0, revenue: r.revenue,
+          variableCosts: r.variableCosts || 0,
+          fixedBreakdown: { total: r.fixedBreakdown ? (r.fixedBreakdown.total || 0) : 0 },
+          netProfit: r.netProfit, cashAfter: r.cashAfter, reputation: r.reputation,
+          eventIcon: r.eventIcon || '', eventTitle: r.eventTitle || '', choiceLabel: r.choiceLabel || ''
+        };
+      });
+    }
+    if (Array.isArray(obj.reviews) && obj.reviews.length > 10) {
+      obj.reviews = obj.reviews.slice(0, 10);
+    }
+    return JSON.stringify(obj).slice(0, 49000);
+  } catch (e) {
+    return rawJson.slice(0, 49000);
+  }
+}
+
 // Recebe o save enviado pelo aluno (POST)
 function doPost(e) {
+  const lock = LockService.getScriptLock();
   try {
+    lock.waitLock(15000);
     const data = JSON.parse(e.postData.contents || '{}');
     const sheet = getOrCreateSheet_();
     const rows = sheet.getDataRange().getValues();
 
+    const safeJson = compactSaveJsonIfNeeded_(data.saveJson || '');
     const rowData = [
       data.id || '',
       data.name || '',
@@ -61,7 +89,7 @@ function doPost(e) {
       data.loyalCustomers || 0,
       data.status || 'active',
       new Date().toLocaleString('pt-BR'),
-      data.saveJson || ''
+      safeJson
     ];
 
     // Atualiza a linha existente daquela empresa, ou cria uma nova
@@ -84,6 +112,8 @@ function doPost(e) {
     return ContentService
       .createTextOutput(JSON.stringify({ ok: false, error: String(err) }))
       .setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    try { lock.releaseLock(); } catch (_) {}
   }
 }
 
