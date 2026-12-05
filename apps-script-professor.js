@@ -125,7 +125,25 @@ function doGet(e) {
     const companies = [];
     for (let i = 1; i < rows.length; i++) {
       const jsonStr = rows[i][12];
-      if (jsonStr) companies.push(jsonStr);
+      if (!jsonStr) continue;
+      // Garante que os números da tabela (Mês, Nível, Caixa, etc.) nunca fiquem atrás do SaveJSON
+      try {
+        const obj = JSON.parse(jsonStr);
+        const rowMonth = Number(rows[i][4]) || 0;
+        if (rowMonth > (obj.month || 0)) {
+          obj.month = rowMonth;
+          obj.stage = Number(rows[i][5]) || obj.stage;
+          obj.cash = Number(rows[i][6]);
+          obj.reputation = Number(rows[i][8]) || obj.reputation;
+          obj.loyalCustomers = Number(rows[i][9]) || obj.loyalCustomers;
+          obj.status = rows[i][10] || obj.status;
+          companies.push(JSON.stringify(obj));
+        } else {
+          companies.push(jsonStr);
+        }
+      } catch (_) {
+        companies.push(jsonStr);
+      }
     }
     return ContentService
       .createTextOutput(JSON.stringify({ ok: true, companies }))
